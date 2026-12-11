@@ -1,0 +1,102 @@
+WEBVTT
+
+00:00:05.150 --> 00:00:08.925
+Nuestro detector dejó pasar tres familias nuevas
+de malware esta semana.
+
+00:00:09.325 --> 00:00:12.000
+Aprendió con las aplicaciones del año pasado.
+
+00:00:12.400 --> 00:00:14.950
+Entonces entrénalo con más datos.
+
+00:00:15.350 --> 00:00:20.100
+El malware etiquetado es escaso, desbalanceado y
+difícil de compartir.
+
+00:00:20.500 --> 00:00:22.325
+Entonces invéntalo.
+
+00:00:22.725 --> 00:00:25.725
+Inventarlo... ¿Sabes que podría funcionar?
+
+00:00:31.225 --> 00:00:38.000
+Este es MalDataGen, un framework abierto que
+genera datos sintéticos de malware Android.
+
+00:00:38.700 --> 00:00:45.408
+Cada aplicación se convierte en una fila de ceros
+y unos, una columna por permiso o llamada de API.
+
+00:00:45.408 --> 00:00:48.525
+Casi todas las columnas son casi siempre cero.
+
+00:00:49.225 --> 00:00:55.465
+Una única interfaz entrena seis modelos
+generativos, desde GAN y autoencoders hasta
+
+00:00:55.465 --> 00:00:59.525
+difusión latente, y los compara con la biblioteca
+SDV.
+
+00:01:00.225 --> 00:01:06.879
+Cada fold responde a tres preguntas. Entrenar con
+sintéticos y probar con reales: ¿es útil? Entrenar
+
+00:01:06.879 --> 00:01:13.134
+con reales y probar con sintéticos: ¿es plausible?
+Y una referencia con datos reales del mismo
+
+00:01:13.134 --> 00:01:13.600
+tamaño.
+
+00:01:14.300 --> 00:01:20.862
+Aquí está la trampa. En datos binarios dispersos,
+el generador que olvida las características raras
+
+00:01:20.862 --> 00:01:26.828
+parece más cercano a los datos reales. El más
+cercano fue el más útil en solo tres de ocho
+
+00:01:26.828 --> 00:01:27.425
+datasets.
+
+00:01:28.125 --> 00:01:35.613
+Los mejores generadores alcanzan del 93% al 96% de
+la referencia con datos reales. Con selección de
+
+00:01:35.613 --> 00:01:40.000
+características, WGAN-GP lidera en siete de ocho
+datasets.
+
+00:01:40.700 --> 00:01:46.662
+Las métricas de fidelidad ayudan a descartar
+generadores malos. La utilidad, medida frente a
+
+00:01:46.662 --> 00:01:49.125
+datos reales, tiene la última palabra.
+
+00:01:49.825 --> 00:01:56.998
+Entran datos reales. Salen datos sintéticos
+útiles. Código abierto y mejor herramienta del
+
+00:01:56.998 --> 00:01:57.875
+SBSeg 2025.
+
+00:02:03.000 --> 00:02:06.800
+Entrené el detector solo con datos sintéticos.
+
+00:02:07.200 --> 00:02:08.050
+¿Y?
+
+00:02:08.450 --> 00:02:11.625
+Casi tan bueno como con los datos reales.
+
+00:02:12.025 --> 00:02:15.625
+¿Y las muestras más parecidas a las reales?
+
+00:02:16.025 --> 00:02:19.350
+No fueron las mejores. Olvidan lo que es raro.
+
+00:02:19.750 --> 00:02:22.150
+Mmm. Como yo con las contraseñas.

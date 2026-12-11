@@ -1,0 +1,93 @@
+WEBVTT
+
+00:00:05.150 --> 00:00:08.925
+Our detector missed three new malware families
+this week.
+
+00:00:09.325 --> 00:00:12.000
+It learned from last year's apps.
+
+00:00:12.400 --> 00:00:14.950
+Then train it with more data.
+
+00:00:15.350 --> 00:00:20.100
+Labeled malware is scarce, unbalanced and hard to
+share.
+
+00:00:20.500 --> 00:00:22.325
+So make some up.
+
+00:00:22.725 --> 00:00:25.725
+Make it up... Actually, that might work.
+
+00:00:31.225 --> 00:00:38.000
+Meet MalDataGen, an open framework that generates
+synthetic Android malware data.
+
+00:00:38.700 --> 00:00:46.594
+Every app becomes a row of zeros and ones, one
+column per permission or API call. Most columns
+
+00:00:46.594 --> 00:00:48.525
+are almost always zero.
+
+00:00:49.225 --> 00:00:56.752
+One interface trains six generative models, from
+GANs and autoencoders to latent diffusion, and
+
+00:00:56.752 --> 00:00:59.525
+compares them with the SDV library.
+
+00:01:00.225 --> 00:01:07.028
+Each fold asks three questions. Train on
+synthetic, test on real: is it useful? Train on
+
+00:01:07.028 --> 00:01:13.600
+real, test on synthetic: is it plausible? And a
+real-data reference of the same size.
+
+00:01:14.300 --> 00:01:21.084
+Here is the trap. On sparse binary data, a
+generator that forgets rare features looks closer
+
+00:01:21.084 --> 00:01:27.425
+to the real data. The closest one was the most
+useful in only three of eight datasets.
+
+00:01:28.125 --> 00:01:35.373
+The best generators reach ninety-three to ninety-
+six percent of the real-data reference. With
+
+00:01:35.373 --> 00:01:40.000
+feature selection, WGAN-GP leads in seven of eight
+datasets.
+
+00:01:40.700 --> 00:01:48.225
+Fidelity metrics help discard bad generators.
+Utility, measured against real data, makes the
+
+00:01:48.225 --> 00:01:49.125
+final call.
+
+00:01:49.825 --> 00:01:57.875
+Real data in. Useful synthetic data out. Open
+source, and best tool at SBSeg 2025.
+
+00:02:03.000 --> 00:02:06.800
+I trained the detector on synthetic data only.
+
+00:02:07.200 --> 00:02:08.050
+And?
+
+00:02:08.450 --> 00:02:11.625
+Almost as good as with the real data.
+
+00:02:12.025 --> 00:02:15.625
+And the samples that looked most like the real
+ones?
+
+00:02:16.025 --> 00:02:19.350
+Not the best. They forget what is rare.
+
+00:02:19.750 --> 00:02:22.150
+Hm. Like me with passwords.

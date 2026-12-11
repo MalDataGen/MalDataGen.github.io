@@ -1,0 +1,92 @@
+WEBVTT
+
+00:00:05.150 --> 00:00:08.925
+Nosso detector deixou passar três famílias novas
+de malware esta semana.
+
+00:00:09.325 --> 00:00:12.000
+Ele aprendeu com os aplicativos do ano passado.
+
+00:00:12.400 --> 00:00:14.950
+Então treina com mais dados.
+
+00:00:15.350 --> 00:00:20.100
+Malware rotulado é escasso, desbalanceado e
+difícil de compartilhar.
+
+00:00:20.500 --> 00:00:22.325
+Então inventa.
+
+00:00:22.725 --> 00:00:25.725
+Inventar... Sabe que pode dar certo?
+
+00:00:31.225 --> 00:00:38.000
+Este é o MalDataGen, um framework aberto que gera
+dados sintéticos de malware Android.
+
+00:00:38.700 --> 00:00:45.687
+Cada aplicativo vira uma linha de zeros e uns, uma
+coluna por permissão ou chamada de API. Quase
+
+00:00:45.687 --> 00:00:48.525
+todas as colunas são quase sempre zero.
+
+00:00:49.225 --> 00:00:56.065
+Uma única interface treina seis modelos
+generativos, de GANs e autoencoders à difusão
+
+00:00:56.065 --> 00:00:59.525
+latente, e os compara com a biblioteca SDV.
+
+00:01:00.225 --> 00:01:07.021
+Cada fold responde a três perguntas. Treinar no
+sintético e testar no real: é útil? Treinar no
+
+00:01:07.021 --> 00:01:13.600
+real e testar no sintético: é plausível? E uma
+referência com dados reais do mesmo tamanho.
+
+00:01:14.300 --> 00:01:21.145
+Aqui está a armadilha. Em dados binários esparsos,
+o gerador que esquece as features raras parece
+
+00:01:21.145 --> 00:01:27.425
+mais próximo dos dados reais. O mais próximo foi o
+mais útil em só três de oito datasets.
+
+00:01:28.125 --> 00:01:35.168
+Os melhores geradores chegam a 93% a 96% da
+referência com dados reais. Com seleção de
+
+00:01:35.168 --> 00:01:40.000
+características, a WGAN-GP lidera em sete de oito
+datasets.
+
+00:01:40.700 --> 00:01:47.253
+Métricas de fidelidade ajudam a descartar
+geradores ruins. A utilidade, medida contra dados
+
+00:01:47.253 --> 00:01:49.125
+reais, dá a palavra final.
+
+00:01:49.825 --> 00:01:57.875
+Dados reais entram. Dados sintéticos úteis saem.
+Código aberto e melhor ferramenta do SBSeg 2025.
+
+00:02:03.000 --> 00:02:06.800
+Treinei o detector só com dados sintéticos.
+
+00:02:07.200 --> 00:02:08.050
+E aí?
+
+00:02:08.450 --> 00:02:11.625
+Quase tão bom quanto com os dados reais.
+
+00:02:12.025 --> 00:02:15.625
+E as amostras mais parecidas com as reais?
+
+00:02:16.025 --> 00:02:19.350
+Não foram as melhores. Elas esquecem o que é raro.
+
+00:02:19.750 --> 00:02:22.150
+Hum. Igual a mim com senhas.
