@@ -1,0 +1,15 @@
+*Itens obrigatórios dos sites dos trabalhos*
+Modelo: https://maldatagen.github.io/
+
+1. *Trilíngue:* PT, EN e ES
+2. *Abertura:* problema e pergunta de pesquisa
+3. *Timeline* da trajetória (desafios, desenvolvimento, resultados)
+4. *Vídeo animado* curto, com legendas nos 3 idiomas
+5. *Slides 3D* interativos (cerca de 11 telas)
+6. *Gráfico de resultados* com baseline
+7. *Mapa* de artigos e repositórios
+8. *Publicações* com DOI e código
+9. *Repositórios* com a contribuição do aluno
+10. *Prêmios*
+11. *Rodapé:* ORCID, Lattes, financiadores e BibTeX
+12. *Qualidade:* GitHub Pages, celular, acessibilidade, Lighthouse ≥ 95

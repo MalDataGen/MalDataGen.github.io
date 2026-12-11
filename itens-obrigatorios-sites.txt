@@ -1,0 +1,28 @@
+ITENS OBRIGATÓRIOS DOS SITES DE TRABALHOS
+Modelo de referência: https://maldatagen.github.io/
+
+1. Site trilíngue (PT, EN, ES): três versões completas (/, /en/, /es/) com a mesma estrutura, seletor de idioma no topo e hreflang no <head>.
+
+2. Abertura com a pergunta de pesquisa: nível, curso, instituição e período, título em linguagem acessível, o problema em um parágrafo e botões para resultados, vídeo, apresentação e código.
+
+3. Timeline da trajetória: linha do tempo horizontal e clicável; cada marco classificado como desafio, desenvolvimento ou resultado, contando o que travou, o que foi construído e o que saiu dali; marcos premiados com estrela.
+
+4. Vídeo animado: história curta (menos de 3 min) com personagens, narração e trilha sonora, legendas em PT, EN e ES, capa, link para baixar o MP4 e aviso de conteúdo gerado por IA quando houver.
+
+5. Slides 3D interativos: cerca de 11 telas (problema, desafios, estado da arte, solução, contribuições, resultados), nos três idiomas, abertos direto no navegador.
+
+6. Gráfico de resultados: com a referência de comparação (baseline) visível, a métrica explicada e de 3 a 4 achados em frases curtas.
+
+7. Mapa da produção: artigos e repositórios por tema e ano, com filtros (artigos, repositórios, primeiro autor, código próprio); ao passar o mouse ou o foco do teclado sobre um item, acende o que está ligado a ele.
+
+8. Lista de publicações: por ano, com o nome do aluno destacado e links para DOI, arXiv e código.
+
+9. Tabela de repositórios: o que é cada um, a contribuição do aluno (commits) e os trabalhos ligados, com a data do levantamento.
+
+10. Prêmios e reconhecimentos: cada um com o evento, o ano e o trabalho premiado.
+
+11. Rodapé acadêmico: projetos e financiadores, ORCID, Lattes, GitHub e Google Scholar, BibTeX de "Como citar" e a fonte dos dados.
+
+12. Qualidade técnica: hospedagem no GitHub Pages, layout que funciona no celular (sem rolagem horizontal em 390 px), acessibilidade (navegação por teclado, legendas, texto alternativo), Lighthouse com nota mínima de 95 e UTF-8 com português impecável.
+
+Observação: o mapa da produção (item 7) é recomendado quando há muitos trabalhos; num TCC com um ou dois artigos, a lista de publicações (item 8) é suficiente.
