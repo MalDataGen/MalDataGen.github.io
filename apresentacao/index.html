@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MalDataGen: dados sintéticos contra malware Android (apresentação)</title>
+    <meta name="description" content="Apresentação do mestrado de Angelo Nogueira: problema, desafios, estado da arte, MalDataGen, contribuições e resultados.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- As fontes entram por inicio.js sem bloquear a primeira pintura; sem JavaScript, pelo noscript. -->
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;family=IBM+Plex+Mono:wght@400;600&amp;display=swap"></noscript>
+    <link rel="stylesheet" href="apresentacao.css">
+    <!-- three.js com versão exata fixada e integridade conferida (SRI). -->
+    <script type="importmap">
+      {
+        "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" },
+        "integrity": {
+          "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js": "sha384-8/hf5tabFfIo0BPku31TKUvGIKpWGYaMwNtlSNqNyZzXgZCMd4lnOGWbJElML9dv"
+        }
+      }
+    </script>
+    <script src="inicio.js"></script>
+    <script src="textos.js" defer></script>
+    <script src="deck.js" defer></script>
+    <script type="module" src="cena3d.mjs"></script>
+  </head>
+  <body>
+    <canvas id="cena3d" class="cena3d" aria-hidden="true"></canvas>
+    <div id="veu" class="veu" aria-hidden="true"></div>
+
+    <main id="palco" class="palco">
+      <!-- 1. Título -->
+      <section class="slide" id="s1" data-cena="titulo" aria-labelledby="t1">
+        <p class="rot r" data-i18n="s1-rot">Dissertação de mestrado</p>
+        <h1 class="capa r" id="t1" data-i18n="s1-titulo">Dados sintéticos contra malware Android</h1>
+        <p class="subtitulo r" data-i18n="s1-sub">Da primeira cGAN ao MalDataGen</p>
+        <hr class="filete r">
+        <p class="autor r">Angelo Gaspar Diniz Nogueira</p>
+        <p class="apoio r" data-i18n="s1-inst">Mestrado em Engenharia de Software, UNIPAMPA, 2024 a 2026</p>
+      </section>
+
+      <!-- 2. Problema -->
+      <section class="slide" id="s2" data-cena="problema" aria-labelledby="t2">
+        <p class="rot r" data-i18n="s2-rot">Problema</p>
+        <h2 class="titulo r" id="t2" data-i18n="s2-titulo">Um detector é tão bom quanto os dados que o treinam</h2>
+        <ul class="itens">
+          <li class="r"><strong data-i18n="s2-a">Escassez</strong> <span data-i18n="s2-a2">rotular exige análise especializada</span></li>
+          <li class="r"><strong data-i18n="s2-b">Desbalanceamento</strong> <span data-i18n="s2-b2">de 10,5% a 53% de malware</span></li>
+          <li class="r"><strong data-i18n="s2-c">Compartilhamento</strong> <span data-i18n="s2-c2">barreiras legais e de privacidade</span></li>
+          <li class="r"><strong data-i18n="s2-d">Envelhecimento</strong> <span data-i18n="s2-d2">o malware evolui e o dataset envelhece</span></li>
+        </ul>
+      </section>
+
+      <!-- 3. Desafios -->
+      <section class="slide" id="s3" data-cena="desafios" aria-labelledby="t3">
+        <p class="rot r" data-i18n="s3-rot">Desafios</p>
+        <h2 class="titulo r" id="t3" data-i18n="s3-titulo">Dados de malware não são imagens</h2>
+        <ul class="itens itens--simples">
+          <li class="r" data-i18n="s3-a">Tabulares, binários e esparsos</li>
+          <li class="r" data-i18n="s3-b">Aumento de dados de imagem e texto não se transfere</li>
+          <li class="r" data-i18n="s3-c">Cada dataset exigia ajustar hiperparâmetros</li>
+          <li class="r" data-i18n="s3-d">Métricas de fidelidade instáveis e discordantes</li>
+        </ul>
+      </section>
+
+      <!-- 4. Estado da arte -->
+      <section class="slide" id="s4" data-cena="estado" aria-labelledby="t4">
+        <p class="rot r" data-i18n="s4-rot">Estado da arte</p>
+        <h2 class="titulo r" id="t4" data-i18n="s4-titulo">O que já existia</h2>
+        <ul class="itens">
+          <li class="r"><strong>DroidAugmentor</strong> <span data-i18n="s4-a2">cGAN do grupo para aumentar datasets (SBSeg 2023)</span></li>
+          <li class="r"><strong>SDV</strong> <span data-i18n="s4-b2">Gaussian Copula, CTGAN e TVAE</span></li>
+          <li class="r"><strong data-i18n="s4-c">Fidelidade</strong> <span data-i18n="s4-c2">medida por distância e similaridade do cosseno</span></li>
+        </ul>
+        <p class="lacuna r"><strong data-i18n="s4-d">Lacuna:</strong> <span data-i18n="s4-d2">comparar famílias de geradores sob o mesmo protocolo</span></p>
+      </section>
+
+      <!-- 5. Solução proposta -->
+      <section class="slide" id="s5" data-cena="solucao" aria-labelledby="t5">
+        <p class="rot r" data-i18n="s5-rot">Solução proposta</p>
+        <h2 class="manchete r" id="t5">MalDataGen</h2>
+        <p class="texto r" data-i18n="s5-sub">Framework aberto e modular para gerar e avaliar dados tabulares sintéticos</p>
+        <ul class="itens itens--simples">
+          <li class="r" data-i18n="s5-a">6 geradores: cGAN, WGAN-GP, autoencoder, VAE, VQ-VAE e difusão latente</li>
+          <li class="r" data-i18n="s5-b">Baselines do SDV pela mesma interface</li>
+          <li class="r" data-i18n="s5-c">Avaliação TR–TS e TS–TR com 7 classificadores</li>
+        </ul>
+      </section>
+
+      <!-- 6. Contribuições -->
+      <section class="slide" id="s6" data-cena="contribuicoes" data-denso aria-labelledby="t6">
+        <p class="rot r" data-i18n="s6-rot">Contribuições</p>
+        <h2 class="titulo r" id="t6" data-i18n="s6-titulo">Do artefato ao método</h2>
+        <ul class="itens itens--compacto">
+          <li class="r"><strong>MalSynGen</strong> <span data-i18n="s6-a2">cGAN com avaliação de fidelidade e utilidade (JBCS 2026)</span></li>
+          <li class="r"><strong>MalDataGen</strong> <span data-i18n="s6-b2">melhor ferramenta no SBSeg 2025</span></li>
+          <li class="r"><strong data-i18n="s6-c">Super-métrica</strong> <span data-i18n="s6-c2">desvio-padrão de 0,026 contra 0,083 do cosseno</span></li>
+          <li class="r"><strong>Tune3</strong> <span data-i18n="s6-d2">até 44% menos tempo de busca de hiperparâmetros</span></li>
+          <li class="r"><strong>Malware DataLab</strong> <span data-i18n="s6-e2">76 participantes, 84,6% de conclusão das tarefas, NPS de cerca de 81</span></li>
+        </ul>
+      </section>
+
+      <!-- 7. BENCHMARK (manuscrito em preparação): avaliação. Slide removível como bloco. -->
+      <section class="slide" id="s7" data-cena="avaliacao" aria-labelledby="t7">
+        <p class="rot r" data-i18n="s7-rot">Estudo comparativo (manuscrito em preparação)</p>
+        <h2 class="titulo r" id="t7" data-i18n="s7-titulo">Três perguntas por fold</h2>
+        <ul class="itens">
+          <li class="r"><strong data-i18n="s7-a">TS–TR, utilidade</strong> <span data-i18n="s7-a2">o sintético substitui o real no treino?</span></li>
+          <li class="r"><strong data-i18n="s7-b">TR–TS, plausibilidade</strong> <span data-i18n="s7-b2">um detector treinado com dados reais acerta as amostras?</span></li>
+          <li class="r"><strong data-i18n="s7-c">TR–TR, referência</strong> <span data-i18n="s7-c2">quanto se perde ao trocar o real pelo sintético?</span></li>
+        </ul>
+        <p class="apoio r" data-i18n="s7-d">8 datasets, de 141 a 6.002 features binárias, 5 folds, 7 classificadores</p>
+      </section>
+      <!-- fim do slide 7 (benchmark) -->
+
+      <!-- 8. BENCHMARK (manuscrito em preparação): resultados de F1. Slide removível como bloco. -->
+      <section class="slide" id="s8" data-cena="resultados" aria-labelledby="t8">
+        <p class="rot r" data-i18n="s8-rot">Resultados</p>
+        <h2 class="gigante r" id="t8"><span data-i18n="s8-num">93–96%</span> <span class="gigante-legenda" data-i18n="s8-titulo">da referência real</span></h2>
+        <p class="texto r" data-i18n="s8-a">VAE, WGAN-GP e TVAE empatam no topo, sem diferença significativa</p>
+        <p class="texto r" data-i18n="s8-b">Com seleção de características, a WGAN-GP lidera em 7 de 8 datasets</p>
+        <ul class="legenda r">
+          <li><span class="amostra amostra--mdg"></span><span>MalDataGen</span></li>
+          <li><span class="amostra amostra--sdv"></span><span data-i18n="s8-leg-sdv">SDV, configuração padrão</span></li>
+          <li><span class="amostra amostra--ref"></span><span><span data-i18n="s8-leg-ref">Referência real (TR–TR)</span>: <span data-num="92.5" data-dec="2">92,50</span>%</span></li>
+        </ul>
+        <p class="fonte r" data-i18n="s8-fonte">F1 médio (%) da Random Forest em TS–TR, 8 datasets completos</p>
+        <ol class="barras-alt" aria-label="F1 por gerador" data-i18n-aria="s8-aria">
+          <li><span>WGAN-GP</span> <span data-num="85.91" data-dec="2">85,91</span></li>
+          <li><span>VAE</span> <span data-num="86.92" data-dec="2">86,92</span></li>
+          <li><span>LDM</span> <span data-num="81.99" data-dec="2">81,99</span></li>
+          <li><span>TVAE</span> <span data-num="88.58" data-dec="2">88,58</span></li>
+          <li><span>CTGAN</span> <span data-num="52.81" data-dec="2">52,81</span></li>
+          <li><span>Copula</span> <span data-num="69.7" data-dec="2">69,70</span></li>
+        </ol>
+      </section>
+      <!-- fim do slide 8 (benchmark) -->
+
+      <!-- 9. BENCHMARK (manuscrito em preparação): achado central. Slide removível como bloco. -->
+      <section class="slide" id="s9" data-cena="raro" aria-labelledby="t9">
+        <p class="rot r" data-i18n="s9-rot">Achado central</p>
+        <h2 class="titulo r" id="t9" data-i18n="s9-titulo">A distância média premia quem esquece o raro</h2>
+        <ul class="itens itens--simples">
+          <li class="r" data-i18n="s9-a">O gerador mais próximo foi o mais útil em só 3 de 8 datasets completos</li>
+          <li class="r" data-i18n="s9-b">A MMD acertou em 7 de 8 completos e 8 de 8 reduzidos</li>
+        </ul>
+        <p class="lema r" data-i18n="s9-c">Fidelidade descarta, utilidade decide.</p>
+      </section>
+      <!-- fim do slide 9 (benchmark) -->
+
+      <!-- 10. Produção -->
+      <section class="slide" id="s10" data-cena="producao" aria-labelledby="t10">
+        <p class="rot r" data-i18n="s10-rot">Produção</p>
+        <h2 class="titulo r" id="t10" data-i18n="s10-titulo">Três anos de trabalho aberto</h2>
+        <dl class="numeros">
+          <div class="r"><dt data-i18n="s10-a">publicações</dt><dd data-contar="20">20</dd></div>
+          <div class="r"><dt data-i18n="s10-b">repositórios públicos</dt><dd data-contar="24">24</dd></div>
+          <div class="r"><dt data-i18n="s10-c">commits do Angelo</dt><dd data-contar="729">729</dd></div>
+          <div class="r"><dt data-i18n="s10-d">prêmios e distinções</dt><dd data-contar="6">6</dd></div>
+        </dl>
+        <p class="apoio r" data-i18n="s10-e">Melhor ferramenta no SBSeg 2025 e melhor artigo no WRSeg 2024</p>
+      </section>
+
+      <!-- 11. Encerramento -->
+      <section class="slide" id="s11" data-cena="fim" aria-labelledby="t11">
+        <p class="rot r" data-i18n="s11-rot">Encerramento</p>
+        <h2 class="manchete r" id="t11" data-i18n="s11-titulo">Obrigado</h2>
+        <p class="autor r">Angelo Gaspar Diniz Nogueira</p>
+        <ul class="links">
+          <li class="r"><span class="links-rot" data-i18n="s11-site">Site</span> <a href="https://maldatagen.github.io/">maldatagen.github.io</a></li>
+          <li class="r"><span class="links-rot">GitHub</span> <a href="https://github.com/SBSeg25/MalDataGen" target="_blank" rel="noopener">github.com/SBSeg25/MalDataGen</a></li>
+          <li class="r"><span class="links-rot" data-i18n="s11-artigo">Artigo</span> <a href="https://doi.org/10.5753/jbcs.2026.5655" target="_blank" rel="noopener">doi.org/10.5753/jbcs.2026.5655</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <div class="idiomas" role="group" aria-label="Idioma" data-i18n-aria="idioma">
+      <button type="button" class="idioma" data-lang="pt-BR" lang="pt-BR" aria-pressed="true">PT</button>
+      <button type="button" class="idioma" data-lang="en" lang="en" aria-pressed="false">EN</button>
+      <button type="button" class="idioma" data-lang="es" lang="es" aria-pressed="false">ES</button>
+    </div>
+
+    <nav class="controles" aria-label="Navegação dos slides" data-i18n-aria="nav">
+      <button type="button" class="seta" id="anterior" aria-label="Slide anterior" data-i18n-aria="anterior">&#8592;</button>
+      <p class="contador" id="contador" aria-live="polite">1 / 11</p>
+      <button type="button" class="seta" id="proximo" aria-label="Próximo slide" data-i18n-aria="proximo">&#8594;</button>
+      <button type="button" class="seta" id="tela-cheia" aria-label="Tela cheia (F)" data-i18n-aria="tela"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    </nav>
+    <div class="progresso" aria-hidden="true"><div class="progresso-barra" id="progresso"></div></div>
+  </body>
+</html>

@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Synthetic data against Android malware: Angelo Nogueira's master's research</title>
+    <meta name="description" content="The master's research of Angelo Gaspar Diniz Nogueira (UNIPAMPA): from a cGAN for tabular Android malware data to MalDataGen and a benchmark of deep generative models. Timeline, results, publication map and repositories.">
+    <meta property="og:title" content="Synthetic data against Android malware: Angelo Nogueira's master's research">
+    <meta property="og:description" content="Timeline, results, publications and repositories from Angelo Nogueira's master's research on synthetic data generation for Android malware detection.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#f4f6f8">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" hreflang="pt-BR" href="https://maldatagen.github.io/">
+    <link rel="alternate" hreflang="en" href="https://maldatagen.github.io/en/">
+    <link rel="alternate" hreflang="es" href="https://maldatagen.github.io/es/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap">
+    <link rel="stylesheet" href="../assets/site.css">
+    <script src="../assets/site.js" defer></script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Skip to content</a>
+
+    <header class="topo">
+      <nav class="faixa topo__barra" aria-label="Site sections">
+        <a class="topo__marca" href="#inicio"><img src="../assets/favicon.svg" width="26" height="26" alt="">Angelo Nogueira</a>
+        <ul class="topo__links">
+          <li><a href="#problema">Problem</a></li>
+          <li><a href="#video">Video</a></li>
+          <li><a href="#trajetoria">Timeline</a></li>
+          <li><a href="#benchmark">Benchmark</a></li>
+          <li><a href="#resultados">Results</a></li>
+          <li><a href="#mapa">Map</a></li>
+          <li><a href="#publicacoes">Publications</a></li>
+          <li><a href="#repositorios">Repositories</a></li>
+          <li><a href="#premios">Awards</a></li>
+        </ul>
+        <div class="topo__fim">
+          <ul class="idiomas" aria-label="Language">
+            <li><a href="../" hreflang="pt-BR" lang="pt-BR" title="Português">PT</a></li>
+            <li><a href="./" hreflang="en" lang="en" aria-current="true" title="English">EN</a></li>
+            <li><a href="../es/" hreflang="es" lang="es" title="Español">ES</a></li>
+          </ul>
+          <a class="botao topo__github" href="https://github.com/SBSeg25/MalDataGen" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+</svg>GitHub</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="conteudo">
+      <section class="faixa hero" id="inicio" aria-labelledby="titulo-principal">
+        <div>
+          <p class="kicker">Master's in Software Engineering · UNIPAMPA · <span class="sem-quebra">2024–2026</span></p>
+          <h1 id="titulo-principal">Synthetic Android malware data, from the first cGAN to the benchmark</h1>
+          <p class="hero__lede">Malware detectors learn from data that is scarce, imbalanced, hard to share and quick to age. This master's research investigated whether deep generative models can produce tabular data that replaces real data in training, and how to choose the right generator without being misled by the metrics.</p>
+          <p class="hero__autor"><strong>Angelo Gaspar Diniz Nogueira</strong> · Federal University of Pampa (UNIPAMPA), Alegrete, RS</p>
+          <ul class="acoes">
+            <li><a class="botao botao--principal" href="#resultados">See the results</a></li>
+            <li><a class="botao" href="#video">Watch the video</a></li>
+            <li><a class="botao" href="../apresentacao/?lang=en">3D presentation</a></li>
+            <li><a class="botao" href="https://github.com/SBSeg25/MalDataGen" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+</svg>MalDataGen</a></li>
+          </ul>
+          <ul class="hero__links">
+            <li><a href="https://doi.org/10.5753/jbcs.2026.5655" target="_blank" rel="noopener">JBCS article</a></li>
+            <li><a href="https://orcid.org/0009-0002-7765-3475" target="_blank" rel="noopener">ORCID</a></li>
+            <li><a href="http://lattes.cnpq.br/1755764624768158" target="_blank" rel="noopener">Lattes</a></li>
+            <li><a href="https://scholar.google.com/citations?user=37_92U0AAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
+          </ul>
+          <dl class="numeros cartao">
+            <div><dt>publications, plus the benchmark manuscript</dt><dd>20</dd></div>
+            <div><dt>public repositories</dt><dd>24</dd></div>
+            <div><dt>commits by Angelo</dt><dd>729</dd></div>
+            <div><dt>awards and honors</dt><dd>6</dd></div>
+          </dl>
+        </div>
+
+        <aside class="demo cartao" aria-labelledby="demo-titulo">
+          <h2 class="demo__titulo" id="demo-titulo">Why distance is misleading</h2>
+          <p class="demo__texto">Each row is a malicious app; each column, a binary feature (a permission, an API call). Red means the feature is present. Left of the dashed lines are the frequent features; to the right, the rare ones. Make the generator forget the rare features and watch the distance.</p>
+          <div class="demo__matrizes">
+            <figure class="demo__painel">
+              <figcaption><span class="amostra amostra--real" aria-hidden="true"></span>Real data</figcaption>
+              <canvas id="matriz-real" width="240" height="200" role="img" aria-label="Matrix of real samples: a few frequent features and many rare features, present in only a few samples."></canvas>
+            </figure>
+            <figure class="demo__painel">
+              <figcaption><span class="amostra amostra--sintetico" aria-hidden="true"></span>Generator</figcaption>
+              <canvas id="matriz-sintetica" width="240" height="200" role="img" aria-label="Matrix of synthetic samples, which changes with the rare-feature control."></canvas>
+            </figure>
+          </div>
+          <div class="demo__controle">
+            <label for="controle-raras">How often the generator produces the rare features</label>
+            <input id="controle-raras" type="range" min="0" max="100" step="5" value="100" aria-describedby="escala-raras">
+            <div class="demo__escala" id="escala-raras"><span>never</span><span>as in the real data</span></div>
+          </div>
+          <dl class="demo__leituras" aria-live="polite">
+            <div><dt>expected Hamming distance between a real and a generated sample (between two real ones: 11.74)</dt><dd id="leitura-distancia">11.74</dd></div>
+            <div><dt>rare features that appear in the generated samples</dt><dd id="leitura-cobertura">29 of 36</dd></div>
+          </dl>
+          <p class="demo__nota">The distance shrinks when the generator stops producing what is rare. In sparse binary data, the mean real-to-synthetic distance rewards precisely the least diverse generator. In the paper, the closest generator was the most useful in only 3 of the 8 full datasets.</p>
+          <noscript><p class="demo__nota">The interactive demonstration requires JavaScript; the full argument is in the results section.</p></noscript>
+        </aside>
+      </section>
+
+
+      <section class="faixa secao" id="problema" aria-labelledby="problema-titulo">
+        <p class="kicker">01 · The problem</p>
+        <h2 id="problema-titulo">Malware detectors are only as good as the data that trains them</h2>
+        <p class="secao__intro">The number of Android devices and malicious samples keeps growing, but the labeled datasets used to train detectors do not keep pace. Synthetic data promises to tackle four problems at once.</p>
+        <ul class="quatro">
+          <li class="cartao"><strong>Scarcity</strong><span>Labeling an app requires expert analysis or antivirus consensus, and samples from some families are rare.</span></li>
+          <li class="cartao"><strong>Imbalance</strong><span>In the datasets studied, the fraction of malware ranges from 10.5% to 53%, which distorts metrics such as accuracy and F1.</span></li>
+          <li class="cartao"><strong>Sharing</strong><span>Distributing real samples runs into legal and privacy issues; synthetic vectors circulate with fewer restrictions.</span></li>
+          <li class="cartao"><strong>Aging</strong><span>Malware evolves, and a dataset collected today soon loses its representativeness.</span></li>
+        </ul>
+      </section>
+
+
+      <section class="faixa secao" id="video" aria-labelledby="video-titulo">
+        <p class="kicker">02 · Video and presentation</p>
+        <h2 id="video-titulo">MalDataGen in under three minutes</h2>
+        <p class="secao__intro">A short story that introduces the problem, MalDataGen and the results of the study. Audio in English, with subtitles in Portuguese, English and Spanish.</p>
+        <div class="video-grade">
+          <figure class="video cartao">
+            <video controls preload="none" playsinline width="1920" height="1080" poster="../assets/video/capa.jpg" aria-describedby="video-legenda">
+              <source src="../assets/video/maldatagen.mp4" type="video/mp4">
+              <track kind="subtitles" srclang="pt" label="Português" src="../assets/video/maldatagen-pt.vtt">
+              <track kind="subtitles" srclang="en" label="English" src="../assets/video/maldatagen-en.vtt" default>
+              <track kind="subtitles" srclang="es" label="Español" src="../assets/video/maldatagen-es.vtt">
+            </video>
+            <figcaption id="video-legenda">Illustrative animation made with AI. <a href="../assets/video/maldatagen.mp4" download>Download the video (MP4)</a></figcaption>
+          </figure>
+          <aside class="chamada cartao" aria-labelledby="apres-titulo">
+            <p class="kicker">Presentation</p>
+            <h3 id="apres-titulo">The work in eleven screens</h3>
+            <p>A concise, interactive 3D presentation: problem, challenges, state of the art, proposed solution, contributions and results.</p>
+            <ul class="chamada__lista" aria-label="Presentation languages">
+              <li>Portuguese</li>
+              <li>English</li>
+              <li>Spanish</li>
+            </ul>
+            <a class="botao botao--principal" href="../apresentacao/?lang=en">Open the presentation</a>
+          </aside>
+        </div>
+      </section>
+
+      <section class="faixa secao" id="trajetoria" aria-labelledby="trajetoria-titulo">
+        <p class="kicker">03 · Timeline</p>
+        <h2 id="trajetoria-titulo">Three years, from a tool to a research question</h2>
+        <p class="secao__intro">The journey begins with a collaboration on a cGAN for dataset augmentation, moves through building tools and platforms, and ends with a study that questions how the field evaluates synthetic data. Each milestone records what got stuck, what was built and what came out of it.</p>
+        <ul class="legenda-tipos" aria-label="Milestone legend">
+          <li class="tipo tipo--desafio">Challenge</li>
+          <li class="tipo tipo--desenvolvimento">Development</li>
+          <li class="tipo tipo--resultado">Result</li>
+        </ul>
+
+        <div class="tl" data-tl>
+          <div class="tl__barra">
+            <ol class="tl__trilho" aria-label="Timeline milestones">
+            <li class="tl__ano tl__ano--1">
+              <span class="tl__ano-rotulo">up to 2023</span>
+              <ol>
+                <li><a class="tl__no" href="#marco-01" data-alvo="marco-01"><span class="tl__data">2022–23</span><span class="tl__nome">First contact</span></a></li>
+              </ol>
+            </li>
+            <li class="tl__ano tl__ano--3">
+              <span class="tl__ano-rotulo">2024</span>
+              <ol>
+                <li><a class="tl__no" href="#marco-02" data-alvo="marco-02"><span class="tl__data">2024</span><span class="tl__nome">Master's and DataLab</span></a></li>
+                <li><a class="tl__no" href="#marco-03" data-alvo="marco-03"><span class="tl__data">Jul–Sep</span><span class="tl__nome">MalSynGen<span class="tl__estrela" aria-hidden="true">★</span><span class="sr"> (awarded)</span></span></a></li>
+                <li><a class="tl__no" href="#marco-04" data-alvo="marco-04"><span class="tl__data">Oct–Nov</span><span class="tl__nome">Optimization<span class="tl__estrela" aria-hidden="true">★</span><span class="sr"> (awarded)</span></span></a></li>
+              </ol>
+            </li>
+            <li class="tl__ano tl__ano--3">
+              <span class="tl__ano-rotulo">2025</span>
+              <ol>
+                <li><a class="tl__no" href="#marco-05" data-alvo="marco-05"><span class="tl__data">2024–25</span><span class="tl__nome">Modular framework</span></a></li>
+                <li><a class="tl__no" href="#marco-06" data-alvo="marco-06"><span class="tl__data">Sep</span><span class="tl__nome">MalDataGen<span class="tl__estrela" aria-hidden="true">★</span><span class="sr"> (awarded)</span></span></a></li>
+                <li><a class="tl__no" href="#marco-07" data-alvo="marco-07"><span class="tl__data">Nov–Dec</span><span class="tl__nome">Tune3 and arXiv<span class="tl__estrela" aria-hidden="true">★</span><span class="sr"> (awarded)</span></span></a></li>
+              </ol>
+            </li>
+            <li class="tl__ano tl__ano--4">
+              <span class="tl__ano-rotulo">2026</span>
+              <ol>
+                <li><a class="tl__no" href="#marco-08" data-alvo="marco-08"><span class="tl__data">1st half</span><span class="tl__nome">Journals</span></a></li>
+                <li><a class="tl__no" href="#marco-09" data-alvo="marco-09"><span class="tl__data">Jun–Sep</span><span class="tl__nome">Data and platform</span></a></li>
+                <li><a class="tl__no" href="#marco-10" data-alvo="marco-10"><span class="tl__data">Oct–Dec</span><span class="tl__nome">Benchmark</span></a></li>
+                <li><a class="tl__no" href="#marco-11" data-alvo="marco-11"><span class="tl__data">2026</span><span class="tl__nome">Defense</span></a></li>
+              </ol>
+            </li>
+            </ol>
+          </div>
+          <ol class="linha">
+          <li class="marco cartao" id="marco-01">
+              <div class="marco__cabeca">
+                <p class="marco__num">Milestone 01 of 11</p>
+                <p class="marco__quando">2022 and 2023<small>undergraduate</small></p>
+                <h3>First contact with deep learning and malware</h3>
+              </div>
+              <ul class="marco__itens">
+                <li><span class="tipo tipo--desenvolvimento"><span class="sr">Development:</span></span><span>While still an undergraduate in Computer Science (UNIPAMPA, 2018 to 2023), joins the RNP project on deep learning techniques for networks and distributed systems.</span></li>
+                <li><span class="tipo tipo--desenvolvimento"><span class="sr">Development:</span></span><span>Contributes to <a href="#repo-droidaugmentor">DroidAugmentor</a>, the group's tool for training and evaluating cGANs, presented at SBSeg 2023.</span></li>
+                <li><span class="tipo tipo--desafio"><span class="sr">Challenge:</span></span><span>Malware data is tabular, binary and sparse. Established data augmentation techniques come from images and text and do not transfer directly.</span></li>
+              </ul>
+            </li>
+
+          <li class="marco cartao" id="marco-02">
+              <div class="marco__cabeca">
+                <p class="marco__num">Milestone 02 of 11</p>
+                <p class="marco__quando">First half of 2024<small>start of the master's</small></p>
+                <h3>The master's and the GT Malware DataLab</h3>
+              </div>
+              <ul class="marco__itens">
+                <li><span class="tipo tipo--desenvolvimento"><span class="sr">Development:</span></span><span>Enters the master's program in Software Engineering at UNIPAMPA and joins RNP's GT Malware DataLab (2024 and 2025), a teaching and experimentation platform with synthetic data for the "Hackers do Bem" program.</span></li>
+                <li><span class="tipo tipo--resultado"><span class="sr">Result:</span></span><span>Co-authors the evaluation of <a href="#pub-dind24">Docker in Docker for microservices</a> (Euromicro PDP 2024), the basis of the container infrastructure the platform would use.</span></li>
+              </ul>
+            </li>
+
+          <li class="marco cartao" id="marco-03">
+              <div class="marco__cabeca">
+                <p class="marco__num">Milestone 03 of 11</p>
+                <p class="marco__quando">July to September 2024<small>SBSeg 2024</small></p>
+                <h3>MalSynGen is born</h3>
+                <span class="marco__premio">Honorable mention and distinguished artifact at SBSeg 2024</span>
+              </div>
+              <ul class="marco__itens">
+                <li><span class="tipo tipo--desafio"><span class="sr">Challenge:</span></span><span>The cGAN only produced faithful and useful data after an empirical exploration of hyperparameters, carried out dataset by dataset.</span></li>
+                <li><span class="tipo tipo--desenvolvimento"><span class="sr">Development:</span></span><span>Creates <a href="#repo-malsyngen-sf">MalSynGen</a>, with its own cGAN, evaluation of statistical fidelity and of utility in classifiers (280 commits in the artifact repository).</span></li>
+                <li><span class="tipo tipo--resultado"><span class="sr">Result:</span></span><span><a href="#pub-sbseg24">Case study in the main track</a> with four datasets and a <a href="#pub-malsyngen24">tool paper</a> at the Tools Session. Co-author of <a href="#pub-sigapi24">SigAPI AutoCraft</a>.</span></li>
+              </ul>
+            </li>
+
+          <li class="marco cartao" id="marco-04">
+              <div class="marco__cabeca">
+                <p class="marco__num">Milestone 04 of 11</p>
+                <p class="marco__quando">October and November 2024<small>SSCAD, ERES and ERRC</small></p>
+                <h3>Hyperparameters, cost and an interface for teaching</h3>
+                <span class="marco__premio">Best paper at WRSeg 2024</span>
+              </div>
+              <ul class="marco__itens">
+                <li><span class="tipo tipo--desafio"><span class="sr">Challenge:</span></span><span>Tuning a cGAN on ten datasets costs CPU, memory and time, and nobody knew how much each hyperparameter weighed on data quality.</span></li>
+                <li><span class="tipo tipo--resultado"><span class="sr">Result:</span></span><span><a href="#pub-hp24">Hyperparameter optimization study of DroidAugmentor</a> on 10 datasets, measuring utility, similarity and resource consumption.</span></li>
+                <li><span class="tipo tipo--desenvolvimento"><span class="sr">Development:</span></span><span><a href="#pub-gui24">MalSynGen graphical interface</a> and <a href="#pub-cloud24">Cloud AutoDroid</a>, the backend that runs the generative AI tools as a service. In parallel, <a href="#pub-sscad24">performance and energy with CUDA DP</a> (SSCAD 2024).</span></li>
+              </ul>
+            </li>
+
+          <li class="marco cartao" id="marco-05">
+              <div class="marco__cabeca">
+                <p class="marco__num">Milestone 05 of 11</p>
+                <p class="marco__quando">Late 2024 to mid-2025<small>from tool to framework</small></p>
+                <h3>A modular framework: SynDataGen becomes MalDataGen</h3>
+              </div>
+              <ul class="marco__itens">
+                <li><span class="tipo tipo--desafio"><span class="sr">Challenge:</span></span><span>A single cGAN cannot tell which family of models works best. Architectures had to be compared under the same protocol, including against established libraries such as SDV.</span></li>
+                <li><span class="tipo tipo--desenvolvimento"><span class="sr">Development:</span></span><span>With Kayuã Paim, builds <a href="#repo-syntheticocean">SyntheticOcean</a> and then <a href="#repo-maldatagen">MalDataGen</a>: cGAN, WGAN-GP, autoencoder, VAE, VQ-VAE and latent diffusion, TR–TS and TS–TR evaluation, seven classifiers and an interface to SDV.</span></li>
+              </ul>
+            </li>
+
+          <li class="marco cartao" id="marco-06">
+              <div class="marco__cabeca">
+                <p class="marco__num">Milestone 06 of 11</p>
+                <p class="marco__quando">September 2025<small>SBSeg 2025</small></p>
+                <h3>MalDataGen and the metrics problem</h3>
+                <span class="marco__premio">Best tool at the SBSeg 2025 Tools Session</span>
+              </div>
+              <ul class="marco__itens">
+                <li><span class="tipo tipo--resultado"><span class="sr">Result:</span></span><span><a href="#pub-maldatagen25">MalDataGen at the Tools Session</a>, outperforming SDV in the paper's evaluation.</span></li>
+                <li><span class="tipo tipo--desafio"><span class="sr">Challenge:</span></span><span>Fidelity metrics proved unstable and disagreed with one another.</span></li>
+                <li><span class="tipo tipo--resultado"><span class="sr">Result:</span></span><span>A <a href="#pub-supermetrica25">super-metric</a> that aggregates eight measures across four dimensions, with a standard deviation three times smaller than cosine similarity.</span></li>
+              </ul>
+            </li>
+
+          <li class="marco cartao" id="marco-07">
+              <div class="marco__cabeca">
+                <p class="marco__num">Milestone 07 of 11</p>
+                <p class="marco__quando">November and December 2025<small>ERRC/WRSeg 2025 and arXiv</small></p>
+                <h3>Optimization cost and the first open versions</h3>
+                <span class="marco__premio">Honorable mention at WRSeg 2025</span>
+              </div>
+              <ul class="marco__itens">
+                <li><span class="tipo tipo--resultado"><span class="sr">Result:</span></span><span><a href="#pub-tune3">Tune3</a>, a multistage optimization that matches or beats Random Search with up to 44% less search time; <a href="#pub-supermetric25">super-metric integrated into MalDataGen</a>; <a href="#pub-integrity25">evaluation of the Play Integrity API</a>.</span></li>
+                <li><span class="tipo tipo--desenvolvimento"><span class="sr">Development:</span></span><span>Versions of the MalSynGen, MalDataGen and super-metric papers published on arXiv.</span></li>
+              </ul>
+            </li>
+
+          <li class="marco cartao" id="marco-08">
+              <div class="marco__cabeca">
+                <p class="marco__num">Milestone 08 of 11</p>
+                <p class="marco__quando">First half of 2026<small>journals</small></p>
+                <h3>MalSynGen reaches a journal</h3>
+              </div>
+              <ul class="marco__itens">
+                <li><span class="tipo tipo--resultado"><span class="sr">Result:</span></span><span><a href="#pub-jbcs26">"Synthetic Data: AI's New Weapon Against Android Malware"</a> in the Journal of the Brazilian Computer Society, with the complete MalSynGen methodology on six datasets.</span></li>
+                <li><span class="tipo tipo--resultado"><span class="sr">Result:</span></span><span>Co-author of two more JBCS papers: <a href="#pub-sigapi26">SigAPI AutoCraft</a> and <a href="#pub-mhautoml26">MH-AutoML</a>.</span></li>
+              </ul>
+            </li>
+
+          <li class="marco cartao" id="marco-09">
+              <div class="marco__cabeca">
+                <p class="marco__num">Milestone 09 of 11</p>
+                <p class="marco__quando">June to September 2026<small>data and platform</small></p>
+                <h3>Reduced datasets and the platform evaluated by users</h3>
+              </div>
+              <ul class="marco__itens">
+                <li><span class="tipo tipo--desenvolvimento"><span class="sr">Development:</span></span><span>Organizes <a href="#repo-mh30plus">datasets-mh30plus</a> (45 commits), with dataset versions reduced by feature selection, used in <a href="#pub-statrank26">Statistical Ranking</a> and in <a href="#pub-balancing26">"When Balancing Harms"</a> (SBSeg 2026).</span></li>
+                <li><span class="tipo tipo--resultado"><span class="sr">Result:</span></span><span><a href="#pub-datalab26">Malware DataLab technical report</a> (RNP): 76 participants, 84.6% task completion and a Net Promoter Score of about 81. Co-author of <a href="#pub-netsecbed26">NetSecBed</a> (SBCUP 2026).</span></li>
+              </ul>
+            </li>
+
+          <li class="marco cartao" id="marco-10">
+              <div class="marco__cabeca">
+                <p class="marco__num">Milestone 10 of 11</p>
+                <p class="marco__quando">October to December 2026<small>the central study</small></p>
+                <h3>The benchmark and the validity challenge</h3>
+              </div>
+              <ul class="marco__itens">
+                <li><span class="tipo tipo--desafio"><span class="sr">Challenge:</span></span><span>The first version of the study compared generators with a single classifier, without a real-data reference and without statistical tests. It indicated that fidelity distances did not track utility, but could not explain why.</span></li>
+                <li><span class="tipo tipo--desenvolvimento"><span class="sr">Development:</span></span><span>The protocol was redone: 8 datasets in full and reduced versions, a TR–TR reference with the same number of real samples, 7 classifiers, BA and MCC, Friedman, Nemenyi and Wilcoxon tests with Holm correction, three SDV baselines, memorization measures and repeated training runs with extra seeds.</span></li>
+                <li><span class="tipo tipo--resultado"><span class="sr">Result:</span></span><span>An analytical explanation of why mean distance is misleading in sparse binary data, and practical recommendations for choosing generators. <a href="#benchmark">Details below.</a></span></li>
+              </ul>
+            </li>
+
+          <li class="marco cartao" id="marco-11">
+              <div class="marco__cabeca">
+                <p class="marco__num">Milestone 11 of 11</p>
+                <p class="marco__quando">2026<small>conclusion</small></p>
+                <h3>Master's defense</h3>
+              </div>
+              <ul class="marco__itens">
+                <li><span class="tipo tipo--desenvolvimento"><span class="sr">Development:</span></span><span>The work remains open: tuning CTGAN and TVAE for sparse binary data, comparing with TabDDPM, TabSyn, SMOTE and adversarial random forests, testing Bernoulli sampling instead of rounding, and evaluating the temporal validity of synthetic data.</span></li>
+              </ul>
+            </li>
+          </ol>
+          <div class="tl__rodape">
+            <button type="button" class="botao" data-tl-passo="-1">← Previous</button>
+            <span class="tl__contagem" aria-live="polite"></span>
+            <button type="button" class="botao" data-tl-passo="1">Next →</button>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="faixa secao" id="benchmark" aria-labelledby="benchmark-titulo">
+        <p class="kicker">04 · The central study</p>
+        <h2 id="benchmark-titulo">Which generator produces useful data, and how can we tell without fooling ourselves?</h2>
+        <div class="ficha">
+          <div class="cartao">
+            <p class="ficha__titulo">Benchmarking Deep Generative Models for Synthetic Android Malware Data: Utility, Plausibility, and the Limits of Distance-Based Fidelity</p>
+            <p class="ficha__autores">Kayuã Oleques Paim, <b>Angelo Gaspar Diniz Nogueira</b>, Diego Kreutz, Weverton Cordeiro and Rodrigo Brandão Mansilha. UNIPAMPA and UFRGS. Manuscript in preparation, 2026.</p>
+            <p>The study uses MalDataGen to compare three conditional generators adapted to binary data (WGAN-GP, VAE and a latent diffusion model) with three baselines from the Synthetic Data Vault (Gaussian Copula, CTGAN and TVAE), on eight Android malware datasets with 141 to 6,002 binary features, each in a full version and a version reduced by feature selection.</p>
+            <ol class="perguntas">
+              <li><b>RQ1</b><span>Which generator produces the most useful synthetic data for detecting Android malware, and how stable is it across datasets and folds?</span></li>
+              <li><b>RQ2</b><span>Do distance-based fidelity metrics identify the generator whose data is most useful?</span></li>
+              <li><b>RQ3</b><span>How do dimensionality, sparsity, imbalance, duplicate and conflicting vectors, and feature selection affect the generators?</span></li>
+            </ol>
+          </div>
+          <div class="cartao">
+            <h3>Three questions per fold</h3>
+            <p>Stratified 5-fold cross-validation. The synthetic set has the same size and the same class proportion as the test fold.</p>
+            <ol class="protocolo">
+              <li><strong>TS–TR: utility</strong><span class="trilho">train on synthetic, test on real</span><br>Can synthetic data replace real data when training a detector?</li>
+              <li><strong>TR–TS: plausibility</strong><span class="trilho">train on real, test on synthetic</span><br>Do the generated samples fall where a detector trained on real data labels them correctly?</li>
+              <li><strong>TR–TR: reference</strong><span class="trilho">train on real (same size), test on real</span><br>How much is lost by swapping real data for synthetic data?</li>
+            </ol>
+          </div>
+        </div>
+
+        <h3 class="subtitulo">The three conditional generators</h3>
+        <div class="modelos">
+          <figure class="cartao">
+            <img src="../assets/img/diagram-cgan-new.webp" width="1235" height="631" loading="lazy" alt="Diagram of the conditional WGAN-GP: the generator receives noise and a label; the critic receives the sample and the label and estimates a score.">
+            <figcaption><strong>WGAN-GP.</strong> GAN with Wasserstein distance and gradient penalty, with the critic updated 5 times per generator step.</figcaption>
+          </figure>
+          <figure class="cartao">
+            <img src="../assets/img/diagram-variationalautoencoder.webp" width="482" height="242" loading="lazy" alt="Diagram of the conditional VAE: encoder, sampling layer with the reparameterization trick, and decoder, all receiving the label.">
+            <figcaption><strong>VAE.</strong> Conditional variational autoencoder, with binary cross-entropy reconstruction loss and early stopping.</figcaption>
+          </figure>
+          <figure class="cartao">
+            <img src="../assets/img/diagram-diffusion.webp" width="716" height="297" loading="lazy" alt="Diagram of the latent diffusion model: a VAE maps the data to a 32-dimensional latent space, where a U-Net with cross-attention removes noise conditioned on the label.">
+            <figcaption><strong>Latent diffusion (LDM).</strong> VAE plus a U-Net of dense layers in the 32-dimensional latent space, 1,000 diffusion steps.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="faixa secao" id="resultados" aria-labelledby="resultados-titulo">
+        <p class="kicker">05 · Results</p>
+        <h2 id="resultados-titulo">Close to the real reference, but with no outright winner</h2>
+        <p class="secao__intro">Mean Random Forest F1 in TS–TR across the eight datasets. The dashed line is the same Random Forest trained on the same number of real samples.</p>
+
+        <div class="graficos">
+          <figure class="grafico cartao" aria-labelledby="g1-titulo">
+            <h3 id="g1-titulo">Full datasets</h3>
+            <p class="grafico__sub">Real reference (TR–TR): 92.50%</p>
+            <ul class="pontos">
+              <li class="pontos__linha"><span class="pontos__nome">WGAN-GP</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 85%"></span><button type="button" class="pontos__marca" style="left: 71.82%" aria-label="WGAN-GP, full: 85.91% F1, 6.59 points below the real reference" data-dica="85.91% F1, 6.59 points from the reference"></button></span><span class="pontos__valor">85.91</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">VAE</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 85%"></span><button type="button" class="pontos__marca" style="left: 73.84%" aria-label="VAE, full: 86.92% F1, 5.58 points below the real reference" data-dica="86.92% F1, 5.58 points from the reference"></button></span><span class="pontos__valor">86.92</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">LDM</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 85%"></span><button type="button" class="pontos__marca" style="left: 63.98%" aria-label="LDM, full: 81.99% F1, 10.51 points below the real reference" data-dica="81.99% F1, 10.51 points from the reference"></button></span><span class="pontos__valor">81.99</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">TVAE</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 85%"></span><button type="button" class="pontos__marca pontos__marca--sdv" style="left: 77.16%" aria-label="SDV TVAE, full: 88.58% F1, 3.92 points below the real reference" data-dica="88.58% F1, 3.92 points from the reference"></button></span><span class="pontos__valor">88.58</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">CTGAN</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 85%"></span><button type="button" class="pontos__marca pontos__marca--sdv" style="left: 5.62%" aria-label="SDV CTGAN, full: 52.81% F1, 39.69 points below the real reference" data-dica="52.81% F1, 39.69 points from the reference"></button></span><span class="pontos__valor">52.81</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">Copula</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 85%"></span><button type="button" class="pontos__marca pontos__marca--sdv" style="left: 39.4%" aria-label="SDV Gaussian Copula, full: 69.70% F1, 22.80 points below the real reference" data-dica="69.70% F1, 22.80 points from the reference"></button></span><span class="pontos__valor">69.70</span></li>
+            </ul>
+            <div class="pontos__eixo" aria-hidden="true"><span>50</span><span>75</span><span>100</span></div>
+          </figure>
+
+          <figure class="grafico cartao" aria-labelledby="g2-titulo">
+            <h3 id="g2-titulo">Reduced datasets</h3>
+            <p class="grafico__sub">Real reference (TR–TR): 91.94%</p>
+            <ul class="pontos">
+              <li class="pontos__linha"><span class="pontos__nome">WGAN-GP</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 83.88%"></span><button type="button" class="pontos__marca" style="left: 78.76%" aria-label="WGAN-GP, reduced: 89.38% F1, 2.56 points below the real reference" data-dica="89.38% F1, 2.56 points from the reference"></button></span><span class="pontos__valor">89.38</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">VAE</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 83.88%"></span><button type="button" class="pontos__marca" style="left: 64.46%" aria-label="VAE, reduced: 82.23% F1, 9.71 points below the real reference" data-dica="82.23% F1, 9.71 points from the reference"></button></span><span class="pontos__valor">82.23</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">LDM</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 83.88%"></span><button type="button" class="pontos__marca" style="left: 65.9%" aria-label="LDM, reduced: 82.95% F1, 8.99 points below the real reference" data-dica="82.95% F1, 8.99 points from the reference"></button></span><span class="pontos__valor">82.95</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">TVAE</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 83.88%"></span><button type="button" class="pontos__marca pontos__marca--sdv" style="left: 77.08%" aria-label="SDV TVAE, reduced: 88.54% F1, 3.40 points below the real reference" data-dica="88.54% F1, 3.40 points from the reference"></button></span><span class="pontos__valor">88.54</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">CTGAN</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 83.88%"></span><button type="button" class="pontos__marca pontos__marca--sdv" style="left: 65.62%" aria-label="SDV CTGAN, reduced: 82.81% F1, 9.13 points below the real reference" data-dica="82.81% F1, 9.13 points from the reference"></button></span><span class="pontos__valor">82.81</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">Copula</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 83.88%"></span><button type="button" class="pontos__marca pontos__marca--sdv" style="left: 49.66%" aria-label="SDV Gaussian Copula, reduced: 74.83% F1, 17.11 points below the real reference" data-dica="74.83% F1, 17.11 points from the reference"></button></span><span class="pontos__valor">74.83</span></li>
+            </ul>
+            <div class="pontos__eixo" aria-hidden="true"><span>50</span><span>75</span><span>100</span></div>
+          </figure>
+        </div>
+        <ul class="legenda-grafico" aria-label="Chart legend">
+          <li><span class="sinal sinal--proprio" aria-hidden="true"></span>MalDataGen generator</li>
+          <li><span class="sinal sinal--sdv" aria-hidden="true"></span>SDV baseline, default configuration</li>
+          <li><span class="sinal sinal--ref" aria-hidden="true"></span>Real reference (TR–TR)</li>
+        </ul>
+
+        <details>
+          <summary>See the per-dataset table (TS–TR F1, mean and standard deviation over 5 folds)</summary>
+          <div class="rolagem cartao tabela-cartao">
+            <table>
+              <caption>Random Forest, F1 (%) in TS–TR. In bold, the best generator per dataset and version. TR–TR is the real-data reference.</caption>
+              <thead>
+                <tr><th scope="col">Dataset</th><th scope="col" class="num">WGAN-GP</th><th scope="col" class="num">VAE</th><th scope="col" class="num">LDM</th><th scope="col" class="num">TR–TR</th><th scope="col" class="num">WGAN-GP red.</th><th scope="col" class="num">VAE red.</th><th scope="col" class="num">LDM red.</th><th scope="col" class="num">TR–TR red.</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Adroit</th><td class="num"><b>79.41 ± 1.40</b></td><td class="num">78.18 ± 1.70</td><td class="num">76.18 ± 3.71</td><td class="num">83.49 ± 0.93</td><td class="num"><b>81.25 ± 1.31</b></td><td class="num">78.21 ± 2.96</td><td class="num">72.51 ± 5.36</td><td class="num">83.40 ± 0.97</td></tr>
+                <tr><th scope="row">AndroCrawl</th><td class="num"><b>89.87 ± 0.95</b></td><td class="num">83.25 ± 2.00</td><td class="num">71.18 ± 6.24</td><td class="num">92.38 ± 0.47</td><td class="num"><b>88.89 ± 0.66</b></td><td class="num">52.23 ± 7.36</td><td class="num">74.07 ± 13.62</td><td class="num">91.31 ± 0.31</td></tr>
+                <tr><th scope="row">DefenseDroid Closeness</th><td class="num"><b>89.89 ± 1.08</b></td><td class="num">88.40 ± 0.74</td><td class="num">83.56 ± 3.15</td><td class="num">92.13 ± 0.39</td><td class="num"><b>91.04 ± 0.72</b></td><td class="num">89.84 ± 1.00</td><td class="num">87.17 ± 2.63</td><td class="num">92.88 ± 0.44</td></tr>
+                <tr><th scope="row">DefenseDroid Degree</th><td class="num"><b>89.82 ± 1.14</b></td><td class="num">87.83 ± 1.30</td><td class="num">77.74 ± 5.64</td><td class="num">91.92 ± 0.34</td><td class="num"><b>90.99 ± 0.81</b></td><td class="num">88.88 ± 1.42</td><td class="num">85.39 ± 4.05</td><td class="num">92.92 ± 0.43</td></tr>
+                <tr><th scope="row">DefenseDroid PRS</th><td class="num">83.96 ± 5.34</td><td class="num"><b>88.36 ± 0.81</b></td><td class="num">87.77 ± 1.09</td><td class="num">90.76 ± 0.63</td><td class="num">86.48 ± 2.55</td><td class="num"><b>87.60 ± 0.88</b></td><td class="num">85.77 ± 0.84</td><td class="num">89.98 ± 0.72</td></tr>
+                <tr><th scope="row">Drebin-215</th><td class="num">91.71 ± 0.71</td><td class="num"><b>93.79 ± 0.95</b></td><td class="num">86.23 ± 1.84</td><td class="num">96.88 ± 0.46</td><td class="num"><b>92.39 ± 0.75</b></td><td class="num">91.89 ± 1.40</td><td class="num">87.43 ± 2.48</td><td class="num">96.55 ± 0.49</td></tr>
+                <tr><th scope="row">KronoDroid Emulator</th><td class="num">85.45 ± 2.46</td><td class="num"><b>85.89 ± 1.23</b></td><td class="num">83.54 ± 1.84</td><td class="num">95.58 ± 0.22</td><td class="num"><b>90.09 ± 0.32</b></td><td class="num">81.54 ± 1.50</td><td class="num">82.99 ± 3.02</td><td class="num">92.78 ± 0.28</td></tr>
+                <tr><th scope="row">KronoDroid Real Device</th><td class="num">77.21 ± 4.80</td><td class="num">89.64 ± 0.47</td><td class="num"><b>89.76 ± 1.15</b></td><td class="num">96.89 ± 0.10</td><td class="num"><b>93.93 ± 0.22</b></td><td class="num">87.63 ± 0.84</td><td class="num">88.27 ± 1.75</td><td class="num">95.71 ± 0.13</td></tr>
+                <tr><th scope="row">Mean</th><td class="num">85.91</td><td class="num"><b>86.92</b></td><td class="num">81.99</td><td class="num">92.50</td><td class="num"><b>89.38</b></td><td class="num">82.23</td><td class="num">82.95</td><td class="num">91.94</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <h3 class="subtitulo">Four findings</h3>
+        <ol class="achados">
+          <li class="cartao"><strong>On the full datasets, VAE, WGAN-GP and TVAE tie at the top.</strong>They reach 93% to 96% of the real reference, with no significant difference among them. Without the two KronoDroid datasets, where WGAN-GP is unstable across training runs, the order between VAE and WGAN-GP is reversed.</li>
+          <li class="cartao"><strong>With feature selection, WGAN-GP leads.</strong>First on 7 of the 8 reduced datasets (89.4% F1, 97% of the reference), ahead of latent diffusion with statistical significance. The choice of generator depends on the dataset version.</li>
+          <li class="cartao"><strong>Mean distance rewards whoever forgets the rare.</strong>In sparse binary data, the expected Hamming distance is minimal for the generator that never produces rare features. The closest generator was the most useful in 3 of 8 full datasets and in 1 of 8 reduced ones, close to chance; MMD got it right in 7 and 8.</li>
+          <li class="cartao"><strong>Fidelity filters, utility decides.</strong>TVAE is useful and, at the same time, perfectly distinguishable from real data. Distribution measures help rule out poor generators, but the final choice must measure utility against a real reference.</li>
+        </ol>
+
+        <figure class="figura cartao">
+          <img src="../assets/img/hm-cmp.webp" width="1295" height="391" loading="lazy" alt="Five heat maps of 150 malicious samples from DefenseDroid Degree: real data, autoencoder, latent diffusion, WGAN-GP and VAE. On the left of each panel, frequent features; on the right, rare ones. The VAE covers 77% of the rare features and has the largest Euclidean distance; the autoencoder covers 32% and has the smallest.">
+          <figcaption>DefenseDroid Degree, fold 1: 150 malicious samples, frequent features on the left and rare ones (prevalence below 5%) on the right. Ordered by Euclidean distance, the panels show the effect: whoever covers more rare features ends up farther from the real data, and is more useful.</figcaption>
+        </figure>
+      </section>
+
+
+      <section class="faixa secao" id="mapa" aria-labelledby="mapa-titulo">
+        <p class="kicker">06 · Map</p>
+        <h2 id="mapa-titulo">Twenty-one works and twenty-four repositories, a single network</h2>
+        <p class="secao__intro">All the papers and repositories Angelo took part in, by topic and year. Hover over an item or give it keyboard focus to highlight what is connected to it; click to see the full reference.</p>
+        <div class="filtros" role="group" aria-label="Filter the map">
+          <button type="button" data-filtro="tudo" aria-pressed="true">All</button>
+          <button type="button" data-filtro="paper" aria-pressed="false">Papers</button>
+          <button type="button" data-filtro="repo" aria-pressed="false">Repositories</button>
+          <button type="button" data-filtro="primeiro" aria-pressed="false">Angelo as first author</button>
+          <button type="button" data-filtro="codigo" aria-pressed="false">Angelo's code</button>
+        </div>
+        <ul class="mapa__legenda" aria-label="Map legend">
+          <li><span class="no no--paper">paper</span></li>
+          <li><span class="no no--repo">repository with commits by Angelo</span></li>
+          <li><span class="no no--repo no--sem-codigo">repository of a co-authored work</span></li>
+        </ul>
+
+        <div class="mapa cartao" id="mapa-grade">
+          <div class="mapa__cabeca" aria-hidden="true"><span>Topic</span><span>Up to 2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+
+          <div class="mapa__tema">
+            <h3>Synthetic data generation and evaluation</h3>
+            <div class="mapa__ano"><span class="mapa__ano-rotulo">Up to 2023</span><ul>
+              <li><a class="no no--repo" href="#repo-droidaugmentor" data-no="r-droidaug" data-ligacoes="p-hp24">DroidAugmentor</a></li>
+            </ul></div>
+            <div class="mapa__ano"><span class="mapa__ano-rotulo">2024</span><ul>
+              <li><a class="no no--paper" href="#pub-sbseg24" data-no="p-sbseg24" data-primeiro="sim" data-ligacoes="r-malsyngen-sf r-malsyngen">Case study with a cGAN (SBSeg)</a></li>
+              <li><a class="no no--paper" href="#pub-malsyngen24" data-no="p-malsyngen24" data-primeiro="sim" data-ligacoes="r-malsyngen-sf r-malsyngen">MalSynGen (SBSeg, tools)</a></li>
+              <li><a class="no no--paper" href="#pub-hp24" data-no="p-hp24" data-primeiro="sim" data-ligacoes="r-wrseg24 r-droidaug r-mh-datasets">DroidAugmentor hyperparameters (ERRC)</a></li>
+              <li><a class="no no--paper" href="#pub-gui24" data-no="p-gui24" data-ligacoes="r-gui r-malsyngen">MalSynGen GUI (ERES)</a></li>
+              <li><a class="no no--repo" href="#repo-malsyngen-sf" data-no="r-malsyngen-sf">SBSegSF24/MalSynGen</a></li>
+              <li><a class="no no--repo" href="#repo-malsyngen" data-no="r-malsyngen">MalwareDataLab/MalSynGen</a></li>
+              <li><a class="no no--repo" href="#repo-wrseg24" data-no="r-wrseg24">WRSeg24-DroidAugmentor</a></li>
+              <li><a class="no no--repo no--sem-codigo" href="#repo-gui" data-no="r-gui">GUI4MalSynGen</a></li>
+              <li><a class="no no--repo" href="#repo-syntheticocean" data-no="r-synocean">SyntheticOceanAI</a></li>
+            </ul></div>
+            <div class="mapa__ano"><span class="mapa__ano-rotulo">2025</span><ul>
+              <li><a class="no no--paper" href="#pub-maldatagen25" data-no="p-maldatagen25" data-ligacoes="r-maldatagen r-synocean r-mh-datasets">MalDataGen (SBSeg, tools)</a></li>
+              <li><a class="no no--paper" href="#pub-supermetrica25" data-no="p-supermetrica25" data-ligacoes="r-maldatagen">Super-metric (SBSeg)</a></li>
+              <li><a class="no no--paper" href="#pub-supermetric25" data-no="p-supermetric25" data-ligacoes="r-maldatagen">Super-Metric in MalDataGen (ERRC)</a></li>
+              <li><a class="no no--repo" href="#repo-maldatagen" data-no="r-maldatagen">MalDataGen</a></li>
+              <li><a class="no no--repo" href="#repo-datasets-jbcs" data-no="r-datasets-jbcs">Datasets-JBCS</a></li>
+              <li><a class="no no--repo" href="#repo-additional" data-no="r-additional">Maldatagen_additional_metrics</a></li>
+            </ul></div>
+            <div class="mapa__ano"><span class="mapa__ano-rotulo">2026</span><ul>
+              <li><a class="no no--paper" href="#pub-jbcs26" data-no="p-jbcs26" data-primeiro="sim" data-ligacoes="r-malsyngen r-datasets-jbcs">Synthetic Data (JBCS)</a></li>
+              <li><a class="no no--paper no--principal" href="#benchmark" data-no="p-benchmark" data-ligacoes="r-maldatagen r-additional r-mh30plus r-mh-datasets">Generator benchmark (in preparation)</a></li>
+            </ul></div>
+          </div>
+
+          <div class="mapa__tema">
+            <h3>Feature selection, AutoML and optimization</h3>
+            <div class="mapa__ano"><span class="mapa__ano-rotulo">Up to 2023</span><ul>
+              <li><a class="no no--repo no--sem-codigo" href="#repo-mh-datasets" data-no="r-mh-datasets">Malware-Hunter/datasets</a></li>
+            </ul></div>
+            <div class="mapa__ano"><span class="mapa__ano-rotulo">2024</span><ul>
+              <li><a class="no no--paper" href="#pub-sigapi24" data-no="p-sigapi24" data-ligacoes="r-sigapi">SigAPI AutoCraft (SBSeg, tools)</a></li>
+              <li><a class="no no--repo" href="#repo-sigapi" data-no="r-sigapi">SigAPI-AutoCraft</a></li>
+              <li><a class="no no--repo no--sem-codigo" href="#repo-mhautoml" data-no="r-mhautoml">MH-AutoML</a></li>
+            </ul></div>
+            <div class="mapa__ano"><span class="mapa__ano-rotulo">2025</span><ul>
+              <li><a class="no no--paper" href="#pub-tune3" data-no="p-tune3" data-ligacoes="r-tune3 r-maldatagen">Tune3 (ERRC)</a></li>
+              <li><a class="no no--repo" href="#repo-tune3" data-no="r-tune3">Tune3</a></li>
+            </ul></div>
+            <div class="mapa__ano"><span class="mapa__ano-rotulo">2026</span><ul>
+              <li><a class="no no--paper" href="#pub-sigapi26" data-no="p-sigapi26" data-ligacoes="r-sigapi">SigAPI AutoCraft (JBCS)</a></li>
+              <li><a class="no no--paper" href="#pub-mhautoml26" data-no="p-mhautoml26" data-ligacoes="r-mhautoml">MH-AutoML (JBCS)</a></li>
+              <li><a class="no no--paper" href="#pub-statrank26" data-no="p-statrank26" data-ligacoes="r-mh30plus">Statistical Ranking (SBSeg)</a></li>
+              <li><a class="no no--paper" href="#pub-balancing26" data-no="p-balancing26" data-ligacoes="r-mh30plus r-additional">When Balancing Harms (SBSeg)</a></li>
+              <li><a class="no no--repo" href="#repo-mh30plus" data-no="r-mh30plus">datasets-mh30plus</a></li>
+              <li><a class="no no--repo" href="#repo-fsp" data-no="r-fsp">feature_selection_pipeline</a></li>
+            </ul></div>
+          </div>
+
+          <div class="mapa__tema">
+            <h3>Platforms and infrastructure</h3>
+            <div class="mapa__ano"><span class="mapa__ano-rotulo">Up to 2023</span><ul></ul></div>
+            <div class="mapa__ano"><span class="mapa__ano-rotulo">2024</span><ul>
+              <li><a class="no no--paper" href="#pub-dind24" data-no="p-dind24">Docker in Docker (PDP)</a></li>
+              <li><a class="no no--paper" href="#pub-cloud24" data-no="p-cloud24" data-ligacoes="r-api r-worker r-sdk r-site-mdl">Cloud AutoDroid (ERES)</a></li>
+              <li><a class="no no--repo" href="#repo-site-mdl" data-no="r-site-mdl">malwaredatalab.github.io</a></li>
+              <li><a class="no no--repo no--sem-codigo" href="#repo-api" data-no="r-api">autodroid-api</a></li>
+              <li><a class="no no--repo no--sem-codigo" href="#repo-worker" data-no="r-worker">autodroid-worker</a></li>
+              <li><a class="no no--repo no--sem-codigo" href="#repo-sdk" data-no="r-sdk">autodroid-sdk</a></li>
+            </ul></div>
+            <div class="mapa__ano"><span class="mapa__ano-rotulo">2025</span><ul>
+              <li><a class="no no--repo no--sem-codigo" href="#repo-watch-server" data-no="r-watch-server">autodroid-watcher-server</a></li>
+              <li><a class="no no--repo no--sem-codigo" href="#repo-watch-client" data-no="r-watch-client">autodroid-watcher-client</a></li>
+              <li><a class="no no--repo" href="#repo-net2d" data-no="r-net2d">net2d</a></li>
+            </ul></div>
+            <div class="mapa__ano"><span class="mapa__ano-rotulo">2026</span><ul>
+              <li><a class="no no--paper" href="#pub-datalab26" data-no="p-datalab26" data-ligacoes="r-api r-worker r-sdk r-watch-server r-watch-client r-site-mdl r-malsyngen r-gui">Malware DataLab (RNP report)</a></li>
+              <li><a class="no no--paper" href="#pub-netsecbed26" data-no="p-netsecbed26">NetSecBed (SBCUP)</a></li>
+            </ul></div>
+          </div>
+
+          <div class="mapa__tema">
+            <h3>Systems performance and security</h3>
+            <div class="mapa__ano"><span class="mapa__ano-rotulo">Up to 2023</span><ul></ul></div>
+            <div class="mapa__ano"><span class="mapa__ano-rotulo">2024</span><ul>
+              <li><a class="no no--paper" href="#pub-sscad24" data-no="p-sscad24" data-primeiro="sim">CUDA DP and energy (SSCAD)</a></li>
+              <li><a class="no no--repo" href="#repo-slr" data-no="r-slr">CyberLabX/SLR</a></li>
+            </ul></div>
+            <div class="mapa__ano"><span class="mapa__ano-rotulo">2025</span><ul>
+              <li><a class="no no--paper" href="#pub-integrity25" data-no="p-integrity25" data-ligacoes="r-integrity">Play Integrity API (ERRC)</a></li>
+              <li><a class="no no--repo no--sem-codigo" href="#repo-integrity" data-no="r-integrity">assessing-play-integrity-security</a></li>
+            </ul></div>
+            <div class="mapa__ano"><span class="mapa__ano-rotulo">2026</span><ul></ul></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="faixa secao" id="publicacoes" aria-labelledby="publicacoes-titulo">
+        <p class="kicker">07 · Publications</p>
+        <h2 id="publicacoes-titulo">All publications</h2>
+        <p class="secao__intro">Twenty works published between 2024 and 2026, five with Angelo as first author, plus the benchmark manuscript. The PDFs are on the DOI pages, in open access at SBC OpenLib, except for the PDP one (IEEE).</p>
+        <div class="publicacoes">
+          <h3>2026</h3>
+          <ol class="ref-lista">
+            <li class="ref" id="pub-jbcs26"><span class="ref__titulo">Synthetic Data: AI's New Weapon Against Android Malware</span><span class="ref__autores"><b>Angelo Gaspar Diniz Nogueira</b>, Kayuã Oleques Paim, Hendrio Bragança, Rodrigo Brandão Mansilha, Diego Kreutz.</span> <span class="ref__local">Journal of the Brazilian Computer Society, v. 32, p. 1047–1060.</span><p class="ref__resumo">The MalSynGen methodology: a cGAN that generates synthetic tabular data preserving the statistical properties of real data, evaluated for fidelity, utility and computational cost on six datasets.</p><span class="ref__extra"><a href="https://doi.org/10.5753/jbcs.2026.5655" target="_blank" rel="noopener">DOI 10.5753/jbcs.2026.5655</a><a href="https://arxiv.org/abs/2511.19649" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/MalwareDataLab/MalSynGen" target="_blank" rel="noopener">code</a></span></li>
+            <li class="ref" id="pub-statrank26"><span class="ref__titulo">Statistical Ranking: A Voting-Based Ensemble Approach to Feature Selection in Android Malware Detection</span><span class="ref__autores">Anna Luiza Gomes da Silva, Lucas Ferreira Areias de Oliveira, <b>Angelo Diniz</b>, Diego Kreutz, Dionatan R. Schmidt, Rodrigo Mansilha, Kayuã Oleques Paim.</span> <span class="ref__local">SBSeg 2026, p. 1118–1133.</span><p class="ref__resumo">Feature selection by consensus of three criteria: removes 89.8% to 99.6% of the features across 11 datasets, with a median recall drop of 0.04.</p><span class="ref__extra"><a href="https://doi.org/10.5753/sbseg.2026.29203" target="_blank" rel="noopener">DOI 10.5753/sbseg.2026.29203</a><a href="https://github.com/AILabs4All/datasets-mh30plus" target="_blank" rel="noopener">data</a></span></li>
+            <li class="ref" id="pub-balancing26"><span class="ref__titulo">When Balancing Harms: Structural Conditions That Degrade Android Malware Detection After Class Imbalance Correction</span><span class="ref__autores">Lucas Ferreira Areias de Oliveira, Anna Luiza Gomes da Silva, <b>Angelo Diniz</b>, Diego Kreutz, Dionatan R. Schmidt, Rodrigo Mansilha, Kayuã Oleques Paim.</span> <span class="ref__local">SBSeg 2026, p. 1324–1339.</span><p class="ref__resumo">Dimensionality reduction followed by balancing improves 7 of 11 datasets, but balancing worsens 4, especially under high sparsity or low diversity.</p><span class="ref__extra"><a href="https://doi.org/10.5753/sbseg.2026.29256" target="_blank" rel="noopener">DOI 10.5753/sbseg.2026.29256</a></span></li>
+            <li class="ref" id="pub-mhautoml26"><span class="ref__titulo">Interpretable by Design: MH-AutoML for Transparent and Efficient Android Malware Detection without Compromising Performance</span><span class="ref__autores">Joner Assolin, Gabriel Canto, Diego Kreutz, Hendrio Bragança, Eduardo Feitosa, <b>Angelo Nogueira</b>, Vanderson Rocha.</span> <span class="ref__local">Journal of the Brazilian Computer Society, p. 2152–2182.</span><p class="ref__resumo">Metaheuristic-based AutoML for Android malware detection, with interpretability and experiment traceability, compared with seven AutoML frameworks.</p><span class="ref__extra"><a href="https://doi.org/10.5753/jbcs.2026.6185" target="_blank" rel="noopener">DOI 10.5753/jbcs.2026.6185</a></span></li>
+            <li class="ref" id="pub-sigapi26"><span class="ref__titulo">Generalizing Feature Selection in Android Malware Detection: The SigAPI AutoCraft Approach</span><span class="ref__autores">Vanderson Rocha, Laura Tschiedel, Diego Kreutz, Hendrio Bragança, Joner Assolin, Rodrigo Brandão Mansilha, Silvio E. Quincozes, <b>Angelo Gaspar Diniz Nogueira</b>.</span> <span class="ref__local">Journal of the Brazilian Computer Society, p. 250–263.</span><p class="ref__resumo">An automated version of SigAPI: 5% to 15% gain in MCC and up to 7.6 times greater feature reduction across ten datasets.</p><span class="ref__extra"><a href="https://doi.org/10.5753/jbcs.2026.6043" target="_blank" rel="noopener">DOI 10.5753/jbcs.2026.6043</a></span></li>
+            <li class="ref" id="pub-datalab26"><span class="ref__titulo">Malware DataLab: uma Plataforma de Ensino-Aprendizagem e Experimentação para Geração de Dados Sintéticos na Detecção de Malware Android</span><span class="ref__autores">Diego Kreutz, Rodrigo Brandão Mansilha, Luiz Felipe Laviola, <b>Angelo Gaspar Diniz Nogueira</b>, Kayuã Oleques Paim, Hendrio Bragança.</span> <span class="ref__local">RNP Technical Report, SBC.</span><p class="ref__resumo">A web platform that brings together MalSynGen and Cloud AutoDroid; evaluated by 76 participants, with 84.6% task completion and an NPS of about 81.</p><span class="ref__extra"><a href="https://doi.org/10.5753/rnp.rt.2026.206" target="_blank" rel="noopener">DOI 10.5753/rnp.rt.2026.206</a><a href="https://malwaredatalab.github.io/" target="_blank" rel="noopener">platform</a></span></li>
+            <li class="ref" id="pub-netsecbed26"><span class="ref__titulo">NetSecBed: A Container-Native Testbed for Reproducible Cybersecurity Experimentation</span><span class="ref__autores">Leonardo Bitzki, Diego Kreutz, Tiago Heinrich, Leandro Bertholdo, Silvio Quincozes, Douglas Fideles, <b>Angelo Nogueira</b>.</span> <span class="ref__local">SBCUP 2026, p. 290–302.</span><p class="ref__resumo">A container-based testbed with 60 attack scenarios and 9 target services to generate reproducible network evidence in IoT environments.</p><span class="ref__extra"><a href="https://doi.org/10.5753/sbcup.2026.23835" target="_blank" rel="noopener">DOI 10.5753/sbcup.2026.23835</a></span></li>
+          </ol>
+
+          <h3>2025</h3>
+          <ol class="ref-lista">
+            <li class="ref" id="pub-maldatagen25"><span class="ref__titulo">MalDataGen: A Modular Framework for Synthetic Tabular Data Generation in Malware Detection</span><span class="ref__autores">Kayuã Oleques Paim, <b>Angelo Gaspar Diniz Nogueira</b>, Diego Kreutz, Weverton Cordeiro, Rodrigo Brandão Mansilha.</span> <span class="ref__local">SBSeg 2025, Tools Session, p. 38–47.</span><p class="ref__resumo">An open, modular framework of generative models (WGAN-GP, VQ-VAE and others) with dual TR–TS and TS–TR validation and seven classifiers.</p><span class="ref__extra"><span class="selo">Best tool</span><a href="https://doi.org/10.5753/sbseg_estendido.2025.12113" target="_blank" rel="noopener">DOI 10.5753/sbseg_estendido.2025.12113</a><a href="https://arxiv.org/abs/2511.00361" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/SBSeg25/MalDataGen" target="_blank" rel="noopener">code</a></span></li>
+            <li class="ref" id="pub-supermetrica25"><span class="ref__titulo">Além da Similaridade: Uma super-métrica Generalizável para Avaliação de Fidelidade em Dados Sintéticos de Malware</span><span class="ref__autores">Anna Luiza Gomes da Silva, <b>Angelo Gaspar Diniz Nogueira</b>, Diego Kreutz, Kayuã Oleques Paim, Rodrigo Brandão Mansilha, Celso Nobre da Fonseca.</span> <span class="ref__local">SBSeg 2025, p. 955–962.</span><p class="ref__resumo">Eight measures across four dimensions combined into a weighted score; standard deviation of 0.026 versus 0.083 for cosine similarity.</p><span class="ref__extra"><a href="https://doi.org/10.5753/sbseg.2025.11451" target="_blank" rel="noopener">DOI 10.5753/sbseg.2025.11451</a></span></li>
+            <li class="ref" id="pub-supermetric25"><span class="ref__titulo">Reducing Instability in Synthetic Data Evaluation with a Super-Metric in MalDataGen</span><span class="ref__autores">Anna Luiza Gomes da Silva, Diego Kreutz, <b>Angelo Diniz</b>, Rodrigo Mansilha, Celso Nobre da Fonseca.</span> <span class="ref__local">ERRC 2025, p. 137–143.</span><p class="ref__resumo">The super-metric integrated into MalDataGen, tested with ten generative models and five balanced datasets.</p><span class="ref__extra"><a href="https://doi.org/10.5753/errc.2025.17810" target="_blank" rel="noopener">DOI 10.5753/errc.2025.17810</a><a href="https://arxiv.org/abs/2511.16373" target="_blank" rel="noopener">arXiv</a></span></li>
+            <li class="ref" id="pub-tune3"><span class="ref__titulo">Tune3: Otimização Multiestágio de Hiperparâmetros com Redução de Custo e Maior Estabilidade em Modelos de Detecção</span><span class="ref__autores">Lucas Ferreira Areias de Oliveira, <b>Angelo Gaspar Diniz</b>, Diego Kreutz, Dionatan Schmidt, Rodrigo Mansilha.</span> <span class="ref__local">ERRC 2025, p. 165–171.</span><p class="ref__resumo">Informed initialization, extreme-value sampling and iterative refinement: matches or beats Random Search with up to 44% less time.</p><span class="ref__extra"><a href="https://doi.org/10.5753/errc.2025.17793" target="_blank" rel="noopener">DOI 10.5753/errc.2025.17793</a><a href="https://tune3-hpo.github.io" target="_blank" rel="noopener">project website</a></span></li>
+            <li class="ref" id="pub-integrity25"><span class="ref__titulo">Assessing the Security Coverage of the Google Play Integrity API on Android</span><span class="ref__autores">Francis Vargas, <b>Angelo Gaspar</b>, Diego Kreutz, Rodrigo Mansilha.</span> <span class="ref__local">ERRC 2025, p. 102–108.</span><p class="ref__resumo">The API detects device and binary modifications, but not runtime tampering or request replay.</p><span class="ref__extra"><a href="https://doi.org/10.5753/errc.2025.17825" target="_blank" rel="noopener">DOI 10.5753/errc.2025.17825</a></span></li>
+          </ol>
+
+          <h3>2024</h3>
+          <ol class="ref-lista">
+            <li class="ref" id="pub-sbseg24"><span class="ref__titulo">Geração de dados sintéticos tabulares para detecção de malware Android: um estudo de caso</span><span class="ref__autores"><b>Angelo Gaspar Diniz Nogueira</b>, Kayuã Oleques Paim, Hendrio Bragança, Rodrigo Mansilha, Diego Kreutz.</span> <span class="ref__local">SBSeg 2024, main track, p. 808–814.</span><p class="ref__resumo">After an empirical exploration of hyperparameters, a cGAN expands four datasets with data that is faithful and useful for classifiers.</p><span class="ref__extra"><a href="https://doi.org/10.5753/sbseg.2024.241731" target="_blank" rel="noopener">DOI 10.5753/sbseg.2024.241731</a><a href="https://github.com/SBSegSF24/MalSynGen" target="_blank" rel="noopener">code</a></span></li>
+            <li class="ref" id="pub-malsyngen24"><span class="ref__titulo">MalSynGen: redes neurais artificiais na geração de dados tabulares sintéticos para detecção de malware</span><span class="ref__autores"><b>Angelo Gaspar Diniz Nogueira</b>, Kayuã Oleques Paim, Hendrio Bragança, Rodrigo Mansilha, Diego Kreutz.</span> <span class="ref__local">SBSeg 2024, Tools Session, p. 129–136.</span><p class="ref__resumo">The MalSynGen tool, evaluated on the augmentation of two datasets for statistical fidelity and utility.</p><span class="ref__extra"><a href="https://doi.org/10.5753/sbseg_estendido.2024.243359" target="_blank" rel="noopener">DOI 10.5753/sbseg_estendido.2024.243359</a><a href="https://github.com/SBSegSF24/MalSynGen" target="_blank" rel="noopener">code</a></span></li>
+            <li class="ref" id="pub-sigapi24"><span class="ref__titulo">SigAPI AutoCraft: uma ferramenta de seleção de características com capacidade de generalização</span><span class="ref__autores">Laura C. Tschiedel, Vanderson Rocha, Diego Kreutz, Hendrio Bragança, Silvio E. Quincozes, <b>Angelo G. D. Nogueira</b>, Joner Assolin.</span> <span class="ref__local">SBSeg 2024, Tools Session, p. 169–176.</span><p class="ref__resumo">Feature selection with built-in generalization, evaluated on ten heterogeneous datasets.</p><span class="ref__extra"><a href="https://doi.org/10.5753/sbseg_estendido.2024.243361" target="_blank" rel="noopener">DOI 10.5753/sbseg_estendido.2024.243361</a><a href="https://github.com/SBSegSF24/SigAPI-AutoCraft" target="_blank" rel="noopener">code</a></span></li>
+            <li class="ref" id="pub-hp24"><span class="ref__titulo">Otimização de hiperparâmetros da DroidAugmentor para geração de dados sintéticos de malware Android</span><span class="ref__autores"><b>Angelo Gaspar Diniz Nogueira</b>, Lucas Ferreira Areias de Oliveira, Anna Luiza Gomes da Silva, Diego Kreutz, Rodrigo Brandão Mansilha.</span> <span class="ref__local">ERRC 2024 (WRSeg), p. 141–147.</span><p class="ref__resumo">Impact of dropout and the number of hidden layers on 10 datasets, in terms of utility, similarity, CPU and memory.</p><span class="ref__extra"><span class="selo">Best paper</span><a href="https://doi.org/10.5753/errc.2024.4676" target="_blank" rel="noopener">DOI 10.5753/errc.2024.4676</a><a href="https://github.com/MalwareDataLab/WRSeg24-DroidAugmentor" target="_blank" rel="noopener">code</a></span></li>
+            <li class="ref" id="pub-cloud24"><span class="ref__titulo">Cloud AutoDroid: uma Arquitetura de Backend para Executar Serviços de IA Generativa na Nuvem</span><span class="ref__autores">Luiz Felipe Laviola, <b>Angelo Gaspar Diniz Nogueira</b>, Diego Kreutz, Rodrigo Brandão Mansilha.</span> <span class="ref__local">ERES 2024, p. 258–267.</span><p class="ref__resumo">A distributed architecture with lightweight virtualization that offers AI tools as a service, with a case study on Malware DataLab.</p><span class="ref__extra"><a href="https://doi.org/10.5753/eres.2024.4302" target="_blank" rel="noopener">DOI 10.5753/eres.2024.4302</a><a href="https://github.com/MalwareDataLab/autodroid-api" target="_blank" rel="noopener">code</a></span></li>
+            <li class="ref" id="pub-gui24"><span class="ref__titulo">Uma GUI para hackers do bem aprenderem sobre malwares sintéticos</span><span class="ref__autores">Leonardo Karling Sonco, <b>Angelo Nogueira</b>, Diego Kreutz, Rodrigo Brandão Mansilha.</span> <span class="ref__local">ERES 2024, p. 109–117.</span><p class="ref__resumo">MalSynGen's graphical interface for teaching synthetic data generation at Malware DataLab.</p><span class="ref__extra"><a href="https://doi.org/10.5753/eres.2024.4293" target="_blank" rel="noopener">DOI 10.5753/eres.2024.4293</a><a href="https://github.com/MalwareDataLab/GUI4MalSynGen" target="_blank" rel="noopener">code</a></span></li>
+            <li class="ref" id="pub-sscad24"><span class="ref__titulo">Análise de Desempenho e Consumo Energético de Aplicações Recursivas em Ambientes OpenMP, CUDA e CUDA DP</span><span class="ref__autores"><b>Angelo Gaspar Diniz Nogueira</b>, Arthur Francisco Lorenzon, Claudio Schepke, Diego Kreutz.</span> <span class="ref__local">SSCAD 2024, p. 264–275.</span><p class="ref__resumo">CUDA Dynamic Parallelism cuts time by up to 23 times and energy by 7 times in Mergesort-like applications.</p><span class="ref__extra"><a href="https://doi.org/10.5753/sscad.2024.244712" target="_blank" rel="noopener">DOI 10.5753/sscad.2024.244712</a></span></li>
+            <li class="ref" id="pub-dind24"><span class="ref__titulo">Assessing the Performance of Docker in Docker Containers for Microservice-Based Architectures</span><span class="ref__autores">Felipe Bedinotto Fava, Luiz Felipe Laviola Leite, Luís Fernando Alves da Silva, Pedro Ramires da Silva Amalfi Costa, <b>Angelo Gaspar Diniz Nogueira</b>, Amanda Fagundes Gobus Lopes, Claudio Schepke, Diego Kreutz, Rodrigo Brandão Mansilha.</span> <span class="ref__local">Euromicro PDP 2024, p. 137–142.</span><p class="ref__resumo">Evaluation of Docker versus Docker in Docker in CPU, memory, disk and network, under different workloads.</p><span class="ref__extra"><a href="https://doi.org/10.1109/PDP62718.2024.00026" target="_blank" rel="noopener">DOI 10.1109/PDP62718.2024.00026</a></span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="faixa secao" id="repositorios" aria-labelledby="repositorios-titulo">
+        <p class="kicker">08 · Repositories</p>
+        <h2 id="repositorios-titulo">Where the code lives</h2>
+        <p class="secao__intro">Fifteen repositories with commits by Angelo (accounts Angelodiniz, A-G-D24 and AngeloAnon266, the latter used for anonymized artifacts) and nine repositories of works he co-authored. Commit counts collected in December 2026.</p>
+        <div class="rolagem cartao tabela-cartao">
+          <table class="repos">
+            <caption>Repositories by topic, with the works linked to each one.</caption>
+            <thead>
+              <tr><th scope="col">Repository</th><th scope="col">What it is</th><th scope="col" class="num">Commits by Angelo</th><th scope="col">Works</th></tr>
+            </thead>
+            <tbody>
+              <tr id="repo-malsyngen-sf"><td><a href="https://github.com/SBSegSF24/MalSynGen" target="_blank" rel="noopener">SBSegSF24/MalSynGen</a></td><td>MalSynGen artifact for SBSeg 2024 (Python)</td><td class="num">280</td><td><a href="#pub-sbseg24">SBSeg 2024</a>, <a href="#pub-malsyngen24">Tools Session 2024</a></td></tr>
+              <tr id="repo-malsyngen"><td><a href="https://github.com/MalwareDataLab/MalSynGen" target="_blank" rel="noopener">MalwareDataLab/MalSynGen</a></td><td>Maintained version of MalSynGen at Malware DataLab</td><td class="num">127</td><td><a href="#pub-jbcs26">JBCS 2026</a>, <a href="#pub-datalab26">RNP report</a></td></tr>
+              <tr id="repo-site-mdl"><td><a href="https://github.com/MalwareDataLab/malwaredatalab.github.io" target="_blank" rel="noopener">MalwareDataLab/malwaredatalab.github.io</a></td><td>Malware DataLab website and web platform</td><td class="num">82</td><td><a href="#pub-cloud24">ERES 2024</a>, <a href="#pub-datalab26">RNP report</a></td></tr>
+              <tr id="repo-maldatagen"><td><a href="https://github.com/SBSeg25/MalDataGen" target="_blank" rel="noopener">SBSeg25/MalDataGen</a></td><td>Modular framework for generating and evaluating synthetic tabular data (Python)</td><td class="num">73</td><td><a href="#pub-maldatagen25">SBSeg 2025</a>, <a href="#pub-supermetric25">ERRC 2025</a>, <a href="#benchmark">benchmark</a></td></tr>
+              <tr id="repo-mh30plus"><td><a href="https://github.com/AILabs4All/datasets-mh30plus" target="_blank" rel="noopener">AILabs4All/datasets-mh30plus</a></td><td>Android malware datasets and versions reduced by feature selection</td><td class="num">45</td><td><a href="#pub-statrank26">SBSeg 2026</a>, <a href="#pub-balancing26">SBSeg 2026</a>, <a href="#benchmark">benchmark</a></td></tr>
+              <tr id="repo-sigapi"><td><a href="https://github.com/SBSegSF24/SigAPI-AutoCraft" target="_blank" rel="noopener">SBSegSF24/SigAPI-AutoCraft</a></td><td>Feature selection with generalization (Python)</td><td class="num">42</td><td><a href="#pub-sigapi24">SBSeg 2024</a>, <a href="#pub-sigapi26">JBCS 2026</a></td></tr>
+              <tr id="repo-wrseg24"><td><a href="https://github.com/MalwareDataLab/WRSeg24-DroidAugmentor" target="_blank" rel="noopener">MalwareDataLab/WRSeg24-DroidAugmentor</a></td><td>DroidAugmentor hyperparameter optimization campaigns</td><td class="num">25</td><td><a href="#pub-hp24">ERRC 2024</a></td></tr>
+              <tr id="repo-additional"><td><a href="https://github.com/MalwareDataLab/Maldatagen_additional_metrics" target="_blank" rel="noopener">MalwareDataLab/Maldatagen_additional_metrics</a></td><td>Additional fidelity and utility metrics for MalDataGen</td><td class="num">20</td><td><a href="#pub-balancing26">SBSeg 2026</a>, <a href="#benchmark">benchmark</a></td></tr>
+              <tr id="repo-droidaugmentor"><td><a href="https://github.com/LEA-SF23/DroidAugmentor" target="_blank" rel="noopener">LEA-SF23/DroidAugmentor</a></td><td>Tool for training and evaluating cGANs for synthetic data</td><td class="num">18</td><td><a href="#pub-hp24">ERRC 2024</a></td></tr>
+              <tr id="repo-syntheticocean"><td><a href="https://github.com/kayua/SyntheticOceanAI" target="_blank" rel="noopener">kayua/SyntheticOceanAI</a></td><td>SyntheticOcean and SynDataGen library, precursors of MalDataGen</td><td class="num">9</td><td><a href="#pub-maldatagen25">SBSeg 2025</a></td></tr>
+              <tr id="repo-tune3"><td><a href="https://github.com/AILabs4All/Tune3" target="_blank" rel="noopener">AILabs4All/Tune3</a></td><td>Multistage hyperparameter optimization</td><td class="num">3</td><td><a href="#pub-tune3">ERRC 2025</a></td></tr>
+              <tr id="repo-datasets-jbcs"><td><a href="https://github.com/MalwareDataLab/Datasets-JBCS" target="_blank" rel="noopener">MalwareDataLab/Datasets-JBCS</a></td><td>Datasets used in the JBCS article</td><td class="num">2</td><td><a href="#pub-jbcs26">JBCS 2026</a></td></tr>
+              <tr id="repo-fsp"><td><a href="https://github.com/annalug/feature_selection_pipeline" target="_blank" rel="noopener">annalug/feature_selection_pipeline</a></td><td>Feature selection pipeline</td><td class="num">1</td><td>feature selection</td></tr>
+              <tr id="repo-net2d"><td><a href="https://github.com/net2d-community/net2d" target="_blank" rel="noopener">net2d-community/net2d</a></td><td>WebAPI for integrating Netbox and Ansible</td><td class="num">1</td><td>networking project</td></tr>
+              <tr id="repo-slr"><td><a href="https://github.com/CyberLabX/SLR" target="_blank" rel="noopener">CyberLabX/SLR</a></td><td>Support for systematic literature reviews</td><td class="num">1</td><td>literature review</td></tr>
+              <tr id="repo-gui"><td><a href="https://github.com/MalwareDataLab/GUI4MalSynGen" target="_blank" rel="noopener">MalwareDataLab/GUI4MalSynGen</a></td><td>MalSynGen graphical interface (TypeScript)</td><td class="num">co-author</td><td><a href="#pub-gui24">ERES 2024</a></td></tr>
+              <tr id="repo-api"><td><a href="https://github.com/MalwareDataLab/autodroid-api" target="_blank" rel="noopener">MalwareDataLab/autodroid-api</a></td><td>API gateway of the Malware DataLab platform</td><td class="num">co-author</td><td><a href="#pub-cloud24">ERES 2024</a>, <a href="#pub-datalab26">RNP report</a></td></tr>
+              <tr id="repo-worker"><td><a href="https://github.com/MalwareDataLab/autodroid-worker" target="_blank" rel="noopener">MalwareDataLab/autodroid-worker</a></td><td>Worker that runs the experiments in containers</td><td class="num">co-author</td><td><a href="#pub-cloud24">ERES 2024</a>, <a href="#pub-datalab26">RNP report</a></td></tr>
+              <tr id="repo-sdk"><td><a href="https://github.com/MalwareDataLab/autodroid-sdk" target="_blank" rel="noopener">MalwareDataLab/autodroid-sdk</a></td><td>Client SDK for the AutoDroid API</td><td class="num">co-author</td><td><a href="#pub-cloud24">ERES 2024</a>, <a href="#pub-datalab26">RNP report</a></td></tr>
+              <tr id="repo-watch-server"><td><a href="https://github.com/MalwareDataLab/autodroid-watcher-server" target="_blank" rel="noopener">MalwareDataLab/autodroid-watcher-server</a></td><td>Platform telemetry server</td><td class="num">co-author</td><td><a href="#pub-datalab26">RNP report</a></td></tr>
+              <tr id="repo-watch-client"><td><a href="https://github.com/MalwareDataLab/autodroid-watcher-client" target="_blank" rel="noopener">MalwareDataLab/autodroid-watcher-client</a></td><td>Platform telemetry client</td><td class="num">co-author</td><td><a href="#pub-datalab26">RNP report</a></td></tr>
+              <tr id="repo-mhautoml"><td><a href="https://github.com/SBSegSF24/MH-AutoML" target="_blank" rel="noopener">SBSegSF24/MH-AutoML</a></td><td>Interpretable AutoML for malware detection</td><td class="num">co-author</td><td><a href="#pub-mhautoml26">JBCS 2026</a></td></tr>
+              <tr id="repo-integrity"><td><a href="https://github.com/francis-vargas/assessing-play-integrity-security" target="_blank" rel="noopener">francis-vargas/assessing-play-integrity-security</a></td><td>Experiments with the Play Integrity API (Java)</td><td class="num">co-author</td><td><a href="#pub-integrity25">ERRC 2025</a></td></tr>
+              <tr id="repo-mh-datasets"><td><a href="https://github.com/Malware-Hunter/datasets" target="_blank" rel="noopener">Malware-Hunter/datasets</a></td><td>Public repository of the full datasets used in the studies</td><td class="num">collaborator</td><td><a href="#pub-hp24">ERRC 2024</a>, <a href="#pub-maldatagen25">SBSeg 2025</a>, <a href="#benchmark">benchmark</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="faixa secao" id="premios" aria-labelledby="premios-titulo">
+        <p class="kicker">09 · Awards</p>
+        <h2 id="premios-titulo">Six honors in two years</h2>
+        <ul class="premios">
+          <li class="cartao"><strong>Best tool</strong><span>25th Tools Session of SBSeg 2025, with MalDataGen.</span></li>
+          <li class="cartao"><strong>Best paper</strong><span>WRSeg 2024, with the DroidAugmentor hyperparameter optimization.</span></li>
+          <li class="cartao"><strong>Honorable mention</strong><span>SBSeg 2024 main track.</span></li>
+          <li class="cartao"><strong>Distinguished artifact</strong><span>SBSeg 2024.</span></li>
+          <li class="cartao"><strong>Honorable mention</strong><span>WRSeg 2025 main track.</span></li>
+          <li class="cartao"><strong>Distinguished reviewer</strong><span>8th Tools Session of SBSeg 2024.</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="faixa rodape">
+      <div class="rodape__grade">
+        <div>
+          <h2>Projects and groups</h2>
+          <ul>
+            <li>GT Malware DataLab, RNP (2024 and 2025)</li>
+            <li>GT IoT Edu, RNP (since 2025)</li>
+            <li>Deep learning for networks and distributed systems, RNP (since 2022)</li>
+            <li>AutoML with native explainable AI for Android malware detection, FAPERGS (since 2024)</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact and profiles</h2>
+          <ul>
+            <li><a href="https://orcid.org/0009-0002-7765-3475" target="_blank" rel="noopener">ORCID 0009-0002-7765-3475</a></li>
+            <li><a href="http://lattes.cnpq.br/1755764624768158" target="_blank" rel="noopener">Lattes CV</a></li>
+            <li><a href="https://github.com/Angelodiniz" target="_blank" rel="noopener">GitHub (Angelodiniz)</a></li>
+            <li><a href="https://malwaredatalab.github.io/" target="_blank" rel="noopener">Malware DataLab platform</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>How to cite MalSynGen</h2>
+<pre>@article{nogueira2026synthetic,
+  author  = {Nogueira, Angelo Gaspar Diniz and
+             Paim, Kayu{\~a} Oleques and
+             Bragan{\c{c}}a, Hendrio and
+             Mansilha, Rodrigo Brand{\~a}o and
+             Kreutz, Diego},
+  title   = {Synthetic Data: {AI}'s New Weapon
+             Against {Android} Malware},
+  journal = {Journal of the Brazilian
+             Computer Society},
+  volume  = {32},
+  pages   = {1047--1060},
+  year    = {2026},
+  doi     = {10.5753/jbcs.2026.5655}
+}</pre>
+
+        </div>
+      </div>
+      <p>Federal University of Pampa (UNIPAMPA), Alegrete, RS. Publication data checked against SBC OpenLib and Crossref; repositories checked on GitHub in December 2026.</p>
+    </footer>
+  </body>
+</html>

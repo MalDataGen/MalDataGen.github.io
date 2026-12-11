@@ -1,7 +1,16 @@
-// Interações do site: demonstração de bits, dicas do gráfico e mapa de trabalhos.
+// Interações do site: demonstração de bits, dicas do gráfico, linha do tempo e mapa.
 // O conteúdo funciona sem JavaScript; este arquivo só acrescenta interatividade.
+// Os textos da interface seguem o idioma da página (atributo lang do <html>).
 (() => {
   "use strict";
+
+  const LINGUA = (document.documentElement.lang || "pt-BR").slice(0, 2);
+  const TEXTOS = {
+    pt: { local: "pt-BR", de: "de", marco: "Marco" },
+    en: { local: "en-US", de: "of", marco: "Milestone" },
+    es: { local: "es-ES", de: "de", marco: "Hito" },
+  };
+  const T = TEXTOS[LINGUA] || TEXTOS.pt;
 
   const COR = {
     bit: "#c2261f",
@@ -86,7 +95,7 @@
   };
 
   const formata = (valor) =>
-    valor.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    valor.toLocaleString(T.local, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   const iniciaDemo = () => {
     const telaReal = document.getElementById("matriz-real");
@@ -109,7 +118,7 @@
       const gerada = amostra(uniformesGerador, probs);
       desenha(telaGerada, gerada);
       saidaDist.textContent = formata(distanciaEsperada(prev, probs));
-      saidaCob.textContent = `${rarasPresentes(gerada)} de ${N_RARAS}`;
+      saidaCob.textContent = `${rarasPresentes(gerada)} ${T.de} ${N_RARAS}`;
     };
     controle.addEventListener("input", atualiza);
     atualiza();
@@ -215,7 +224,92 @@
     });
   };
 
+  // Chama avanca(+1 ou -1) quando o dedo desliza mais de 60 px para um dos lados.
+  const ligaToque = (painel, avanca) => {
+    if (!painel) {
+      return;
+    }
+    let x0 = null;
+    painel.addEventListener("touchstart", (e) => {
+      x0 = e.touches[0].clientX;
+    }, { passive: true });
+    painel.addEventListener("touchend", (e) => {
+      if (x0 === null) {
+        return;
+      }
+      const dx = e.changedTouches[0].clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 60) {
+        avanca(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+  };
+
+  // Linha do tempo horizontal: o trilho escolhe o marco mostrado no painel.
+  const iniciaLinha = () => {
+    const raiz = document.querySelector("[data-tl]");
+    if (!raiz) {
+      return;
+    }
+    const marcos = Array.from(raiz.querySelectorAll(".marco"));
+    const nos = Array.from(raiz.querySelectorAll(".tl__no"));
+    const passos = Array.from(raiz.querySelectorAll("[data-tl-passo]"));
+    const contagem = raiz.querySelector(".tl__contagem");
+    if (!marcos.length || nos.length !== marcos.length) {
+      return;
+    }
+    let atual = 0;
+
+    const mostra = (indice, rolar) => {
+      atual = Math.max(0, Math.min(marcos.length - 1, indice));
+      marcos.forEach((m, i) => m.classList.toggle("e-atual", i === atual));
+      nos.forEach((no, i) => {
+        if (i === atual) {
+          no.setAttribute("aria-current", "step");
+        } else {
+          no.removeAttribute("aria-current");
+        }
+      });
+      passos.forEach((b) => {
+        const passo = Number(b.dataset.tlPasso);
+        b.disabled = (passo < 0 && atual === 0) || (passo > 0 && atual === marcos.length - 1);
+      });
+      if (contagem) {
+        contagem.textContent = `${T.marco} ${atual + 1} ${T.de} ${marcos.length}`;
+      }
+      if (rolar) {
+        nos[atual].scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+      }
+    };
+
+    raiz.classList.add("tl--ativa");
+    const inicial = marcos.findIndex((m) => `#${m.id}` === window.location.hash);
+    mostra(inicial >= 0 ? inicial : 0, false);
+
+    nos.forEach((no, i) => {
+      no.addEventListener("click", (evento) => {
+        evento.preventDefault();
+        mostra(i, true);
+      });
+      no.addEventListener("keydown", (evento) => {
+        const mapa = { ArrowRight: 1, ArrowLeft: -1, Home: -marcos.length, End: marcos.length };
+        if (evento.key in mapa) {
+          evento.preventDefault();
+          mostra(atual + mapa[evento.key], true);
+          nos[atual].focus();
+        }
+      });
+    });
+    passos.forEach((botao) => {
+      botao.addEventListener("click", () => mostra(atual + Number(botao.dataset.tlPasso), true));
+    });
+
+    // Deslizar o painel para os lados troca de marco (telas de toque).
+    ligaToque(raiz.querySelector(".linha"), (sentido) => mostra(atual + sentido, true));
+  };
+
   iniciaDemo();
   iniciaDicas();
+  iniciaLinha();
   iniciaMapa();
 })();
