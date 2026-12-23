@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="pagina.titulo"></title>
+<meta name="description" content="Apresentação 3D interativa, em português, inglês e espanhol, da defesa de mestrado sobre benchmarking de modelos generativos profundos para dados sintéticos de malware Android.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+<noscript>
+<style>
+  body { overflow: auto; }
+  .palco, .slide { position: static; width: auto; height: auto; visibility: visible; }
+  .slide { padding: 48px 5vw; border-bottom: 2px solid var(--rule); }
+  .slide :is(.fonte, .logos) { position: static; margin-top: 32px; }
+  .r, .linha-revela > span, .item__corpo { opacity: 1; visibility: visible; transform: none; grid-template-rows: 1fr; }
+  .carregando, .controles, .cena3d, .veu, .marca, .numero { display: none; }
+  @media (max-width: 1200px) { .palco { zoom: 0.6; } }
+  @media (max-width: 700px) {
+    .palco { zoom: 0.34; }
+    .tabela .so-largo { display: none; }
+  }
+</style>
+</noscript>
+</head>
+<body>
+<svg class="simbolos" aria-hidden="true">
+  <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-tabela" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M9 10v10"/></symbol>
+  <symbol id="i-cubo" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7L12 2.5z"/><path d="M3.5 7 12 11.5 20.5 7"/><path d="M12 11.5v10"/></symbol>
+  <symbol id="i-trofeu" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a3 3 0 0 0 3 4"/><path d="M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4"/><path d="M8 21h8"/><path d="M10 17h4v4"/></symbol>
+  <symbol id="i-escada" viewBox="0 0 24 24"><path d="M3 21v-5h6v-5h6V6h6"/><path d="M3 21h18"/></symbol>
+  <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></symbol>
+  <symbol id="i-balanca" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M7 21h10"/><path d="M5 6h14"/><path d="m5 6-3 7h6L5 6z"/><path d="m19 6-3 7h6l-3-7z"/></symbol>
+  <symbol id="i-modulos" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="M15 7h4v4"/><path d="M5 13v4h4"/></symbol>
+  <symbol id="i-ciclo" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4L3 10"/><path d="M3 4v6h6"/><path d="M4 13a8 8 0 0 0 14 4l3-3"/><path d="M21 20v-6h-6"/></symbol>
+  <symbol id="i-chave" viewBox="0 0 24 24"><path d="M14.5 6.5a4.5 4.5 0 0 1 6 5.8l-3-1-1.8-1.8-1.2-3z"/><path d="m15 11-9.5 9.5a2 2 0 0 1-2.8-2.8L12.5 8.5"/></symbol>
+  <symbol id="i-barras" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M6 21V11"/><path d="M12 21V4"/><path d="M18 21v-7"/></symbol>
+  <symbol id="i-visto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5.5-6.5"/></symbol>
+  <symbol id="i-filtro" viewBox="0 0 24 24"><path d="M3 4h18l-7 9v7l-4-2v-5L3 4z"/></symbol>
+  <symbol id="i-regua" viewBox="0 0 24 24"><path d="M2.5 16.5 16.5 2.5l5 5-14 14-5-5z"/><path d="m7 12 2 2"/><path d="m10.5 8.5 2 2"/><path d="m14 5 2 2"/></symbol>
+  <symbol id="i-delta" viewBox="0 0 24 24"><path d="M12 4 3 20h18L12 4z"/></symbol>
+  <symbol id="i-rota" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></symbol>
+</svg>
+
+<canvas class="cena3d" id="cena3d" aria-hidden="true"></canvas>
+<div class="veu" id="veu"></div>
+
+<main class="palco" id="palco">
+
+  <section class="slide" id="capa" data-cena="capa" aria-labelledby="t-capa">
+    <p class="rot r" data-i18n="capa.rot"></p>
+    <h1 class="manchete manchete--capa" id="t-capa" data-i18n="capa.titulo"></h1>
+    <p class="sub r" style="--i:6" data-i18n="capa.sub"></p>
+    <p class="autoria r" style="--i:7"><strong>Angelo Gaspar Diniz Nogueira</strong><span data-i18n="capa.orientador"></span><span data-i18n="capa.coorientador"></span></p>
+    <p class="logos r" style="--i:8">
+      <img src="imagens/unipampa.png" width="136" height="92" alt="UNIPAMPA">
+      <img src="imagens/ppges.png" width="92" height="92" alt="PPGES">
+      <img src="imagens/aihorizon.png" width="93" height="92" alt="AI Horizon Labs">
+      <img class="logo--baixa" src="imagens/capes.png" width="311" height="56" alt="CAPES">
+    </p>
+  </section>
+
+  <section class="slide" id="motivacao" data-cena="motivacao" data-passos="5" aria-labelledby="t-motivacao">
+    <h2 class="titulo r" id="t-motivacao"><svg class="ico" aria-hidden="true"><use href="#i-alerta"/></svg><span data-i18n="motivacao.titulo"></span></h2>
+    <p class="sub r" style="--i:1" data-i18n="motivacao.sub"></p>
+    <!-- acordeao motivacao 4 base=1 -->
+  </section>
+
+  <section class="slide" id="datasets" data-cena="datasets" data-passos="4" aria-labelledby="t-datasets">
+    <h2 class="titulo r" id="t-datasets"><svg class="ico" aria-hidden="true"><use href="#i-tabela"/></svg><span data-i18n="datasets.titulo"></span></h2>
+    <p class="sub sub--larga r" style="--i:1" data-i18n="datasets.sub"></p>
+    <!-- tabela-datasets -->
+    <p class="fonte fonte--larga r" style="--i:4" data-passo="0" data-i18n="datasets.k0"></p>
+    <p class="destaque-passo r" data-passo="1"><strong class="conta" data-i18n="datasets.n1"></strong><span data-i18n="datasets.k1"></span></p>
+    <p class="destaque-passo r" data-passo="2"><strong class="conta" data-i18n="datasets.n2"></strong><span data-i18n="datasets.k2"></span></p>
+    <p class="destaque-passo r" data-passo="3"><strong class="conta" data-i18n="datasets.n3"></strong><span data-i18n="datasets.k3"></span></p>
+  </section>
+
+  <section class="slide" id="pergunta" data-cena="pergunta" aria-labelledby="t-pergunta">
+    <p class="rot r" data-i18n="pergunta.rot"></p>
+    <p class="sub r" data-i18n="pergunta.lead"></p>
+    <h2 class="manchete manchete--depois" id="t-pergunta" data-i18n="pergunta.titulo"></h2>
+  </section>
+
+  <section class="slide" id="linha" data-cena="linha" data-passos="11" aria-labelledby="t-linha">
+    <h2 class="titulo r" id="t-linha"><svg class="ico" aria-hidden="true"><use href="#i-rota"/></svg><span data-i18n="linha.titulo"></span></h2>
+    <!-- percurso linha 11 -->
+  </section>
+
+  <section class="slide" id="numeros" data-cena="numeros" aria-labelledby="t-numeros">
+    <h2 class="titulo r" id="t-numeros"><svg class="ico" aria-hidden="true"><use href="#i-cubo"/></svg><span data-i18n="numeros.titulo"></span></h2>
+    <p class="sub r" style="--i:1" data-i18n="numeros.sub"></p>
+    <dl class="numeros r" style="--i:2">
+      <div><dt class="conta">20</dt><dd data-i18n="numeros.1.p"></dd></div>
+      <div><dt class="conta">7</dt><dd data-i18n="numeros.2.p"></dd></div>
+      <div><dt class="conta">24</dt><dd data-i18n="numeros.3.p"></dd></div>
+      <div><dt class="conta">729</dt><dd data-i18n="numeros.4.p"></dd></div>
+    </dl>
+    <p class="sub r" style="--i:4" data-i18n="numeros.grupos"></p>
+    <p class="fonte r" style="--i:5"><a href="https://maldatagen.github.io" target="_blank" rel="noopener">maldatagen.github.io</a> · <a href="https://github.com/SBSeg25/MalDataGen" target="_blank" rel="noopener">github.com/SBSeg25/MalDataGen</a><br><a href="https://github.com/MalwareDataLab/MalSynGen" target="_blank" rel="noopener">github.com/MalwareDataLab/MalSynGen</a></p>
+  </section>
+
+  <section class="slide" id="premios" data-cena="premios" data-passos="2" aria-labelledby="t-premios">
+    <h2 class="titulo r" id="t-premios"><svg class="ico" aria-hidden="true"><use href="#i-trofeu"/></svg><span data-i18n="premios.titulo"></span></h2>
+    <div data-passo="0">
+      <p class="premios__ano r" style="--i:1" data-i18n="premios.a25"></p>
+      <!-- premios 1 3 -->
+    </div>
+    <div data-passo="1">
+      <p class="premios__ano r" style="--i:1" data-i18n="premios.a24"></p>
+      <!-- premios 4 7 -->
+    </div>
+  </section>
+
+  <section class="slide" id="questoes" data-cena="escada" data-passos="4" aria-labelledby="t-questoes">
+    <h2 class="titulo r" id="t-questoes"><svg class="ico" aria-hidden="true"><use href="#i-escada"/></svg><span data-i18n="questoes.titulo"></span></h2>
+    <p class="sub r" style="--i:1" data-i18n="questoes.sub"></p>
+    <!-- acordeao questoes 4 -->
+  </section>
+
+  <section class="slide" id="central" data-cena="bussola" aria-labelledby="t-central">
+    <p class="rot r" data-i18n="central.rot"></p>
+    <h2 class="manchete manchete--longa" id="t-central" data-i18n="central.titulo"></h2>
+    <hr class="filete r" style="--i:6">
+    <p class="texto r" style="--i:7" data-i18n="central.p"></p>
+  </section>
+
+  <section class="slide" id="rqs" data-cena="rqs" data-passos="3" aria-labelledby="t-rqs">
+    <h2 class="titulo r" id="t-rqs"><svg class="ico" aria-hidden="true"><use href="#i-lupa"/></svg><span data-i18n="rqs.titulo"></span></h2>
+    <p class="sub r" style="--i:1" data-i18n="rqs.sub"></p>
+    <!-- acordeao rqs 3 -->
+  </section>
+
+  <section class="slide" id="hipoteses" data-cena="hipoteses" data-passos="4" aria-labelledby="t-hipoteses">
+    <h2 class="titulo r" id="t-hipoteses"><svg class="ico" aria-hidden="true"><use href="#i-balanca"/></svg><span data-i18n="hipoteses.titulo"></span></h2>
+    <!-- acordeao hipoteses 4 -->
+  </section>
+
+  <section class="slide" id="contribuicao" data-cena="contribuicao" aria-labelledby="t-contribuicao">
+    <p class="rot r" data-i18n="contribuicao.rot"></p>
+    <h2 class="manchete" id="t-contribuicao" data-i18n="contribuicao.titulo"></h2>
+    <ul class="lista">
+      <li class="r" style="--i:5" data-i18n="contribuicao.a"></li>
+      <li class="r" style="--i:6" data-i18n="contribuicao.b"></li>
+    </ul>
+  </section>
+
+  <section class="slide" id="parte1" data-cena="partes" data-base="0" aria-labelledby="t-parte1">
+    <p class="rot r" data-i18n="parte1.rot"></p>
+    <h2 class="manchete" id="t-parte1" data-i18n="parte1.titulo"></h2>
+    <p class="texto r" style="--i:5" data-i18n="parte1.sub"></p>
+  </section>
+
+  <section class="slide" id="maldatagen" data-cena="maldatagen" data-passos="2" aria-labelledby="t-maldatagen">
+    <h2 class="titulo r" id="t-maldatagen"><svg class="ico" aria-hidden="true"><use href="#i-modulos"/></svg><span data-i18n="maldatagen.titulo"></span></h2>
+    <p class="sub r" style="--i:1" data-i18n="maldatagen.sub"></p>
+    <dl class="modulos">
+      <div><dt class="r" style="--i:3"><span class="cor cor--wgan"></span><span data-i18n="maldatagen.1.t"></span></dt><dd class="r" style="--i:3" data-i18n="maldatagen.1.p"></dd></div>
+      <div><dt class="r" style="--i:4"><span class="cor cor--vae"></span><span data-i18n="maldatagen.2.t"></span></dt><dd class="r" style="--i:4" data-i18n="maldatagen.2.p"></dd></div>
+      <div><dt class="r" style="--i:5"><span class="cor cor--ldm"></span><span data-i18n="maldatagen.3.t"></span></dt><dd class="r" style="--i:5" data-i18n="maldatagen.3.p"></dd></div>
+      <div data-desde="1"><dt class="r"><span class="cor cor--sdv"></span><span data-i18n="maldatagen.4.t"></span></dt><dd class="r" data-i18n="maldatagen.4.p"></dd></div>
+    </dl>
+  </section>
+
+  <section class="slide" id="geradores" data-cena="geradores" data-passos="3" aria-labelledby="t-geradores">
+    <h2 class="titulo r" id="t-geradores"><svg class="ico" aria-hidden="true"><use href="#i-cubo"/></svg><span data-i18n="geradores.titulo"></span></h2>
+    <p class="sub r" style="--i:1" data-i18n="geradores.sub"></p>
+    <!-- acordeao geradores 3 -->
+  </section>
+
+  <section class="slide" id="protocolo" data-cena="protocolo" data-passos="5" aria-labelledby="t-protocolo">
+    <h2 class="titulo r" id="t-protocolo"><svg class="ico" aria-hidden="true"><use href="#i-ciclo"/></svg><span data-i18n="protocolo.titulo"></span></h2>
+    <p class="sub r" style="--i:1" data-i18n="protocolo.sub"></p>
+    <!-- acordeao protocolo 5 -->
+  </section>
+
+  <section class="slide" id="escopo" data-cena="escopo" aria-labelledby="t-escopo">
+    <p class="rot r" data-i18n="escopo.rot"></p>
+    <h2 class="manchete" id="t-escopo" data-i18n="escopo.titulo"></h2>
+    <p class="texto r" style="--i:4" data-i18n="escopo.a"></p>
+    <p class="sub r" style="--i:5" data-i18n="escopo.b"></p>
+  </section>
+
+  <section class="slide" id="erros" data-cena="erros" data-passos="2" aria-labelledby="t-erros">
+    <h2 class="titulo r" id="t-erros"><svg class="ico" aria-hidden="true"><use href="#i-chave"/></svg><span data-i18n="erros.titulo"></span></h2>
+    <p class="sub r" style="--i:1" data-i18n="erros.sub"></p>
+    <!-- acordeao erros 2 -->
+  </section>
+
+  <section class="slide" id="parte2" data-cena="partes" data-base="1" aria-labelledby="t-parte2">
+    <p class="rot r" data-i18n="parte2.rot"></p>
+    <h2 class="manchete" id="t-parte2" data-i18n="parte2.titulo"></h2>
+    <p class="texto r" style="--i:5" data-i18n="parte2.sub"></p>
+  </section>
+
+  <section class="slide" id="completos" data-cena="grade" data-base="0" data-passos="4" data-veu="baixo" aria-labelledby="t-completos">
+    <h2 class="titulo titulo--larga r" id="t-completos"><svg class="ico" aria-hidden="true"><use href="#i-barras"/></svg><span data-i18n="completos.titulo"></span></h2>
+    <p class="sub sub--larga r" style="--i:1" data-i18n="completos.sub"></p>
+    <dl class="numeros numeros--linha r" style="--i:2">
+      <div><dt class="conta" data-i18n="completos.n1"></dt><dd><span class="cor cor--vae"></span>VAE</dd></div>
+      <div><dt class="conta" data-i18n="completos.n2"></dt><dd><span class="cor cor--wgan"></span>WGAN-GP</dd></div>
+      <div><dt class="conta" data-i18n="completos.n3"></dt><dd><span class="cor cor--ldm"></span>LDM</dd></div>
+      <div><dt class="conta" data-i18n="completos.n4"></dt><dd><span class="cor cor--ref"></span><span data-i18n="completos.k4"></span></dd></div>
+    </dl>
+    <p class="achado r" style="--i:4" data-passo="0" data-i18n="completos.p0"></p>
+    <p class="achado r" data-passo="1" data-i18n="completos.p1"></p>
+    <p class="achado r" data-passo="2" data-i18n="completos.p2"></p>
+    <p class="achado r" data-passo="3" data-i18n="completos.p3"></p>
+  </section>
+
+  <section class="slide" id="krono" data-cena="krono" data-passos="2" aria-labelledby="t-krono">
+    <h2 class="titulo r" id="t-krono"><svg class="ico" aria-hidden="true"><use href="#i-barras"/></svg><span data-i18n="krono.titulo"></span></h2>
+    <p class="sub r" style="--i:1" data-i18n="krono.sub"></p>
+    <dl class="numeros numeros--tres r" style="--i:2">
+      <div><dt class="conta" data-i18n="krono.n1"></dt><dd><span class="cor cor--wgan"></span>WGAN-GP</dd></div>
+      <div><dt class="conta" data-i18n="krono.n2"></dt><dd><span class="cor cor--ldm"></span>LDM</dd></div>
+      <div><dt class="conta" data-i18n="krono.n3"></dt><dd><span class="cor cor--vae"></span>VAE</dd></div>
+    </dl>
+    <hr class="filete r" style="--i:3">
+    <p class="texto r" style="--i:4" data-i18n="krono.p0"></p>
+    <p class="texto r" data-desde="1" data-i18n="krono.p1"></p>
+  </section>
+
+  <section class="slide" id="reduzidos" data-cena="grade" data-base="4" data-passos="2" data-veu="baixo" aria-labelledby="t-reduzidos">
+    <h2 class="titulo titulo--larga r" id="t-reduzidos"><svg class="ico" aria-hidden="true"><use href="#i-barras"/></svg><span data-i18n="reduzidos.titulo"></span></h2>
+    <p class="sub sub--larga r" style="--i:1"><span data-i18n="reduzidos.sub"></span> · <span class="cor cor--wgan cor--texto"></span> WGAN-GP <span class="cor cor--vae cor--texto"></span> VAE <span class="cor cor--ldm cor--texto"></span> LDM</p>
+    <dl class="numeros numeros--par r" style="--i:2">
+      <div><dt class="conta" data-i18n="reduzidos.n1"></dt><dd data-i18n="reduzidos.k1"></dd></div>
+      <div><dt class="conta" data-i18n="reduzidos.n2"></dt><dd data-i18n="reduzidos.k2"></dd></div>
+    </dl>
+    <p class="achado r" style="--i:4" data-passo="0" data-i18n="reduzidos.p0"></p>
+    <p class="achado r" data-passo="1" data-i18n="reduzidos.p1"></p>
+  </section>
+
+  <section class="slide" id="sdv" data-cena="sdv" data-passos="2" aria-labelledby="t-sdv">
+    <h2 class="titulo r" id="t-sdv"><svg class="ico" aria-hidden="true"><use href="#i-barras"/></svg><span data-i18n="sdv.titulo"></span></h2>
+    <p class="sub r" style="--i:1" data-i18n="sdv.sub"></p>
+    <dl class="valores">
+      <div><dt class="conta r" style="--i:2" data-i18n="sdv.n1"></dt><dd class="r" style="--i:2"><strong data-i18n="sdv.t1"></strong><span data-i18n="sdv.p1"></span></dd></div>
+      <div><dt class="conta r" style="--i:3" data-i18n="sdv.n2"></dt><dd class="r" style="--i:3"><strong data-i18n="sdv.t2"></strong><span data-i18n="sdv.p2"></span></dd></div>
+      <div><dt class="conta r" style="--i:4" data-i18n="sdv.n3"></dt><dd class="r" style="--i:4"><strong data-i18n="sdv.t3"></strong><span data-i18n="sdv.p3"></span></dd></div>
+    </dl>
+    <p class="texto r" data-desde="1" data-i18n="sdv.p4"></p>
+  </section>
+
+  <section class="slide" id="h1" data-cena="h1" data-passos="3" aria-labelledby="t-h1">
+    <h2 class="titulo r" id="t-h1"><svg class="ico" aria-hidden="true"><use href="#i-visto"/></svg><span data-i18n="h1.titulo"></span></h2>
+    <p class="sub r" style="--i:1" data-i18n="h1.sub"></p>
+    <!-- acordeao h1 3 -->
+    <p class="veredicto r" style="--i:6"><strong data-i18n="h1.status"></strong><span data-i18n="h1.fim"></span></p>
+  </section>
+
+  <section class="slide" id="parte3" data-cena="partes" data-base="2" aria-labelledby="t-parte3">
+    <p class="rot r" data-i18n="parte3.rot"></p>
+    <h2 class="manchete" id="t-parte3" data-i18n="parte3.titulo"></h2>
+    <p class="texto r" style="--i:6" data-i18n="parte3.sub"></p>
+  </section>
+
+  <section class="slide" id="ganho" data-cena="ganho" aria-labelledby="t-ganho">
+    <h2 class="titulo r" id="t-ganho"><svg class="ico" aria-hidden="true"><use href="#i-filtro"/></svg><span data-i18n="ganho.titulo"></span></h2>
+    <p class="sub r" style="--i:1" data-i18n="ganho.sub"></p>
+    <dl class="numeros r" style="--i:2">
+      <div><dt class="conta" data-i18n="ganho.n1"></dt><dd data-i18n="ganho.k1"></dd></div>
+      <div><dt data-i18n="ganho.n2"></dt><dd data-i18n="ganho.k2"></dd></div>
+    </dl>
+    <p class="texto r" style="--i:4" data-i18n="ganho.fim"></p>
+    <p class="fonte r" style="--i:5" data-i18n="ganho.fonte"></p>
+  </section>
+
+  <section class="slide" id="caracteristicas" data-cena="caracteristicas" data-passos="4" aria-labelledby="t-caracteristicas">
+    <h2 class="titulo r" id="t-caracteristicas"><svg class="ico" aria-hidden="true"><use href="#i-filtro"/></svg><span data-i18n="caracteristicas.titulo"></span></h2>
+    <p class="sub r" style="--i:1" data-i18n="caracteristicas.sub"></p>
+    <!-- acordeao caracteristicas 4 -->
+  </section>
+
+  <section class="slide" id="parte4" data-cena="partes" data-base="3" aria-labelledby="t-parte4">
+    <p class="rot r" data-i18n="parte4.rot"></p>
+    <h2 class="manchete" id="t-parte4" data-i18n="parte4.titulo"></h2>
+    <p class="texto r" style="--i:5" data-i18n="parte4.sub"></p>
+  </section>
+
+  <section class="slide" id="distancia" data-cena="distancia" data-passos="4" aria-labelledby="t-distancia">
+    <h2 class="titulo r" id="t-distancia"><svg class="ico" aria-hidden="true"><use href="#i-regua"/></svg><span data-i18n="distancia.titulo"></span></h2>
+    <p class="sub r" style="--i:1" data-i18n="distancia.sub"></p>
+    <!-- acordeao distancia 4 -->
+  </section>
+
+  <section class="slide" id="insight" data-cena="insight" aria-labelledby="t-insight">
+    <p class="rot r" data-i18n="insight.rot"></p>
+    <h2 class="manchete" id="t-insight" data-i18n="insight.titulo"></h2>
+    <p class="texto r" style="--i:6" data-i18n="insight.p"></p>
+  </section>
+
+  <section class="slide" id="metricas" data-cena="metricas" data-passos="3" aria-labelledby="t-metricas">
+    <h2 class="titulo r" id="t-metricas"><svg class="ico" aria-hidden="true"><use href="#i-regua"/></svg><span data-i18n="metricas.titulo"></span></h2>
+    <p class="sub r" style="--i:1" data-i18n="metricas.sub"></p>
+    <table class="tabela tabela--metricas r" style="--i:2">
+      <thead><tr><th scope="col" data-i18n="metricas.c1"></th><th scope="col" data-i18n="metricas.c2"></th><th scope="col" data-i18n="metricas.c3"></th></tr></thead>
+      <tbody>
+        <tr><th scope="row" data-i18n="metricas.ancora"></th><td>5<small>/8</small></td><td>7<small>/8</small></td></tr>
+        <tr data-item="2"><th scope="row" data-i18n="metricas.prevalencia"></th><td>5<small>/8</small></td><td>8<small>/8</small></td></tr>
+        <tr data-item="2"><th scope="row" data-i18n="metricas.mmd"></th><td>6<small>/8</small></td><td>8<small>/8</small></td></tr>
+        <tr data-item="1"><th scope="row" data-i18n="metricas.distancia"></th><td>3<small>/8</small></td><td>0<small>/8</small></td></tr>
+      </tbody>
+    </table>
+    <p class="texto r" style="--i:4" data-passo="0" data-i18n="metricas.p0"></p>
+    <p class="texto r" data-passo="1" data-i18n="metricas.p1"></p>
+    <p class="texto r" data-passo="2" data-i18n="metricas.p2"></p>
+  </section>
+
+  <section class="slide" id="assimetria" data-cena="assimetria" data-passos="2" aria-labelledby="t-assimetria">
+    <h2 class="titulo r" id="t-assimetria"><svg class="ico" aria-hidden="true"><use href="#i-delta"/></svg><span data-i18n="assimetria.titulo"></span></h2>
+    <p class="sub r" style="--i:1" data-i18n="assimetria.sub"></p>
+    <ul class="lista">
+      <li class="r" style="--i:3" data-i18n="assimetria.a"></li>
+      <li class="r" style="--i:4; --marca: var(--sdv)" data-i18n="assimetria.b"></li>
+      <li class="r" style="--marca: var(--ldm)" data-desde="1" data-i18n="assimetria.c"></li>
+    </ul>
+  </section>
+
+  <section class="slide" id="sintese" data-cena="sintese" data-passos="4" aria-labelledby="t-sintese">
+    <h2 class="titulo r" id="t-sintese"><svg class="ico" aria-hidden="true"><use href="#i-visto"/></svg><span data-i18n="sintese.titulo"></span></h2>
+    <!-- acordeao sintese 4 topo=hipoteses parte=1,2 -->
+    <p class="fonte r" style="--i:6" data-i18n="sintese.fonte"></p>
+  </section>
+
+  <section class="slide" id="respostas" data-cena="escada" data-base="4" data-passos="5" aria-labelledby="t-respostas">
+    <h2 class="titulo r" id="t-respostas"><svg class="ico" aria-hidden="true"><use href="#i-escada"/></svg><span data-i18n="respostas.titulo"></span></h2>
+    <!-- acordeao respostas 4 topo=questoes parte=4 -->
+    <p class="texto r" data-passo="4" data-i18n="respostas.tese"></p>
+  </section>
+
+  <section class="slide" id="futuro" data-cena="futuro" data-passos="2" aria-labelledby="t-futuro">
+    <h2 class="titulo r" id="t-futuro"><svg class="ico" aria-hidden="true"><use href="#i-rota"/></svg><span data-i18n="futuro.titulo"></span></h2>
+    <p class="sub r" style="--i:1" data-i18n="futuro.sub"></p>
+    <!-- passos futuro 1 3 0 -->
+    <!-- passos futuro 4 6 1 -->
+  </section>
+
+  <section class="slide" id="conclusao" data-cena="conclusao" aria-labelledby="t-conclusao">
+    <p class="rot r" data-i18n="conclusao.rot"></p>
+    <h2 class="manchete" id="t-conclusao" data-i18n="conclusao.titulo"></h2>
+    <ul class="lista">
+      <li class="r" style="--i:5" data-i18n="conclusao.a"></li>
+      <li class="r" style="--i:6" data-i18n="conclusao.b"></li>
+      <li class="r" style="--i:7" data-i18n="conclusao.c"></li>
+    </ul>
+  </section>
+
+  <section class="slide" id="obrigado" data-cena="capa" data-base="1" aria-labelledby="t-obrigado">
+    <h2 class="manchete manchete--fim r" id="t-obrigado" data-i18n="obrigado.titulo"></h2>
+    <p class="texto r" style="--i:2" data-i18n="obrigado.sub"></p>
+    <p class="sub r" style="--i:3"><span class="junto">Angelo Nogueira ·</span> <span class="junto">Kayuã Paim ·</span> <span class="junto">Diego Kreutz ·</span> <span class="junto">Rodrigo Mansilha ·</span> <span class="junto">Dionatan Schmidt ·</span> <span class="junto">Hendrio Bragança</span></p>
+    <div class="contatos r" style="--i:4">
+      <img src="imagens/qr-maldatagen.svg" width="230" height="230" data-i18n-alt="obrigado.qr" alt="">
+      <ul>
+        <li><a href="https://maldatagen.github.io" target="_blank" rel="noopener">maldatagen.github.io</a></li>
+        <li><a href="https://github.com/SBSeg25/MalDataGen" target="_blank" rel="noopener">github.com/SBSeg25/MalDataGen</a></li>
+        <li><a href="https://malwaredatalab.github.io" target="_blank" rel="noopener">malwaredatalab.github.io</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <p class="marca">UNIPAMPA · UFRGS · UFAM</p>
+  <p class="numero" id="numero" aria-live="polite"></p>
+</main>
+
+<nav class="controles" id="controles" data-i18n-rotulo="ui.navegacao">
+  <button type="button" data-acao="inicio" data-i18n-rotulo="ui.inicio"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 5v14"/><path d="M18 6l-8 6 8 6z"/></svg></button>
+  <button type="button" data-acao="anterior" data-i18n-rotulo="ui.anterior"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" data-acao="proximo" data-i18n-rotulo="ui.proximo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button type="button" data-acao="fim" data-i18n-rotulo="ui.fim"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 5v14"/><path d="M6 6l8 6-8 6z"/></svg></button>
+  <button type="button" data-acao="indice" data-i18n-rotulo="ui.indice"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="M4.5 6h.01"/><path d="M4.5 12h.01"/><path d="M4.5 18h.01"/></svg></button>
+  <button type="button" data-acao="telaCheia" data-i18n-rotulo="ui.telaCheia" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg></button>
+  <button type="button" data-idioma="pt" lang="pt-BR" title="Português" aria-pressed="true">PT</button>
+  <button type="button" data-idioma="en" lang="en" title="English" aria-pressed="false">EN</button>
+  <button type="button" data-idioma="es" lang="es" title="Español" aria-pressed="false">ES</button>
+</nav>
+
+<div class="notas" id="notas"><p id="notas-fala"></p><p class="notas__meta" id="notas-meta"></p></div>
+
+<dl class="ajuda" id="ajuda">
+  <!-- ajuda 8 -->
+</dl>
+
+<nav class="indice" id="indice" data-i18n-rotulo="ui.indice" hidden><ol></ol></nav>
+
+<div class="cortina" id="cortina"></div>
+
+<div class="carregando" id="carregando"><p data-i18n="ui.carregando"></p><div class="carregando__barra"><span></span></div></div>
+
+<script type="application/json" id="dados" src="dados.json"></script>
+<script type="application/json" id="textos" src="textos.tsv"></script>
+<script src="terceiros/three.min.js"></script>
+<script src="js/nucleo.js"></script>
+<script src="js/pecas-base.js"></script>
+<script src="js/pecas-objetos.js"></script>
+<script src="js/cenas-1-abertura.js"></script>
+<script src="js/cenas-2-percurso.js"></script>
+<script src="js/cenas-3-questoes.js"></script>
+<script src="js/cenas-4-metodo.js"></script>
+<script src="js/cenas-5-utilidade.js"></script>
+<script src="js/cenas-6-qualidade.js"></script>
+<script src="js/enquadre.js"></script>
+<script src="js/mundo.js"></script>
+<script src="js/palco.js"></script>
+</body>
+</html>

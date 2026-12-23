@@ -1,0 +1,539 @@
+chave	pt	en	es
+pagina.titulo	MalDataGen 3D · Benchmarking de modelos generativos	MalDataGen 3D · Benchmarking generative models	MalDataGen 3D · Benchmarking de modelos generativos
+ui.inicio	Primeiro slide (Home)	First slide (Home)	Primera diapositiva (Home)
+ui.anterior	Voltar (←)	Back (←)	Volver (←)
+ui.proximo	Avançar (→)	Next (→)	Avanzar (→)
+ui.fim	Último slide (End)	Last slide (End)	Última diapositiva (End)
+ui.indice	Índice (I)	Index (I)	Índice (I)
+ui.telaCheia	Tela cheia (F)	Full screen (F)	Pantalla completa (F)
+ui.navegacao	Navegação dos slides	Slide navigation	Navegación de las diapositivas
+ui.carregando	Abrindo a apresentação	Opening the presentation	Abriendo la presentación
+ui.a1	→ espaço clique	→ space click	→ espacio clic
+ui.b1	avança um passo	next step	avanza un paso
+ui.a2	← clique direito	← right click	← clic derecho
+ui.b2	volta um passo	previous step	vuelve un paso
+ui.a3	↓ ↑	↓ ↑	↓ ↑
+ui.b3	pula o slide inteiro	skips the whole slide	salta la diapositiva entera
+ui.a4	número + Enter	number + Enter	número + Enter
+ui.b4	vai ao slide	goes to the slide	va a la diapositiva
+ui.a5	I	I	I
+ui.b5	índice	index	índice
+ui.a6	L	L	L
+ui.b6	idioma (PT, EN, ES)	language (PT, EN, ES)	idioma (PT, EN, ES)
+ui.a7	N	N	N
+ui.b7	notas do apresentador	presenter notes	notas del presentador
+ui.a8	F · B · ?	F · B · ?	F · B · ?
+ui.b8	tela cheia, tela preta, ajuda	full screen, black screen, help	pantalla completa, pantalla negra, ayuda
+capa.indice	Capa	Cover	Portada
+capa.rot	DEFESA DE MESTRADO	MASTER'S THESIS DEFENSE	DEFENSA DE MAESTRÍA
+capa.titulo	Benchmarking de|Modelos Generativos|Profundos para Dados|Sintéticos de|*Malware Android*	Benchmarking|Deep Generative Models|for Synthetic|*Android Malware*|Data	Benchmarking de|Modelos Generativos|Profundos para Datos|Sintéticos de|*Malware Android*
+capa.sub	Utilidade, plausibilidade e os limites da fidelidade baseada em distância	Utility, plausibility, and the limits of distance-based fidelity	Utilidad, plausibilidad y los límites de la fidelidad basada en distancia
+capa.orientador	Orientador: Prof. Dr. Diego Kreutz	Advisor: Prof. Dr. Diego Kreutz	Director: Prof. Dr. Diego Kreutz
+capa.coorientador	Coorientador: Prof. Dr. Rodrigo Brandão Mansilha	Co-advisor: Prof. Dr. Rodrigo Brandão Mansilha	Codirector: Prof. Dr. Rodrigo Brandão Mansilha
+capa.nota	Apresentação da defesa de mestrado. Na cena, as amostras reais (vermelho) atravessam o gerador e montam as sintéticas (azul). As duas placas são recortes das matrizes mostradas na parte 4.	Master's thesis defense presentation. In the scene, real samples (red) go through the generator and build the synthetic ones (blue). Both plates are excerpts of the matrices shown in part 4.	Presentación de la defensa de maestría. En la escena, las muestras reales (rojo) atraviesan el generador y arman las sintéticas (azul). Las dos placas son recortes de las matrices mostradas en la parte 4.
+motivacao.indice	Motivação	Motivation	Motivación
+motivacao.titulo	Motivação	Motivation	Motivación
+motivacao.sub	Detectores de malware baseados em ML são tão bons quanto os dados de treino.	ML-based malware detectors are only as good as their training data.	Los detectores de malware basados en ML son tan buenos como sus datos de entrenamiento.
+motivacao.1.t	Rotulação cara	Labeling is expensive	Etiquetado costoso
+motivacao.1.n	≈ 200 dias	≈ 200 days	≈ 200 días
+motivacao.1.p	para rotular 50.000 amostras: o VirusTotal limita 250 consultas por dia.	to label 50,000 samples: VirusTotal allows only 250 queries per day.	para etiquetar 50.000 muestras: VirusTotal limita a 250 consultas por día.
+motivacao.2.t	Dados escassos e desbalanceados	Scarce and imbalanced data	Datos escasos y desbalanceados
+motivacao.2.n	8,5 : 1	8.5 : 1	8,5 : 1
+motivacao.2.p	Poucas amostras e muito mais benignos do que malware, como no AndroCrawl.	Few samples and far more benign apps than malware, as in AndroCrawl.	Pocas muestras y muchos más benignos que malware, como en AndroCrawl.
+motivacao.3.t	Dados envelhecem	Data ages	Los datos envejecen
+motivacao.3.p	O malware evolui e os datasets ficam desatualizados rapidamente.	Malware evolves and datasets quickly become outdated.	El malware evoluciona y los datasets quedan desactualizados rápidamente.
+motivacao.4.t	Dados são o gargalo	Data is the bottleneck	Los datos son el cuello de botella
+motivacao.4.n	80%	80%	80%
+motivacao.4.p	dos projetos de IA falham por questões relacionadas a dados (Gartner, 2022).	of AI projects fail because of data-related issues (Gartner, 2022).	de los proyectos de IA fracasa por problemas de datos (Gartner, 2022).
+motivacao.nota	Quatro razões. Na cena: 200 lajotas são os 200 dias de rotulação, 250 amostras em cada uma; na balança, 17 benignos contra 2 maliciosos, a proporção do AndroCrawl; o dataset guardado perde a cor enquanto o malware muda de forma; de dez projetos, oito caem.	Four reasons. In the scene: 200 tiles are the 200 days of labeling, 250 samples each; on the balance, 17 benign against 2 malicious, the AndroCrawl ratio; the stored dataset fades while malware changes shape; out of ten projects, eight fall.	Cuatro razones. En la escena: 200 baldosas son los 200 días de etiquetado, 250 muestras en cada una; en la balanza, 17 benignos contra 2 maliciosos, la proporción de AndroCrawl; el dataset guardado pierde color mientras el malware cambia de forma; de diez proyectos, ocho caen.
+datasets.indice	Datasets	Datasets	Datasets
+datasets.titulo	Datasets	Datasets	Datasets
+datasets.sub	Cada um em duas versões: completa e reduzida por seleção de atributos.	Each one in two versions: full and reduced by feature selection.	Cada uno en dos versiones: completa y reducida por selección de atributos.
+datasets.c1	DATASET	DATASET	DATASET
+datasets.c2	ATRIBUTOS	FEATURES	ATRIBUTOS
+datasets.c3	MALWARE	MALWARE	MALWARE
+datasets.c4	BENIGNOS	BENIGN	BENIGNOS
+datasets.c5	TOTAL	TOTAL	TOTAL
+datasets.c6	DENSIDADE	DENSITY	DENSIDAD
+datasets.k0	Densidade: parcela dos valores iguais a 1. Reduções públicas: RFE, estatística ou SemiDroid.	Density: share of values equal to 1. Public reductions: RFE, statistical or SemiDroid.	Densidad: proporción de valores iguales a 1. Reducciones públicas: RFE, estadística o SemiDroid.
+datasets.n1	6.002	6,002	6.002
+datasets.k1	atributos binários no maior caso, o DefenseDroid Degree.	binary features in the largest case, DefenseDroid Degree.	atributos binarios en el mayor caso, DefenseDroid Degree.
+datasets.n2	0,77%	0.77%	0,77%
+datasets.k2	dos valores são 1 no DefenseDroid PRS: dados muito esparsos.	of the values are 1 in DefenseDroid PRS: very sparse data.	de los valores es 1 en DefenseDroid PRS: datos muy dispersos.
+datasets.n3	8,5 : 1	8.5 : 1	8,5 : 1
+datasets.k3	é o desbalanceamento do AndroCrawl: benignos para cada malware.	is the AndroCrawl imbalance: benign apps for each malware.	es el desbalance de AndroCrawl: benignos por cada malware.
+datasets.nota	Oito datasets binários de malware Android. Na cena: torres na escala das contagens; réguas com o número de atributos; uma placa de 10.000 casas com 77 acesas, os 0,77% do PRS; e o desbalanceamento do AndroCrawl.	Eight binary Android malware datasets. In the scene: towers scaled to the counts; bars with the number of features; a plate of 10,000 cells with 77 lit, the 0.77% of PRS; and the AndroCrawl imbalance.	Ocho datasets binarios de malware Android. En la escena: torres a escala de los conteos; reglas con el número de atributos; una placa de 10.000 casillas con 77 encendidas, el 0,77% de PRS; y el desbalance de AndroCrawl.
+pergunta.indice	A pergunta	The question	La pregunta
+pergunta.rot	A PERGUNTA	THE QUESTION	LA PREGUNTA
+pergunta.lead	Dados sintéticos gerados por modelos profundos são uma alternativa, mas:	Synthetic data generated by deep models is an alternative, but:	Los datos sintéticos generados por modelos profundos son una alternativa, pero:
+pergunta.titulo	um detector treinado|com *dados sintéticos*|funciona como um|treinado com|^dados reais?^	does a detector|trained on *synthetic*|*data* work like one|trained on|^real data?^	¿un detector entrenado|con *datos sintéticos*|funciona como uno|entrenado con|^datos reales?^
+pergunta.nota	Transição para a questão central. Na cena, a mesma fila de celulares reais passa por dois detectores: o vermelho aprendeu com dados reais; o azul, só com sintéticos. A dúvida é se o azul acerta igual.	Transition to the central question. In the scene, the same line of real phones goes through two detectors: the red one learned from real data; the blue one, only from synthetic data. The question is whether the blue one does as well.	Transición hacia la pregunta central. En la escena, la misma fila de celulares reales pasa por dos detectores: el rojo aprendió con datos reales; el azul, solo con sintéticos. La duda es si el azul acierta igual.
+linha.indice	Linha do tempo da pesquisa	Research timeline	Línea de tiempo de la investigación
+linha.titulo	Linha do tempo	Research timeline	Línea de tiempo
+linha.1.curto	DroidAugmentor	DroidAugmentor	DroidAugmentor
+linha.2.curto	Mestrado	Master's	Maestría
+linha.3.curto	MalSynGen	MalSynGen	MalSynGen
+linha.4.curto	GUI e nuvem	GUI and cloud	GUI y nube
+linha.5.curto	MalDataGen	MalDataGen	MalDataGen
+linha.6.curto	Melhor Ferramenta	Best Tool	Mejor Herramienta
+linha.7.curto	Tune3 e arXiv	Tune3 and arXiv	Tune3 y arXiv
+linha.8.curto	JBCS	JBCS	JBCS
+linha.9.curto	Datasets reduzidos	Reduced datasets	Datasets reducidos
+linha.10.curto	Benchmark	Benchmark	Benchmark
+linha.11.curto	Defesa	Defense	Defensa
+linha.1.data	2018–2023	2018–2023	2018–2023
+linha.1.t	Graduação e DroidAugmentor	Undergraduate and DroidAugmentor	Grado y DroidAugmentor
+linha.1.a	Ciência da Computação na UNIPAMPA	Computer Science at UNIPAMPA	Ciencia de la Computación en la UNIPAMPA
+linha.1.b	Projeto RNP de deep learning para redes e sistemas distribuídos (desde 2022)	RNP project on deep learning for networks and distributed systems (since 2022)	Proyecto RNP de deep learning para redes y sistemas distribuidos (desde 2022)
+linha.1.c	DroidAugmentor: treino e avaliação de cGAN (SBSeg 2023)	DroidAugmentor: cGAN training and evaluation (SBSeg 2023)	DroidAugmentor: entrenamiento y evaluación de cGAN (SBSeg 2023)
+linha.2.data	1º SEMESTRE DE 2024	FIRST HALF OF 2024	1.ER SEMESTRE DE 2024
+linha.2.t	Mestrado e Malware DataLab	Master's and Malware DataLab	Maestría y Malware DataLab
+linha.2.a	Ingresso no mestrado em Engenharia de Software (UNIPAMPA)	Enters the master's in Software Engineering (UNIPAMPA)	Ingreso en la maestría en Ingeniería de Software (UNIPAMPA)
+linha.2.b	Entrada no GT Malware DataLab da RNP	Joins RNP's GT Malware DataLab	Incorporación al GT Malware DataLab de la RNP
+linha.3.data	JUL–SET 2024	JUL–SEP 2024	JUL–SEP 2024
+linha.3.t	MalSynGen	MalSynGen	MalSynGen
+linha.3.a	cGAN com avaliação estatística de fidelidade e utilidade	cGAN with statistical evaluation of fidelity and utility	cGAN con evaluación estadística de fidelidad y utilidad
+linha.3.b	SBSeg 2024: Menção Honrosa (trilha principal) e Artefato de Destaque (Salão de Ferramentas)	SBSeg 2024: Honorable Mention (main track) and Distinguished Artifact (Tools Session)	SBSeg 2024: Mención Honorífica (sesión principal) y Artefacto Destacado (Salón de Herramientas)
+linha.4.data	OUT–NOV 2024	OCT–NOV 2024	OCT–NOV 2024
+linha.4.t	Otimização, GUI e nuvem	Optimization, GUI and cloud	Optimización, GUI y nube
+linha.4.a	Hiperparâmetros da DroidAugmentor: Melhor Artigo no WRSeg 2024	DroidAugmentor hyperparameters: Best Paper at WRSeg 2024	Hiperparámetros de DroidAugmentor: Mejor Artículo en el WRSeg 2024
+linha.4.b	GUI do MalSynGen e Cloud AutoDroid (ERES 2024)	MalSynGen GUI and Cloud AutoDroid (ERES 2024)	GUI de MalSynGen y Cloud AutoDroid (ERES 2024)
+linha.4.c	CUDA Dynamic Parallelism (SSCAD 2024)	CUDA Dynamic Parallelism (SSCAD 2024)	CUDA Dynamic Parallelism (SSCAD 2024)
+linha.5.data	FIM DE 2024 A MEADOS DE 2025	LATE 2024 TO MID-2025	FINES DE 2024 A MEDIADOS DE 2025
+linha.5.t	MalDataGen	MalDataGen	MalDataGen
+linha.5.a	O SyntheticOcean evolui para o MalDataGen	SyntheticOcean evolves into MalDataGen	SyntheticOcean evoluciona hacia MalDataGen
+linha.5.b	Framework modular de geração e avaliação, construído com Kayuã Paim	Modular generation and evaluation framework, built with Kayuã Paim	Framework modular de generación y evaluación, construido con Kayuã Paim
+linha.6.data	SETEMBRO DE 2025	SEPTEMBER 2025	SEPTIEMBRE DE 2025
+linha.6.t	SBSeg 2025	SBSeg 2025	SBSeg 2025
+linha.6.a	MalDataGen: Melhor Ferramenta no Salão de Ferramentas	MalDataGen: Best Tool at the Tools Session	MalDataGen: Mejor Herramienta en el Salón de Herramientas
+linha.6.b	Super-métrica de fidelidade: Menção Honrosa na trilha principal	Fidelity super-metric: Honorable Mention in the main track	Supermétrica de fidelidad: Mención Honorífica en la sesión principal
+linha.7.data	NOV–DEZ 2025	NOV–DEC 2025	NOV–DIC 2025
+linha.7.t	Tune3, arXiv e Play Integrity	Tune3, arXiv and Play Integrity	Tune3, arXiv y Play Integrity
+linha.7.a	Tune3: otimização multiestágio de hiperparâmetros (ERRC 2025)	Tune3: multistage hyperparameter optimization (ERRC 2025)	Tune3: optimización multietapa de hiperparámetros (ERRC 2025)
+linha.7.b	Versões no arXiv: MalSynGen, MalDataGen e super-métrica	arXiv versions: MalSynGen, MalDataGen and super-metric	Versiones en arXiv: MalSynGen, MalDataGen y supermétrica
+linha.7.c	Play Integrity API: Menção Honrosa no WRSeg 2025	Play Integrity API: Honorable Mention at WRSeg 2025	Play Integrity API: Mención Honorífica en el WRSeg 2025
+linha.8.data	1º SEMESTRE DE 2026	FIRST HALF OF 2026	1.ER SEMESTRE DE 2026
+linha.8.t	JBCS	JBCS	JBCS
+linha.8.a	Artigo do MalSynGen publicado no Journal of the Brazilian Computer Society (v. 32)	MalSynGen paper published in the Journal of the Brazilian Computer Society (v. 32)	Artículo de MalSynGen publicado en el Journal of the Brazilian Computer Society (v. 32)
+linha.8.b	Metodologia do MalSynGen avaliada em seis datasets	MalSynGen methodology evaluated on six datasets	Metodología de MalSynGen evaluada en seis datasets
+linha.9.data	JUN–SET 2026	JUN–SEP 2026	JUN–SEP 2026
+linha.9.t	Datasets reduzidos	Reduced datasets	Datasets reducidos
+linha.9.a	datasets-mh30plus: versões reduzidas por seleção de atributos	datasets-mh30plus: versions reduced by feature selection	datasets-mh30plus: versiones reducidas por selección de atributos
+linha.9.b	Relatório RNP do Malware DataLab: 76 participantes, 84,6% de conclusão das tarefas, NPS ≈ 81	RNP report on Malware DataLab: 76 participants, 84.6% task completion, NPS ≈ 81	Informe RNP de Malware DataLab: 76 participantes, 84,6% de tareas completadas, NPS ≈ 81
+linha.10.data	OUT–DEZ 2026	OCT–DEC 2026	OCT–DIC 2026
+linha.10.t	Benchmark (este trabalho)	Benchmark (this work)	Benchmark (este trabajo)
+linha.10.a	8 datasets binários, versões completa e reduzida	8 binary datasets, full and reduced versions	8 datasets binarios, versiones completa y reducida
+linha.10.b	WGAN-GP, VAE e LDM contra 3 baselines do SDV	WGAN-GP, VAE and LDM against 3 SDV baselines	WGAN-GP, VAE y LDM frente a 3 baselines de SDV
+linha.10.c	5 folds, 7 classificadores e referência real (TR–TR)	5 folds, 7 classifiers and a real reference (TR–TR)	5 folds, 7 clasificadores y referencia real (TR–TR)
+linha.11.data	PRÓXIMO PASSO	NEXT STEP	PRÓXIMO PASO
+linha.11.t	Defesa de mestrado	Master's defense	Defensa de maestría
+linha.11.a	Prevista para 2026	Planned for 2026	Prevista para 2026
+linha.11.b	Fecha o percurso DroidAugmentor → MalSynGen → MalDataGen → benchmark	Completes the path DroidAugmentor → MalSynGen → MalDataGen → benchmark	Cierra el recorrido DroidAugmentor → MalSynGen → MalDataGen → benchmark
+linha.nota	Do DroidAugmentor ao benchmark: cada etapa preparou a seguinte. São onze paradas; a câmera percorre a estrada e o trecho azul mostra o que já foi feito. Use ↓ para pular direto ao próximo slide.	From DroidAugmentor to the benchmark: each stage paved the way for the next. There are eleven stops; the camera travels along the road and the blue stretch shows what has been done. Use ↓ to jump straight to the next slide.	De DroidAugmentor al benchmark: cada etapa preparó la siguiente. Son once paradas; la cámara recorre el camino y el tramo azul muestra lo ya hecho. Use ↓ para saltar directo a la siguiente diapositiva.
+numeros.indice	Trajetória em números	The journey in numbers	La trayectoria en números
+numeros.titulo	Trajetória em números	The journey in numbers	Trayectoria en números
+numeros.sub	Mestrado em Engenharia de Software, UNIPAMPA, Alegrete (RS), 2024–2026.	Master's in Software Engineering, UNIPAMPA, Alegrete (RS), Brazil, 2024–2026.	Maestría en Ingeniería de Software, UNIPAMPA, Alegrete (RS), Brasil, 2024–2026.
+numeros.1.p	publicações	publications	publicaciones
+numeros.2.p	premiações	awards	premios
+numeros.3.p	repositórios públicos	public repositories	repositorios públicos
+numeros.4.p	commits	commits	commits
+numeros.grupos	Grupos: GT Malware DataLab e GT IoT Edu (RNP), projeto RNP de deep learning para redes e projeto AutoML para detecção de malware (FAPERGS).	Groups: GT Malware DataLab and GT IoT Edu (RNP), RNP project on deep learning for networks and AutoML project for malware detection (FAPERGS).	Grupos: GT Malware DataLab y GT IoT Edu (RNP), proyecto RNP de deep learning para redes y proyecto AutoML para detección de malware (FAPERGS).
+numeros.nota	Números da trajetória, conforme maldatagen.github.io. Na cena, cada pilha tem a quantidade exata: 20 folhas, 7 prêmios, 24 repositórios e 729 commits, que formam um cubo de 9 × 9 × 9.	Numbers from the journey, as listed on maldatagen.github.io. In the scene, each pile has the exact amount: 20 sheets, 7 awards, 24 repositories and 729 commits, which form a 9 × 9 × 9 cube.	Números de la trayectoria, según maldatagen.github.io. En la escena, cada pila tiene la cantidad exacta: 20 hojas, 7 premios, 24 repositorios y 729 commits, que forman un cubo de 9 × 9 × 9.
+premios.indice	Premiações	Awards	Premios
+premios.titulo	Sete premiações	Seven awards	Siete premios
+premios.a25	2025	2025	2025
+premios.a24	2024	2024	2024
+premios.1.t	Melhor Ferramenta	Best Tool	Mejor Herramienta
+premios.1.p	MalDataGen, Salão de Ferramentas do SBSeg 2025	MalDataGen, SBSeg 2025 Tools Session	MalDataGen, Salón de Herramientas del SBSeg 2025
+premios.2.t	Menção Honrosa	Honorable Mention	Mención Honorífica
+premios.2.p	Super-métrica de fidelidade, trilha principal do SBSeg 2025	Fidelity super-metric, SBSeg 2025 main track	Supermétrica de fidelidad, sesión principal del SBSeg 2025
+premios.3.t	Menção Honrosa	Honorable Mention	Mención Honorífica
+premios.3.p	Google Play Integrity API, WRSeg 2025 (ERRC)	Google Play Integrity API, WRSeg 2025 (ERRC)	Google Play Integrity API, WRSeg 2025 (ERRC)
+premios.4.t	Melhor Artigo	Best Paper	Mejor Artículo
+premios.4.p	Hiperparâmetros da DroidAugmentor, WRSeg 2024 (ERRC)	DroidAugmentor hyperparameters, WRSeg 2024 (ERRC)	Hiperparámetros de DroidAugmentor, WRSeg 2024 (ERRC)
+premios.5.t	Menção Honrosa	Honorable Mention	Mención Honorífica
+premios.5.p	Dados sintéticos tabulares: estudo de caso, trilha principal do SBSeg 2024	Synthetic tabular data: a case study, SBSeg 2024 main track	Datos sintéticos tabulares: estudio de caso, sesión principal del SBSeg 2024
+premios.6.t	Artefato de Destaque	Distinguished Artifact	Artefacto Destacado
+premios.6.p	MalSynGen, Salão de Ferramentas do SBSeg 2024	MalSynGen, SBSeg 2024 Tools Session	MalSynGen, Salón de Herramientas del SBSeg 2024
+premios.7.t	Revisor de Destaque	Distinguished Reviewer	Revisor Destacado
+premios.7.p	VIII Salão de Ferramentas, SBSeg 2024	8th Tools Session, SBSeg 2024	VIII Salón de Herramientas, SBSeg 2024
+premios.nota	Sete premiações: as seis listadas em maldatagen.github.io e a Menção Honrosa da super-métrica (SBSeg 2025). Na cena: ouro para melhor ferramenta e melhor artigo, prata para as menções honrosas, azul para os destaques.	Seven awards: the six listed on maldatagen.github.io and the Honorable Mention for the super-metric (SBSeg 2025). In the scene: gold for best tool and best paper, silver for honorable mentions, blue for the distinguished ones.	Siete premios: los seis listados en maldatagen.github.io y la Mención Honorífica de la supermétrica (SBSeg 2025). En la escena: oro para mejor herramienta y mejor artículo, plata para las menciones, azul para los destacados.
+questoes.indice	Questões da dissertação	Thesis questions	Preguntas de la tesis
+questoes.titulo	Questões da dissertação	Thesis questions	Preguntas de la tesis
+questoes.sub	Quatro artigos, uma questão por etapa.	Four papers, one question per stage.	Cuatro artículos, una pregunta por etapa.
+questoes.1.id	QP1	TQ1	PT1
+questoes.1.t	Viabilidade	Feasibility	Viabilidad
+questoes.1.tag	Artigo 1 · SBSeg 2024	Paper 1 · SBSeg 2024	Artículo 1 · SBSeg 2024
+questoes.1.p	É viável usar uma cGAN para ampliar datasets tabulares de malware Android com dados fiéis e úteis, e o que limita isso?	Is it feasible to use a cGAN to augment tabular Android malware datasets with faithful and useful data, and what limits it?	¿Es viable usar una cGAN para ampliar datasets tabulares de malware Android con datos fieles y útiles, y qué lo limita?
+questoes.2.id	QP2	TQ2	PT2
+questoes.2.t	Generalização	Generalization	Generalización
+questoes.2.tag	Artigo 2 · JBCS 2026	Paper 2 · JBCS 2026	Artículo 2 · JBCS 2026
+questoes.2.p	A metodologia de geração e avaliação se generaliza para outros datasets, e a que custo computacional?	Does the generation and evaluation methodology generalize to other datasets, and at what computational cost?	¿La metodología de generación y evaluación se generaliza a otros datasets, y con qué costo computacional?
+questoes.3.id	QP3	TQ3	PT3
+questoes.3.t	Framework	Framework	Framework
+questoes.3.tag	Artigo 3 · SBSeg 2025	Paper 3 · SBSeg 2025	Artículo 3 · SBSeg 2025
+questoes.3.p	Como organizar geração e avaliação em um framework aberto e reprodutível que compare famílias de modelos sob o mesmo protocolo?	How can generation and evaluation be organized in an open, reproducible framework that compares model families under the same protocol?	¿Cómo organizar la generación y la evaluación en un framework abierto y reproducible que compare familias de modelos bajo el mismo protocolo?
+questoes.4.id	QP4	TQ4	PT4
+questoes.4.t	Benchmark	Benchmark	Benchmark
+questoes.4.tag	Artigo 4 · este trabalho	Paper 4 · this work	Artículo 4 · este trabajo
+questoes.4.p	Qual gerador produz os dados mais úteis para a detecção, e as medidas de fidelidade conseguem identificá-lo?	Which generator produces the most useful data for detection, and can fidelity measures identify it?	¿Qué generador produce los datos más útiles para la detección, y las medidas de fidelidad logran identificarlo?
+questoes.nota	Quatro artigos, uma questão por etapa. Na cena, cada degrau é um artigo: a cGAN, os seis datasets, o framework modular e o benchmark. A mesma escada volta no fim, com as respostas.	Four papers, one question per stage. In the scene, each step is a paper: the cGAN, the six datasets, the modular framework and the benchmark. The same staircase returns at the end, with the answers.	Cuatro artículos, una pregunta por etapa. En la escena, cada escalón es un artículo: la cGAN, los seis datasets, el framework modular y el benchmark. La misma escalera vuelve al final, con las respuestas.
+central.indice	Questão central	Central question	Pregunta central
+central.rot	QUESTÃO CENTRAL	CENTRAL QUESTION	PREGUNTA CENTRAL
+central.titulo	Quais modelos|generativos|condicionais produzem|dados sintéticos *úteis*|de malware Android?	Which conditional|generative models|produce *useful*|synthetic Android|malware data?	¿Qué modelos|generativos|condicionales producen|datos sintéticos *útiles*|de malware Android?
+central.p	E métricas de fidelidade conseguem orientar a escolha entre eles?	And can fidelity metrics guide the choice among them?	¿Y las métricas de fidelidad pueden orientar la elección entre ellos?
+central.nota	Questão central do trabalho. Na cena, a bússola é a métrica de fidelidade: ela hesita entre os três geradores, e a pergunta é se dá para confiar no ponteiro.	Central question of the work. In the scene, the compass is the fidelity metric: it hesitates among the three generators, and the question is whether the needle can be trusted.	Pregunta central del trabajo. En la escena, la brújula es la métrica de fidelidad: duda entre los tres generadores, y la pregunta es si se puede confiar en la aguja.
+rqs.indice	Questões de pesquisa	Research questions	Preguntas de investigación
+rqs.titulo	Questões de pesquisa	Research questions	Preguntas de investigación
+rqs.sub	Cada questão é respondida por uma ou mais hipóteses.	Each question is answered by one or more hypotheses.	Cada pregunta se responde con una o más hipótesis.
+rqs.1.id	RQ1	RQ1	RQ1
+rqs.1.t	Utilidade	Utility	Utilidad
+rqs.1.tag	→ H1	→ H1	→ H1
+rqs.1.p	Qual gerador produz os dados mais úteis para detecção de malware Android, e quão estável ele é entre datasets e folds?	Which generator produces the most useful data for Android malware detection, and how stable is it across datasets and folds?	¿Qué generador produce los datos más útiles para detectar malware Android, y cuán estable es entre datasets y folds?
+rqs.2.id	RQ2	RQ2	RQ2
+rqs.2.t	Dados	Data	Datos
+rqs.2.tag	→ H2	→ H2	→ H2
+rqs.2.p	Como dimensionalidade, esparsidade, desbalanceamento e seleção de atributos afetam os geradores?	How do dimensionality, sparsity, imbalance and feature selection affect the generators?	¿Cómo afectan a los generadores la dimensionalidad, la dispersión, el desbalance y la selección de atributos?
+rqs.3.id	RQ3	RQ3	RQ3
+rqs.3.t	Qualidade (aberta)	Quality (open)	Calidad (abierta)
+rqs.3.tag	→ H3, H4	→ H3, H4	→ H3, H4
+rqs.3.p	O que torna bons os dados sintéticos: proximidade aos reais ou utilidade? A distância identifica o gerador mais útil?	What makes synthetic data good: closeness to real data or utility? Does distance identify the most useful generator?	¿Qué hace buenos a los datos sintéticos: la cercanía a los reales o la utilidad? ¿La distancia identifica al generador más útil?
+rqs.nota	Três questões. RQ1 e RQ2 têm hipóteses definidas antes da análise; RQ3 foi posta como questão aberta. Na cena, cada questão se liga às suas hipóteses; H3 e H4, em âmbar, são exploratórias.	Three questions. RQ1 and RQ2 have hypotheses set before the analysis; RQ3 was posed as an open question. In the scene, each question connects to its hypotheses; H3 and H4, in amber, are exploratory.	Tres preguntas. RQ1 y RQ2 tienen hipótesis definidas antes del análisis; RQ3 se planteó como pregunta abierta. En la escena, cada pregunta se conecta con sus hipótesis; H3 y H4, en ámbar, son exploratorias.
+hipoteses.indice	Hipóteses	Hypotheses	Hipótesis
+hipoteses.titulo	Hipóteses	Hypotheses	Hipótesis
+hipoteses.1.id	H1	H1	H1
+hipoteses.1.t	Utilidade	Utility	Utilidad
+hipoteses.1.tag	definida antes da análise	set before the analysis	definida antes del análisis
+hipoteses.1.p	Os três geradores diferem em utilidade TS–TR, e o melhor deles se aproxima, sem alcançar, da utilidade do mesmo número de amostras reais (TR–TR).	The three generators differ in TS–TR utility, and the best one approaches, without reaching, the utility of the same number of real samples (TR–TR).	Los tres generadores difieren en utilidad TS–TR, y el mejor se acerca, sin alcanzarla, a la utilidad del mismo número de muestras reales (TR–TR).
+hipoteses.2.id	H2	H2	H2
+hipoteses.2.t	Regime dos dados	Data regime	Régimen de datos
+hipoteses.2.tag	definida antes da análise	set before the analysis	definida antes del análisis
+hipoteses.2.p	O ranking dos geradores depende da versão do dataset (completa ou com seleção de atributos).	The generator ranking depends on the dataset version (full or with feature selection).	El ranking de los generadores depende de la versión del dataset (completa o con selección de atributos).
+hipoteses.3.id	H3	H3	H3
+hipoteses.3.t	Fidelidade	Fidelity	Fidelidad
+hipoteses.3.tag	exploratória	exploratory	exploratoria
+hipoteses.3.p	A distância média real–sintético não é monotônica na utilidade: em dados binários esparsos, favorece quem sub-produz atributos raros. Medidas ancoradas no real–real, ou que separam fidelidade de diversidade, acompanham melhor a utilidade.	The mean real–synthetic distance is not monotonic in utility: on sparse binary data, it favors generators that under-produce rare features. Measures anchored to real–real, or that separate fidelity from diversity, track utility better.	La distancia media real–sintético no es monótona en la utilidad: en datos binarios dispersos, favorece a quien subproduce atributos raros. Las medidas ancladas en real–real, o que separan fidelidad de diversidad, siguen mejor la utilidad.
+hipoteses.4.id	H4	H4	H4
+hipoteses.4.t	Plausibilidade	Plausibility	Plausibilidad
+hipoteses.4.tag	exploratória	exploratory	exploratoria
+hipoteses.4.p	Geradores com TR–TS muito maior que TS–TR produzem amostras plausíveis, mas pouco diversas, o que deve aparecer como menor cobertura de atributos raros.	Generators with TR–TS much higher than TS–TR produce plausible but not very diverse samples, which should show up as lower coverage of rare features.	Los generadores con TR–TS mucho mayor que TS–TR producen muestras plausibles, pero poco diversas, lo que debe aparecer como menor cobertura de atributos raros.
+hipoteses.nota	H1 e H2 são confirmatórias; H3 e H4 são exploratórias, formuladas depois de examinar as distâncias médias. Na cena: barras que chegam perto do teto sem tocá-lo; o pódio que muda entre as versões; a trilha em que menor distância não é maior utilidade; e formas plausíveis, mas repetidas.	H1 and H2 are confirmatory; H3 and H4 are exploratory, formulated after examining the mean distances. In the scene: bars that come close to the ceiling without touching it; the podium that changes between versions; the track where a shorter distance is not higher utility; and plausible but repeated shapes.	H1 y H2 son confirmatorias; H3 y H4 son exploratorias, formuladas después de examinar las distancias medias. En la escena: barras que se acercan al techo sin tocarlo; el podio que cambia entre versiones; el riel en el que menor distancia no es mayor utilidad; y formas plausibles, pero repetidas.
+contribuicao.indice	Contribuição	Contribution	Contribución
+contribuicao.rot	CONTRIBUIÇÃO	CONTRIBUTION	CONTRIBUCIÓN
+contribuicao.titulo	Um *protocolo*|*de avaliação,*|não um novo gerador	An *evaluation*|*protocol,* not|a new generator	Un *protocolo*|*de evaluación,*|no un nuevo generador
+contribuicao.a	Utilidade contra uma referência real de mesmo tamanho (TR–TR), com testes entre famílias de datasets.	Utility against a real reference of the same size (TR–TR), with tests across dataset families.	Utilidad frente a la referencia real TR–TR, del mismo tamaño, con pruebas entre familias de datasets.
+contribuicao.b	A explicação de por que a distância média falha em dados binários esparsos.	An explanation of why mean distance fails on sparse binary data.	La explicación de por qué la distancia media falla en datos binarios dispersos.
+contribuicao.nota	A contribuição não é um novo gerador. Na cena, os dois pratos têm o mesmo número de amostras: a comparação justa é contra a referência real de mesmo tamanho.	The contribution is not a new generator. In the scene, both pans hold the same number of samples: the fair comparison is against a real reference of the same size.	La contribución no es un nuevo generador. En la escena, los dos platos tienen el mismo número de muestras: la comparación justa es contra la referencia real del mismo tamaño.
+parte1.indice	Parte 1: framework, datasets e protocolo	Part 1: framework, datasets and protocol	Parte 1: framework, datasets y protocolo
+parte1.rot	PARTE 1 DE 4	PART 1 OF 4	PARTE 1 DE 4
+parte1.titulo	Framework,|datasets e *protocolo*|*de avaliação*	Framework,|datasets and|*evaluation protocol*	Framework,|datasets y *protocolo*|*de evaluación*
+parte1.sub	MalDataGen · 8 datasets Android · TS–TR, TR–TS e TR–TR	MalDataGen · 8 Android datasets · TS–TR, TR–TS and TR–TR	MalDataGen · 8 datasets Android · TS–TR, TR–TS y TR–TR
+parte1.nota	Primeira das quatro partes: a ferramenta, os dados e a forma de avaliar. Na cena, as quatro estações são as quatro partes da apresentação.	First of four parts: the tool, the data and how we evaluate. In the scene, the four stations are the four parts of the talk.	Primera de las cuatro partes: la herramienta, los datos y la forma de evaluar. En la escena, las cuatro estaciones son las cuatro partes de la presentación.
+maldatagen.indice	MalDataGen	MalDataGen	MalDataGen
+maldatagen.titulo	MalDataGen	MalDataGen	MalDataGen
+maldatagen.sub	Framework aberto para gerar e avaliar dados tabulares sintéticos de malware Android.	Open-source framework to generate and evaluate synthetic tabular Android malware data.	Framework abierto para generar y evaluar datos tabulares sintéticos de malware Android.
+maldatagen.1.t	WGAN-GP	WGAN-GP	WGAN-GP
+maldatagen.1.p	GAN de Wasserstein com penalidade de gradiente	Wasserstein GAN with gradient penalty	GAN de Wasserstein con penalización de gradiente
+maldatagen.2.t	VAE	VAE	VAE
+maldatagen.2.p	autoencoder variacional condicional	conditional variational autoencoder	autoencoder variacional condicional
+maldatagen.3.t	LDM	LDM	LDM
+maldatagen.3.p	difusão latente, com U-Net e cross-attention	latent diffusion, with U-Net and cross-attention	difusión latente, con U-Net y cross-attention
+maldatagen.4.t	SDV	SDV	SDV
+maldatagen.4.p	baselines externos, configuração padrão: Gaussian Copula, CTGAN e TVAE	external baselines, default settings: Gaussian Copula, CTGAN and TVAE	baselines externos, configuración predeterminada: Gaussian Copula, CTGAN y TVAE
+maldatagen.nota	Framework aberto. Três geradores condicionados ao rótulo e três baselines do Synthetic Data Vault (SDV). Na cena, os módulos se encaixam no mesmo barramento: entram dados reais, saem sintéticos. Dois erros encontrados durante o benchmark foram corrigidos no framework, como mostram os próximos slides.	Open-source framework. Three label-conditioned generators and three baselines from the Synthetic Data Vault (SDV). In the scene, the modules plug into the same bus: real data goes in, synthetic data comes out. Two bugs found during the benchmark were fixed in the framework, as the next slides show.	Framework abierto. Tres generadores condicionados a la etiqueta y tres baselines de Synthetic Data Vault (SDV). En la escena, los módulos se conectan al mismo bus: entran datos reales y salen sintéticos. Dos errores encontrados durante el benchmark se corrigieron en el framework, como muestran las próximas diapositivas.
+geradores.indice	Os três geradores	The three generators	Los tres generadores
+geradores.titulo	Os três geradores	The three generators	Los tres generadores
+geradores.sub	Todos condicionados ao rótulo; saída arredondada para 0 ou 1 (limiar 0,5).	All conditioned on the label; output rounded to 0 or 1 (threshold 0.5).	Todos condicionados a la etiqueta; salida redondeada a 0 o 1 (umbral 0,5).
+geradores.1.t	WGAN-GP	WGAN-GP	WGAN-GP
+geradores.1.tag	gerador × crítico	generator × critic	generador × crítico
+geradores.1.p	Perda de Wasserstein com penalidade de gradiente (λ = 10) e 5 passos do crítico por passo do gerador. Latente de 64 dimensões, 1.250 épocas.	Wasserstein loss with gradient penalty (λ = 10) and 5 critic steps per generator step. 64-dimensional latent, 1,250 epochs.	Pérdida de Wasserstein con penalización de gradiente (λ = 10) y 5 pasos del crítico por paso del generador. Latente de 64 dimensiones, 1.250 épocas.
+geradores.2.t	VAE	VAE	VAE
+geradores.2.tag	encoder → z → decoder	encoder → z → decoder	encoder → z → decoder
+geradores.2.p	O encoder gera μ e log σ², e z é amostrado por reparametrização. Perda: entropia cruzada binária + KL. Latente de 64 dimensões, até 2.500 épocas com early stopping.	The encoder outputs μ and log σ², and z is sampled by reparameterization. Loss: binary cross-entropy + KL. 64-dimensional latent, up to 2,500 epochs with early stopping.	El encoder genera μ y log σ², y z se muestrea por reparametrización. Pérdida: entropía cruzada binaria + KL. Latente de 64 dimensiones, hasta 2.500 épocas con early stopping.
+geradores.3.t	LDM	LDM	LDM
+geradores.3.tag	difusão latente	latent diffusion	difusión latente
+geradores.3.p	Um autoencoder leva os dados a um latente de 32 dimensões. Uma U-Net, com cross-attention no rótulo, remove o ruído em 1.000 passos.	An autoencoder maps the data to a 32-dimensional latent. A U-Net, with cross-attention on the label, removes the noise in 1,000 steps.	Un autoencoder lleva los datos a un latente de 32 dimensiones. Una U-Net, con cross-attention en la etiqueta, elimina el ruido en 1.000 pasos.
+geradores.nota	Três famílias, três ideias. Na cena: na WGAN-GP, o crítico dá cinco passos (as cinco luzes) para cada passo do gerador; no VAE, os dados se comprimem em uma nuvem gaussiana e são reconstruídos; no LDM, o ruído vira estrutura aos poucos. O erro de amostragem do LDM já foi corrigido.	Three families, three ideas. In the scene: in WGAN-GP, the critic takes five steps (the five lights) for each generator step; in the VAE, the data is compressed into a Gaussian cloud and reconstructed; in the LDM, noise gradually becomes structure. The LDM sampling bug has already been fixed.	Tres familias, tres ideas. En la escena: en la WGAN-GP, el crítico da cinco pasos (las cinco luces) por cada paso del generador; en el VAE, los datos se comprimen en una nube gaussiana y se reconstruyen; en el LDM, el ruido se vuelve estructura poco a poco. El error de muestreo del LDM ya fue corregido.
+protocolo.indice	Protocolo de avaliação	Evaluation protocol	Protocolo de evaluación
+protocolo.titulo	Protocolo de avaliação	Evaluation protocol	Protocolo de evaluación
+protocolo.sub	5 folds estratificados, 7 classificadores, média ± DP entre folds.	5 stratified folds, 7 classifiers, mean ± SD across folds.	5 folds estratificados, 7 clasificadores, media ± DE entre folds.
+protocolo.1.t	Divisão	Split	División
+protocolo.1.p	O gerador treina com 80% dos dados reais; os outros 20% ficam reservados para o teste.	The generator trains on 80% of the real data; the other 20% is held out for testing.	El generador se entrena con el 80% de los datos reales; el otro 20% queda reservado para la prueba.
+protocolo.2.t	Geração	Generation	Generación
+protocolo.2.p	O conjunto sintético tem o mesmo número de amostras por classe que o fold de teste.	The synthetic set has the same number of samples per class as the test fold.	El conjunto sintético tiene el mismo número de muestras por clase que el fold de prueba.
+protocolo.3.t	TS–TR: utilidade	TS–TR: utility	TS–TR: utilidad
+protocolo.3.p	O sintético ensina o detector a reconhecer o real?	Does synthetic data teach the detector to recognize real data?	¿Lo sintético enseña al detector a reconocer lo real?
+protocolo.4.t	TR–TS: plausibilidade	TR–TS: plausibility	TR–TS: plausibilidad
+protocolo.4.p	Um detector treinado no real reconhece o sintético?	Does a detector trained on real data recognize synthetic data?	¿Un detector entrenado con lo real reconoce lo sintético?
+protocolo.5.t	TR–TR: referência	TR–TR: reference	TR–TR: referencia
+protocolo.5.p	Mesmo número de amostras, mas reais: o teto esperado.	Same number of samples, but real: the expected ceiling.	Mismo número de muestras, pero reales: el techo esperado.
+protocolo.nota	Protocolo no esquema de Esteban et al. (2017). Na cena, a cada rodada um dos cinco folds sai para o teste; depois, as setas mostram quem treina e quem testa o detector. No TR–TR, o treino é um subconjunto real com as mesmas contagens por classe, em média de cinco sorteios.	Protocol after Esteban et al. (2017). In the scene, one of the five folds leaves for testing in each round; then the paths show who trains and who tests the detector. In TR–TR, training uses a real subset with the same class counts, averaged over five draws.	Protocolo según Esteban et al. (2017). En la escena, en cada ronda uno de los cinco folds sale para la prueba; después, los caminos muestran quién entrena y quién prueba el detector. En TR–TR, el entrenamiento es un subconjunto real con los mismos conteos por clase, en promedio de cinco sorteos.
+escopo.indice	Escopo	Scope	Alcance
+escopo.rot	ESCOPO	SCOPE	ALCANCE
+escopo.titulo	Cenário de|*substituição*	*Replacement*|scenario	Escenario de|*sustitución*
+escopo.a	O detector é treinado só com dados sintéticos e testado com dados reais (TS–TR).	The detector is trained only on synthetic data and tested on real data (TS–TR).	El detector se entrena solo con datos sintéticos y se prueba con datos reales (TS–TR).
+escopo.b	O cenário de aumento (real + sintético) não foi avaliado e fica como trabalho futuro.	The augmentation scenario (real + synthetic) was not evaluated and is left for future work.	El escenario de aumento (real + sintético) no se evaluó y queda como trabajo futuro.
+escopo.nota	O que foi avaliado: substituir os dados reais de treino por sintéticos. Na cena, a pilha azul é só de sintéticos; a mistura, transparente, é o cenário que fica para depois.	What was evaluated: replacing real training data with synthetic data. In the scene, the blue stack is all synthetic; the transparent mix is the scenario left for later.	Lo que se evaluó: sustituir los datos reales de entrenamiento por sintéticos. En la escena, la pila azul es solo de sintéticos; la mezcla, transparente, es el escenario que queda para después.
+erros.indice	Dois erros corrigidos	Two bugs fixed	Dos errores corregidos
+erros.titulo	Dois erros, corrigidos	Two bugs, now fixed	Dos errores, corregidos
+erros.sub	Erros silenciosos: só aparecem nos dados gerados. Inspecione as marginais.	Silent bugs: they only show up in the generated data. Inspect the marginals.	Errores silenciosos: solo se ven en los datos generados. Revise las marginales.
+erros.1.t	LDM	LDM	LDM
+erros.1.tag	predicted_noise[0]	predicted_noise[0]	predicted_noise[0]
+erros.1.n	82,0% → 85,1%	82.0% → 85.1%	82,0% → 85,1%
+erros.1.p	O ruído previsto para a 1ª amostra era aplicado a todas. F1 em TS–TR nos completos; nos reduzidos, 83,0% → 84,9%.	The noise predicted for the 1st sample was applied to all. F1 in TS–TR on the full datasets; on the reduced ones, 83.0% → 84.9%.	El ruido previsto para la 1.ª muestra se aplicaba a todas. F1 en TS–TR en los completos; en los reducidos, 83,0% → 84,9%.
+erros.2.t	Interface SDV	SDV interface	Interfaz SDV
+erros.2.tag	tipos de coluna	column types	tipos de columna
+erros.2.n	7 a 84	7 to 84	7 a 84
+erros.2.p	atributos fixados em 1 por tipos inferidos do nome da coluna, e só cerca de 63% de linhas distintas. Os três baselines foram retreinados nos 16 datasets.	features stuck at 1 because types were inferred from column names, and only about 63% distinct rows. The three baselines were retrained on all 16 datasets.	atributos fijados en 1 por tipos inferidos del nombre de la columna, y solo cerca del 63% de filas distintas. Los tres baselines se reentrenaron en los 16 datasets.
+erros.nota	Dois erros de implementação encontrados durante o benchmark. Na cena, à esquerda, oito amostras com o mesmo perfil de ruído, o da primeira, até o conserto; depois, colunas inteiras presas em 1 até a correção. As duas maquetes são ilustrações do defeito. WGAN-GP e VAE não usam o código da interface SDV.	Two implementation bugs found during the benchmark. In the scene, first, eight samples with the same noise profile, the first one's, until the fix; then, whole columns stuck at 1 until the correction. Both models illustrate the defect. WGAN-GP and VAE do not use the SDV interface code.	Dos errores de implementación encontrados durante el benchmark. En la escena, primero, ocho muestras con el mismo perfil de ruido, el de la primera, hasta el arreglo; después, columnas enteras fijadas en 1 hasta la corrección. Las dos maquetas ilustran el defecto. WGAN-GP y VAE no usan el código de la interfaz SDV.
+parte2.indice	Parte 2: utilidade (RQ1, H1)	Part 2: utility (RQ1, H1)	Parte 2: utilidad (RQ1, H1)
+parte2.rot	PARTE 2 DE 4 · RQ1 · H1	PART 2 OF 4 · RQ1 · H1	PARTE 2 DE 4 · RQ1 · H1
+parte2.titulo	Utilidade: qual|gerador produz os|dados *mais úteis?*	Utility: which|generator produces the|*most useful* data?	Utilidad: ¿qué|generador produce los|datos *más útiles?*
+parte2.sub	TS–TR nos datasets completos e reduzidos, e comparação com o SDV.	TS–TR on the full and reduced datasets, and comparison with SDV.	TS–TR en los datasets completos y reducidos, y comparación con SDV.
+parte2.nota	Segunda parte: responde à RQ1 e à H1. Na cena, as barras dos três geradores ficam abaixo do vidro, que é a referência real.	Second part: answers RQ1 and H1. In the scene, the bars of the three generators stay below the glass, which is the real reference.	Segunda parte: responde a la RQ1 y a la H1. En la escena, las barras de los tres generadores quedan debajo del vidrio, que es la referencia real.
+completos.indice	Utilidade nos completos	Utility on the full datasets	Utilidad en los completos
+completos.titulo	Utilidade nos datasets completos	Utility on the full datasets	Utilidad en los datasets completos
+completos.sub	F1 médio em TS–TR (treino sintético, teste real)	Mean F1 in TS–TR (train on synthetic, test on real)	F1 medio en TS–TR (entrenamiento sintético, prueba real)
+completos.n1	86,9%	86.9%	86,9%
+completos.n2	85,9%	85.9%	85,9%
+completos.n3	85,1%	85.1%	85,1%
+completos.n4	92,5%	92.5%	92,5%
+completos.k4	TR–TR, referência	TR–TR, reference	TR–TR, referencia
+completos.p0	Cada grupo é um dataset; o traço escuro é a referência real.	Each group is a dataset; the dark dash is the real reference.	Cada grupo es un dataset; el trazo oscuro es la referencia real.
+completos.p1	VAE e WGAN-GP chegam a *94%* e *93%* da referência real em F1; em MCC, a 88% e 87%.	VAE and WGAN-GP reach *94%* and *93%* of the real reference F1; in MCC, 88% and 87%.	VAE y WGAN-GP llegan al *94%* y *93%* de la referencia real en F1; en MCC, 88% y 87%.
+completos.p2	*Nenhuma diferença significativa* entre os três (Friedman, 7 famílias: p = 0,87).	*No significant difference* among the three (Friedman, 7 families: p = 0.87).	*Ninguna diferencia significativa* entre los tres (Friedman, 7 familias: p = 0,87).
+completos.p3	Barras de erro = DP entre folds. LDM instável no AndroCrawl; WGAN-GP, no PRS e no KronoDroid Real.	Error bars = SD across folds. LDM is unstable on AndroCrawl; WGAN-GP, on PRS and KronoDroid Real.	Barras de error = DE entre folds. LDM es inestable en AndroCrawl; WGAN-GP, en PRS y en KronoDroid Real.
+completos.nota	Resultados nos datasets completos. VAE e WGAN-GP chegam a 94% e 93% da referência real; o LDM, a 92%. As alturas das barras foram lidas do gráfico do slide original e começam em zero; os valores escritos são os do slide. No terceiro passo, não há diferença significativa; no último, a variação entre folds.	Results on the full datasets. VAE and WGAN-GP reach 94% and 93% of the real reference; the LDM, 92%. Bar heights were read from the original slide's chart and start at zero; the written values are the slide's. In the third step, there is no significant difference; in the last one, the variation across folds.	Resultados en los datasets completos. VAE y WGAN-GP llegan al 94% y al 93% de la referencia real; el LDM, al 92%. Las alturas de las barras se leyeron del gráfico de la diapositiva original y empiezan en cero; los valores escritos son los de la diapositiva. En el tercer paso, no hay diferencia significativa; en el último, la variación entre folds.
+krono.indice	KronoDroid Real Device	KronoDroid Real Device	KronoDroid Real Device
+krono.titulo	KronoDroid Real Device	KronoDroid Real Device	KronoDroid Real Device
+krono.sub	Dataset reduzido, com 29 de 286 atributos. F1 médio em TS–TR.	Reduced dataset, with 29 of 286 features. Mean F1 in TS–TR.	Dataset reducido, con 29 de 286 atributos. F1 medio en TS–TR.
+krono.n1	93,9%	93.9%	93,9%
+krono.n2	89,9%	89.9%	89,9%
+krono.n3	87,6%	87.6%	87,6%
+krono.p0	A *WGAN-GP lidera* no dataset reduzido.	*WGAN-GP leads* on the reduced dataset.	La *WGAN-GP lidera* en el dataset reducido.
+krono.p1	No completo, ela fica em *77,2%*, com quedas em alguns folds.	On the full one, it stays at *77.2%*, with drops in some folds.	En el completo, se queda en *77,2%*, con caídas en algunos folds.
+krono.nota	Exemplo de dataset reduzido: a WGAN-GP, instável no completo, lidera com seleção de atributos. Na cena, 29 das 286 casas ficam acesas, e o vidro marca a referência real do gráfico, 95,7%.	Example of a reduced dataset: WGAN-GP, unstable on the full one, leads with feature selection. In the scene, 29 of the 286 cells stay lit, and the glass marks the real reference from the chart, 95.7%.	Ejemplo de dataset reducido: la WGAN-GP, inestable en el completo, lidera con selección de atributos. En la escena, 29 de las 286 casillas quedan encendidas, y el vidrio marca la referencia real del gráfico, 95,7%.
+reduzidos.indice	Datasets reduzidos: resumo	Reduced datasets: summary	Datasets reducidos: resumen
+reduzidos.titulo	Datasets reduzidos: resumo	Reduced datasets: summary	Datasets reducidos: resumen
+reduzidos.sub	F1 em TS–TR por dataset; traço = referência real (TR–TR)	F1 in TS–TR by dataset; dash = real reference (TR–TR)	F1 en TS–TR por dataset; trazo = referencia real (TR–TR)
+reduzidos.n1	7 de 8	7 of 8	7 de 8
+reduzidos.k1	datasets com WGAN-GP em 1º (6 de 7 famílias)	datasets with WGAN-GP in 1st (6 of 7 families)	datasets con WGAN-GP en 1.er lugar (6 de 7 familias)
+reduzidos.n2	89,4%	89.4%	89,4%
+reduzidos.k2	F1 médio da WGAN-GP nos reduzidos	mean F1 of WGAN-GP on the reduced datasets	F1 medio de la WGAN-GP en los reducidos
+reduzidos.p0	As barras saem dos valores dos completos e chegam aos dos reduzidos.	The bars leave the full-dataset values and reach the reduced ones.	Las barras parten de los valores de los completos y llegan a los de los reducidos.
+reduzidos.p1	Vantagem significativa só com os 8 datasets (*p = 0,034*); com 7 famílias, p = 0,066.	Advantage significant only with the 8 datasets (*p = 0.034*); with 7 families, p = 0.066.	Ventaja significativa solo con los 8 datasets (*p = 0,034*); con 7 familias, p = 0,066.
+reduzidos.nota	Resumo dos reduzidos. Na cena, as mesmas barras dos completos mudam para os valores dos reduzidos; os losangos dourados marcam os sete datasets em que a WGAN-GP fica em primeiro entre os três. A queda do VAE no AndroCrawl reduzido, para 52,2%, é bem visível.	Summary of the reduced datasets. In the scene, the same bars move from the full to the reduced values; the golden diamonds mark the seven datasets where WGAN-GP is first among the three. VAE's drop on reduced AndroCrawl, to 52.2%, is easy to spot.	Resumen de los reducidos. En la escena, las mismas barras pasan de los valores de los completos a los de los reducidos; los rombos dorados marcan los siete datasets en los que la WGAN-GP queda primera entre los tres. La caída del VAE en AndroCrawl reducido, al 52,2%, se ve con claridad.
+sdv.indice	Comparação com o SDV	Comparison with SDV	Comparación con SDV
+sdv.titulo	Comparação com o SDV	Comparison with SDV	Comparación con SDV
+sdv.sub	F1 médio em TS–TR nos completos; SDV com configuração padrão.	Mean F1 in TS–TR on the full datasets; SDV with default settings.	F1 medio en TS–TR en los completos; SDV con configuración predeterminada.
+sdv.n1	89,5%	89.5%	89,5%
+sdv.t1	TVAE	TVAE	TVAE
+sdv.p1	96,7% da referência real; melhor em 7 de 8 datasets	96.7% of the real reference; best in 7 of 8 datasets	96,7% de la referencia real; mejor en 7 de 8 datasets
+sdv.n2	71,1%	71.1%	71,1%
+sdv.t2	Gaussian Copula	Gaussian Copula	Gaussian Copula
+sdv.p2	muito abaixo também nos reduzidos (72,9%)	far below on the reduced ones too (72.9%)	muy por debajo también en los reducidos (72,9%)
+sdv.n3	56,4%	56.4%	56,4%
+sdv.t3	CTGAN	CTGAN	CTGAN
+sdv.p3	instável; nos reduzidos, 84,2%, acima do VAE	unstable; on the reduced ones, 84.2%, above VAE	inestable; en los reducidos, 84,2%, por encima de VAE
+sdv.p4	Mas, em TR–TS, o TVAE fica abaixo do melhor dos três em *16 de 16* casos: útil, porém menos plausível.	But in TR–TS, TVAE is below the best of the three in *16 of 16* cases: useful, but less plausible.	Pero, en TR–TS, TVAE queda por debajo del mejor de los tres en *16 de 16* casos: útil, pero menos plausible.
+sdv.nota	Baselines externos. Na cena, as seis médias nos completos e, no segundo passo, os 16 casos (8 datasets em 2 versões), todos abaixo do nível do melhor dos três em TR–TS. A distância até o nível é ilustrativa: o slide original informa apenas que os 16 ficam abaixo.	External baselines. In the scene, the six means on the full datasets and, in the second step, the 16 cases (8 datasets in 2 versions), all below the level of the best of the three in TR–TS. The gap to the level is illustrative: the original slide only states that all 16 are below.	Baselines externos. En la escena, las seis medias en los completos y, en el segundo paso, los 16 casos (8 datasets en 2 versiones), todos por debajo del nivel del mejor de los tres en TR–TS. La distancia hasta el nivel es ilustrativa: la diapositiva original solo informa que los 16 quedan por debajo.
+h1.indice	RQ1: o que diz H1	RQ1: what H1 tells us	RQ1: qué dice H1
+h1.titulo	RQ1: o que diz H1	RQ1: what H1 tells us	RQ1: qué dice H1
+h1.sub	Utilidade alta, mas abaixo do real; nenhum gerador do framework domina.	High utility, but below real data; no framework generator dominates.	Utilidad alta, pero por debajo de lo real; ningún generador del framework domina.
+h1.1.t	Datasets completos	Full datasets	Datasets completos
+h1.1.p	VAE, WGAN-GP e LDM sem diferença significativa; o TVAE (SDV) tem a maior média, 89,5%.	VAE, WGAN-GP and LDM with no significant difference; TVAE (SDV) has the highest mean, 89.5%.	VAE, WGAN-GP y LDM sin diferencia significativa; TVAE (SDV) tiene la mayor media, 89,5%.
+h1.2.t	Datasets reduzidos	Reduced datasets	Datasets reducidos
+h1.2.p	WGAN-GP em 1º em 7 de 8 (média de 89,4%); o TVAE, com 89,9%, não se distingue dela.	WGAN-GP 1st in 7 of 8 (mean of 89.4%); TVAE, at 89.9%, is on par with it.	WGAN-GP 1.º en 7 de 8 (media de 89,4%); TVAE, con 89,9%, no se distingue de ella.
+h1.3.t	Referência forte	Strong reference	Referencia fuerte
+h1.3.p	O TVAE supera os três do framework nos completos; a significância depende do classificador.	TVAE beats the framework's three on the full datasets; significance depends on the classifier.	TVAE supera a los tres del framework en los completos; la significancia depende del clasificador.
+h1.status	H1 parcialmente apoiada	H1 partially supported	H1 parcialmente respaldada
+h1.fim	O melhor gerador chega a 94–97% da referência real, sem alcançá-la.	The best generator gets to 94–97% of the real reference, without reaching it.	El mejor generador llega al 94–97% de la referencia real, sin alcanzarla.
+h1.nota	Resumo da RQ1, com o TVAE como referência forte. Comparar com um baseline forte e com o TR–TR faz parte do protocolo. Na cena, ao fundo os completos, à frente os reduzidos; o vidro é a referência real de cada versão.	Summary of RQ1, with TVAE as a strong reference. Comparing with a strong baseline and with TR–TR is part of the protocol. In the scene, the full datasets are at the back and the reduced ones in front; the glass is the real reference of each version.	Resumen de la RQ1, con TVAE como referencia fuerte. Comparar con un baseline fuerte y con TR–TR es parte del protocolo. En la escena, al fondo los completos y al frente los reducidos; el vidrio es la referencia real de cada versión.
+parte3.indice	Parte 3: seleção de atributos (RQ2, H2)	Part 3: feature selection (RQ2, H2)	Parte 3: selección de atributos (RQ2, H2)
+parte3.rot	PARTE 3 DE 4 · RQ2 · H2	PART 3 OF 4 · RQ2 · H2	PARTE 3 DE 4 · RQ2 · H2
+parte3.titulo	Seleção de|atributos: o ranking|dos geradores|*muda?*	Feature|selection: does the|generator ranking|*change?*	Selección de|atributos: ¿*cambia*|el ranking de los|generadores?
+parte3.sub	Ganho relativo ao TR–TR e características dos datasets.	Gain relative to TR–TR and dataset characteristics.	Ganancia relativa al TR–TR y características de los datasets.
+parte3.nota	Terceira parte: responde à RQ2 e à H2. Na cena, a peneira deixa passar poucos atributos.	Third part: answers RQ2 and H2. In the scene, the sieve lets few features through.	Tercera parte: responde a la RQ2 y a la H2. En la escena, el tamiz deja pasar pocos atributos.
+ganho.indice	Quem ganha com a seleção	Who benefits from selection	Quién gana con la selección
+ganho.titulo	A seleção ajuda quem?	Who does selection help?	¿A quién ayuda la selección?
+ganho.sub	Ganho relativo: TS–TR como % do TR–TR da mesma versão (reduzido − completo).	Relative gain: TS–TR as % of TR–TR of the same version (reduced − full).	Ganancia relativa: TS–TR como % del TR–TR de la misma versión (reducido − completo).
+ganho.n1	7 de 7	7 of 7	7 de 7
+ganho.k1	famílias com ganho da WGAN-GP (média de +4,2 p.p.)	families where WGAN-GP gains (mean of +4.2 pp)	familias con ganancia de la WGAN-GP (media de +4,2 p.p.)
+ganho.n2	τ = 0,42	τ = 0.42	τ = 0,42
+ganho.k2	concordância entre os rankings completo e reduzido	agreement between the full and reduced rankings	concordancia entre los rankings completo y reducido
+ganho.fim	*H2 apoiada* entre os três do framework; não se estende ao TVAE.	*H2 supported* among the framework's three; it does not extend to TVAE.	*H2 respaldada* entre los tres del framework; no se extiende a TVAE.
+ganho.fonte	Wilcoxon (famílias): p = 0,016; com Holm, 0,063.	Wilcoxon (families): p = 0.016; with Holm, 0.063.	Wilcoxon (familias): p = 0,016; con Holm, 0,063.
+ganho.nota	Barras: médias impressas no gráfico original. Esferas: os oito datasets, com alturas lidas do mesmo gráfico. A WGAN-GP ganha em todas as famílias; o VAE perde no AndroCrawl 32,9 pontos.	Bars: means printed on the original chart. Spheres: the eight datasets, with heights read from the same chart. WGAN-GP gains in every family; the VAE loses 32.9 points on AndroCrawl.	Barras: medias impresas en el gráfico original. Esferas: los ocho datasets, con alturas leídas del mismo gráfico. La WGAN-GP gana en todas las familias; el VAE pierde 32,9 puntos en AndroCrawl.
+caracteristicas.indice	Características dos dados	Data characteristics	Características de los datos
+caracteristicas.titulo	Dados e gerador indicado	Data and generator choice	Datos y generador indicado
+caracteristicas.sub	Não existe um gerador único para todos os regimes.	There is no single generator for every regime.	No existe un único generador para todos los regímenes.
+caracteristicas.1.t	Esparsidade	Sparsity	Dispersión
+caracteristicas.1.tag	→ H3	→ H3	→ H3
+caracteristicas.1.p	A distância média premia quem sub-produz atributos raros.	Mean distance rewards under-producing rare features.	La distancia media premia a quien subproduce atributos raros.
+caracteristicas.2.t	Desbalanceamento	Imbalance	Desbalance
+caracteristicas.2.tag	→ RQ1, H2	→ RQ1, H2	→ RQ1, H2
+caracteristicas.2.n	52,2%	52.2%	52,2%
+caracteristicas.2.p	é o que resta ao VAE no AndroCrawl reduzido (8,5 : 1).	is all VAE keeps on reduced AndroCrawl (8.5 : 1).	es lo que le queda al VAE en AndroCrawl reducido (8,5 : 1).
+caracteristicas.3.t	Seleção de atributos	Feature selection	Selección de atributos
+caracteristicas.3.tag	→ H2	→ H2	→ H2
+caracteristicas.3.p	A WGAN-GP ganha em 7 de 7 famílias; o VAE é o mais prejudicado.	WGAN-GP gains in 7 of 7 families; VAE is hurt the most.	La WGAN-GP gana en 7 de 7 familias; el VAE es el más perjudicado.
+caracteristicas.4.t	Dimensionalidade	Dimensionality	Dimensionalidad
+caracteristicas.4.tag	→ RQ2	→ RQ2	→ RQ2
+caracteristicas.4.n	6.002	6,002	6.002
+caracteristicas.4.p	atributos binários no maior caso, entre as versões completas.	binary features in the largest case, among the full versions.	atributos binarios en el mayor caso, entre las versiones completas.
+caracteristicas.nota	Como cada característica dos dados afetou os geradores. Na cena: a placa com 0,77% das casas acesas (DefenseDroid PRS), a balança de 17 para 2 (AndroCrawl), a peneira que retém poucos atributos e as réguas com o número de atributos de cada dataset.	How each data characteristic affected the generators. In the scene: the plate with 0.77% of the cells lit (DefenseDroid PRS), the 17-to-2 balance (AndroCrawl), the sieve that keeps few features and the bars with the number of features in each dataset.	Cómo cada característica de los datos afectó a los generadores. En la escena: la placa con el 0,77% de las casillas encendidas (DefenseDroid PRS), la balanza de 17 a 2 (AndroCrawl), el tamiz que retiene pocos atributos y las reglas con el número de atributos de cada dataset.
+parte4.indice	Parte 4: qualidade (RQ3, H3, H4)	Part 4: quality (RQ3, H3, H4)	Parte 4: calidad (RQ3, H3, H4)
+parte4.rot	PARTE 4 DE 4 · RQ3 · H3, H4	PART 4 OF 4 · RQ3 · H3, H4	PARTE 4 DE 4 · RQ3 · H3, H4
+parte4.titulo	Qualidade: a|distância aponta o|gerador *mais útil?*	Quality: does|distance point to the|*most useful* one?	Calidad: ¿la|distancia señala al|generador *más útil?*
+parte4.sub	Distância média, MMD², erro de prevalência, âncora real–real e assimetria TR–TS × TS–TR.	Mean distance, MMD², prevalence error, real–real anchor and TR–TS × TS–TR asymmetry.	Distancia media, MMD², error de prevalencia, ancla real–real y asimetría TR–TS × TS–TR.
+parte4.nota	Quarta parte: responde à RQ3, com H3 e H4. Na cena, uma régua mede a distância entre a placa real e a sintética; a pergunta é se essa medida basta.	Fourth part: answers RQ3, with H3 and H4. In the scene, a ruler measures the distance between the real and the synthetic plate; the question is whether that measure is enough.	Cuarta parte: responde a la RQ3, con H3 y H4. En la escena, una regla mide la distancia entre la placa real y la sintética; la pregunta es si esa medida basta.
+distancia.indice	Por que a distância média falha	Why mean distance fails	Por qué falla la distancia media
+distancia.titulo	Por que a distância|média falha?	Why does mean|distance fail?	¿Por qué falla la|distancia media?
+distancia.sub	DefenseDroid Degree, fold 1, 150 amostras maliciosas. Cada cubo é um atributo presente.	DefenseDroid Degree, fold 1, 150 malicious samples. Each cube is a feature that is present.	DefenseDroid Degree, fold 1, 150 muestras maliciosas. Cada cubo es un atributo presente.
+distancia.1.t	Dados reais	Real data	Datos reales
+distancia.1.n	20,56	20.56	20,56
+distancia.1.p	é a distância real–real. Os dados reais quase não usam os atributos raros.	is the real–real distance. Real data barely uses the rare features.	es la distancia real–real. Los datos reales casi no usan los atributos raros.
+distancia.2.t	WGAN-GP	WGAN-GP	WGAN-GP
+distancia.2.n	20,64	20.64	20,64
+distancia.2.p	quase a real–real. Cobre 55% dos raros; F1 de 89,8%.	close to real–real. Covers 55% of the rare ones; F1 of 89.8%.	casi la real–real. Cubre el 55% de los raros; F1 de 89,8%.
+distancia.3.t	VAE	VAE	VAE
+distancia.3.n	23,06	23.06	23,06
+distancia.3.p	a maior distância, mas cobre 77% dos raros; F1 de 87,8%, só 2 pontos abaixo.	the largest distance, but covers 77% of the rare ones; F1 of 87.8%, only 2 points below.	la mayor distancia, pero cubre el 77% de los raros; F1 de 87,8%, solo 2 puntos menos.
+distancia.4.t	LDM (não mostrado)	LDM (not shown)	LDM (no mostrado)
+distancia.4.n	20,82	20.82	20,82
+distancia.4.p	e só 45% dos raros; F1 de 88,9%. Os três ficam a 2 pontos de F1: a distância não mede diversidade.	and only 45% of the rare ones; F1 of 88.9%. All three are within 2 F1 points: distance does not measure diversity.	y solo el 45% de los raros; F1 de 88,9%. Los tres quedan a 2 puntos de F1: la distancia no mide la diversidad.
+distancia.nota	As placas reproduzem os painéis do slide original, lidos ponto a ponto: linhas são amostras, colunas são atributos, e a linha escura separa os raros (menos de 5%). Os cubos dos raros sobem para mostrar a cobertura. WGAN-GP: distância quase igual à real–real. VAE: maior distância e maior cobertura. LDM: distância baixa, pouca cobertura e, mesmo assim, F1 próximo.	The plates reproduce the panels of the original slide, read point by point: rows are samples, columns are features, and the dark line separates the rare ones (below 5%). The cubes of the rare features rise to show coverage. WGAN-GP: distance almost equal to real–real. VAE: largest distance and largest coverage. LDM: low distance, little coverage and, even so, a close F1.	Las placas reproducen los paneles de la diapositiva original, leídos punto a punto: las filas son muestras, las columnas son atributos, y la línea oscura separa los raros (menos del 5%). Los cubos de los raros suben para mostrar la cobertura. WGAN-GP: distancia casi igual a la real–real. VAE: mayor distancia y mayor cobertura. LDM: distancia baja, poca cobertura y, aun así, un F1 cercano.
+insight.indice	O insight	The insight	El hallazgo
+insight.rot	O INSIGHT	THE INSIGHT	EL HALLAZGO
+insight.titulo	A distância média|premia quem|*sub-produz*|atributos raros	Mean distance|rewards those who|*under-produce*|rare features	La distancia media|premia a quien|*subproduce*|atributos raros
+insight.p	Em dados binários esparsos, ela é minimizada por esses geradores, e não por quem reproduz a distribuição real.	On sparse binary data, it is minimized by those generators, not by the ones that reproduce the real distribution.	En datos binarios dispersos, la minimizan esos generadores, y no los que reproducen la distribución real.
+insight.nota	Insight analítico que motiva a H3. A cena é uma ilustração: a placa que não produz os atributos raros parece mais perto da real do que a que os produz.	Analytical insight that motivates H3. The scene is an illustration: the plate that does not produce the rare features looks closer to the real one than the plate that does.	Hallazgo analítico que motiva la H3. La escena es una ilustración: la placa que no produce los atributos raros parece más cerca de la real que la que sí los produce.
+metricas.indice	Qual métrica acerta	Which metric gets it right	Qué métrica acierta
+metricas.titulo	Qual métrica acerta?	Which metric is right?	¿Qué métrica acierta?
+metricas.sub	Datasets, de 8, em que a métrica escolhe o gerador mais útil entre WGAN-GP, VAE e LDM.	Datasets, out of 8, where the metric picks the most useful generator among WGAN-GP, VAE and LDM.	Datasets, de 8, en los que la métrica elige al generador más útil entre WGAN-GP, VAE y LDM.
+metricas.c1	MÉTRICA	METRIC	MÉTRICA
+metricas.c2	COMPLETOS	FULL	COMPLETOS
+metricas.c3	REDUZIDOS	REDUCED	REDUCIDOS
+metricas.ancora	Âncora real–real	Real–real anchor	Ancla real–real
+metricas.prevalencia	Erro de prevalência	Prevalence error	Error de prevalencia
+metricas.mmd	MMD²	MMD²	MMD²
+metricas.distancia	Distância média	Mean distance	Distancia media
+metricas.p0	Escolher ao acaso acertaria cerca de 2,7 de 8.	Picking at random would get about 2.7 of 8 right.	Elegir al azar acertaría cerca de 2,7 de 8.
+metricas.p1	A *distância média* não acerta mais do que o acaso (≈ 2,7).	*Mean distance* does no better than chance (≈ 2.7).	La *distancia media* no acierta más que el azar (≈ 2,7).
+metricas.p2	*Medidas entre distribuições* orientam a escolha, mas não substituem o TS–TR. Com os seis geradores: MMD² 14/16, C2ST 15/16.	*Measures between distributions* guide the choice, but do not replace TS–TR. With all six generators: MMD² 14/16, C2ST 15/16.	Las *medidas entre distribuciones* orientan la elección, pero no sustituyen al TS–TR. Con los seis generadores: MMD² 14/16, C2ST 15/16.
+metricas.nota	Comparação das medidas de fidelidade. Na cena, cada fileira tem oito pinos por versão; os acertos sobem. A parede âmbar marca o acaso, cerca de 2,7 de 8. A distância média fica em 3 e 0; a MMD², em 6 e 8.	Comparison of fidelity measures. In the scene, each row has eight pegs per version; the hits rise. The amber wall marks chance, about 2.7 of 8. Mean distance gets 3 and 0; MMD², 6 and 8.	Comparación de las medidas de fidelidad. En la escena, cada fila tiene ocho clavijas por versión; los aciertos suben. La pared ámbar marca el azar, cerca de 2,7 de 8. La distancia media queda en 3 y 0; la MMD², en 6 y 8.
+assimetria.indice	Plausível não é diverso (H4)	Plausible is not diverse (H4)	Plausible no es diverso (H4)
+assimetria.titulo	Plausível não é diverso	Plausible is not diverse	Plausible no es diverso
+assimetria.sub	Assimetria Δ = TR–TS − TS–TR, média dos 8 datasets de cada versão.	Asymmetry Δ = TR–TS − TS–TR, mean over the 8 datasets of each version.	Asimetría Δ = TR–TS − TS–TR, media de los 8 datasets de cada versión.
+assimetria.a	*Δ > 0:* um detector treinado no real reconhece as amostras, mas um detector treinado nelas generaliza pior.	*Δ > 0:* a detector trained on real data recognizes the samples, but a detector trained on them generalizes worse.	*Δ > 0:* un detector entrenado con lo real reconoce las muestras, pero un detector entrenado con ellas generaliza peor.
+assimetria.b	*TVAE, Δ < 0:* útil, porém menos plausível.	*TVAE, Δ < 0:* useful, but less plausible.	*TVAE, Δ < 0:* útil, pero menos plausible.
+assimetria.c	*LDM:* Δ > 0 em 8 de 8 reduzidos. Quanto maior o Δ, menos atributos raros (ρ = −0,54; 48 combinações).	*LDM:* Δ > 0 in 8 of 8 reduced. The larger the Δ, the fewer rare features (ρ = −0.54; 48 combinations).	*LDM:* Δ > 0 en 8 de 8 reducidos. Cuanto mayor el Δ, menos atributos raros (ρ = −0,54; 48 combinaciones).
+assimetria.nota	H4, exploratória: a assimetria está associada à sub-produção de atributos raros e é fraca nos completos. Na cena, cada gerador tem duas barras, completos (clara) e reduzidos (cheia), acima ou abaixo do zero.	H4, exploratory: the asymmetry is associated with under-producing rare features and is weak on the full datasets. In the scene, each generator has two bars, full (light) and reduced (solid), above or below zero.	H4, exploratoria: la asimetría se asocia a la subproducción de atributos raros y es débil en los completos. En la escena, cada generador tiene dos barras, completos (clara) y reducidos (intensa), por encima o por debajo del cero.
+sintese.indice	Síntese: quatro hipóteses	Summary: four hypotheses	Síntesis: cuatro hipótesis
+sintese.titulo	Síntese: quatro hipóteses	Summary: four hypotheses	Síntesis: cuatro hipótesis
+sintese.1.status	Parcialmente	Partially	Parcialmente
+sintese.1.p	Os três do framework não se distinguem nos completos (92–94% do TR–TR); o TVAE lidera; nenhum alcança o real.	The framework's three are on par on the full datasets (92–94% of TR–TR); TVAE leads; none reaches real data.	Los tres del framework no se distinguen en los completos (92–94% del TR–TR); TVAE lidera; ninguno alcanza lo real.
+sintese.2.status	Parcialmente	Partially	Parcialmente
+sintese.2.p	A WGAN-GP ganha em 7 de 7 famílias (relativo ao TR–TR); não se estende ao TVAE.	WGAN-GP gains in 7 of 7 families (relative to TR–TR); it does not extend to TVAE.	La WGAN-GP gana en 7 de 7 familias (relativo al TR–TR); no se extiende a TVAE.
+sintese.3.status	Apoiada*	Supported*	Respaldada*
+sintese.3.p	Distância média perto do acaso (3/8 e 0/8); MMD² com 6/8 e 8/8, e 14/16 com os seis geradores.	Mean distance close to chance (3/8 and 0/8); MMD² with 6/8 and 8/8, and 14/16 with all six generators.	Distancia media cerca del azar (3/8 y 0/8); MMD² con 6/8 y 8/8, y 14/16 con los seis generadores.
+sintese.4.status	Apoiada*	Supported*	Respaldada*
+sintese.4.p	TR–TS muito maior que TS–TR, associado à sub-produção de atributos raros (ρ = −0,54).	TR–TS much higher than TS–TR, associated with under-producing rare features (ρ = −0.54).	TR–TS mucho mayor que TS–TR, asociado a la subproducción de atributos raros (ρ = −0,54).
+sintese.fonte	* Exploratórias: H3 e H4 formuladas após examinar as distâncias médias.	* Exploratory: H3 and H4 formulated after examining the mean distances.	* Exploratorias: H3 y H4 formuladas tras examinar las distancias medias.
+sintese.nota	Síntese das quatro hipóteses do Artigo 4. Na cena: selo âmbar pela metade para as parcialmente apoiadas e sinal verde para as apoiadas, ambas exploratórias.	Summary of the four hypotheses of Paper 4. In the scene: a half-filled amber seal for the partially supported ones and a green check for the supported ones, both exploratory.	Síntesis de las cuatro hipótesis del Artículo 4. En la escena: sello ámbar por la mitad para las parcialmente respaldadas y señal verde para las respaldadas, ambas exploratorias.
+respostas.indice	Respostas às questões	Answers to the questions	Respuestas a las preguntas
+respostas.titulo	Respostas às questões	Answers to the questions	Respuestas a las preguntas
+respostas.1.status	Sim	Yes	Sí
+respostas.1.p	Uma cGAN amplia 4 datasets sem diferença significativa entre real e sintético; o limite são os hiperparâmetros por dataset.	A cGAN augments 4 datasets with no significant difference between real and synthetic; the limit is per-dataset hyperparameters.	Una cGAN amplía 4 datasets sin diferencia significativa entre real y sintético; el límite son los hiperparámetros por dataset.
+respostas.2.status	Sim	Yes	Sí
+respostas.2.p	MalSynGen verificado em 6 datasets, nas duas direções (TS–TR e TR–TS), com custo medido.	MalSynGen verified on 6 datasets, in both directions (TS–TR and TR–TS), with measured cost.	MalSynGen verificado en 6 datasets, en ambas direcciones (TS–TR y TR–TS), con costo medido.
+respostas.3.status	MalDataGen	MalDataGen	MalDataGen
+respostas.3.p	Arquitetura componível: o mesmo protocolo para todos os geradores. Melhor Ferramenta no SBSeg 2025.	Composable architecture: the same protocol for all generators. Best Tool at SBSeg 2025.	Arquitectura componible: el mismo protocolo para todos los generadores. Mejor Herramienta en el SBSeg 2025.
+respostas.4.status	Em parte	In part	En parte
+respostas.4.p	Nenhum gerador do framework domina e o TVAE lidera; a MMD² identifica o mais útil, a distância média não.	No framework generator dominates and TVAE leads; MMD² identifies the most useful one, mean distance does not.	Ningún generador del framework domina y TVAE lidera; la MMD² identifica al más útil, la distancia media no.
+respostas.tese	*Tese:* escolher geradores pela proximidade média aos dados reais é enganoso; o protocolo e as ferramentas permitem escolher pela utilidade.	*Thesis:* choosing generators by mean closeness to real data is misleading; the protocol and the tools make it possible to choose by utility.	*Tesis:* elegir generadores por la cercanía media a los datos reales es engañoso; el protocolo y las herramientas permiten elegir por la utilidad.
+respostas.nota	O que cada artigo respondeu. A escada do início volta com um sinal em cada degrau: verde para sim, âmbar pela metade para em parte. No último passo, a tese do trabalho.	What each paper answered. The staircase from the beginning returns with a sign on each step: green for yes, half amber for in part. In the last step, the thesis statement.	Lo que respondió cada artículo. La escalera del comienzo vuelve con una señal en cada escalón: verde para sí, ámbar por la mitad para en parte. En el último paso, la tesis del trabajo.
+futuro.indice	Limitações e trabalhos futuros	Limitations and future work	Limitaciones y trabajos futuros
+futuro.titulo	Próximos passos	Next steps	Próximos pasos
+futuro.sub	Limites atuais: um só cenário, uma execução por configuração, hiperparâmetros sem validação separada.	Current limits: a single scenario, one run per configuration, hyperparameters without separate validation.	Límites actuales: un solo escenario, una ejecución por configuración, hiperparámetros sin validación separada.
+futuro.1.t	Cenário de aumento	Augmentation scenario	Escenario de aumento
+futuro.1.p	Avaliar real + sintético, além da substituição.	Evaluate real + synthetic, beyond replacement.	Evaluar real + sintético, además de la sustitución.
+futuro.2.t	H2 com desenho controlado	H2 with a controlled design	H2 con diseño controlado
+futuro.2.p	Um só método de seleção, dentro dos folds, com 5, 10 e 30% dos atributos.	A single selection method, inside the folds, keeping 5, 10 and 30% of the features.	Un solo método de selección, dentro de los folds, con el 5, el 10 y el 30% de los atributos.
+futuro.3.t	Várias sementes	Several seeds	Varias semillas
+futuro.3.p	Repetir todos os geradores; hoje, só a WGAN-GP no KronoDroid completo.	Repeat all generators; today, only WGAN-GP on the full KronoDroid.	Repetir todos los generadores; hoy, solo la WGAN-GP en KronoDroid completo.
+futuro.4.t	Mais geradores	More generators	Más generadores
+futuro.4.p	Ajustar CTGAN e TVAE; incluir TabDDPM, TabSyn e SMOTE.	Tune CTGAN and TVAE; include TabDDPM, TabSyn and SMOTE.	Ajustar CTGAN y TVAE; incluir TabDDPM, TabSyn y SMOTE.
+futuro.5.t	Bernoulli ou limiar	Bernoulli or threshold	Bernoulli o umbral
+futuro.5.p	Comparar a amostragem de Bernoulli com o arredondamento em 0,5.	Compare Bernoulli sampling with rounding at 0.5.	Comparar el muestreo de Bernoulli con el redondeo en 0,5.
+futuro.6.t	MMD² como critério	MMD² as a criterion	MMD² como criterio
+futuro.6.p	Validar a escolha em outros datasets e geradores.	Validate the choice on other datasets and generators.	Validar la elección en otros datasets y generadores.
+futuro.nota	Limitações principais: um único cenário (substituição), uma execução por configuração e hiperparâmetros ajustados sem validação separada. Na cena, seis pedras do caminho, uma por próximo passo; a câmera avança das três primeiras para as três últimas.	Main limitations: a single scenario (replacement), one run per configuration and hyperparameters tuned without separate validation. In the scene, six stepping stones, one per next step; the camera moves from the first three to the last three.	Limitaciones principales: un único escenario (sustitución), una ejecución por configuración e hiperparámetros ajustados sin validación separada. En la escena, seis piedras del camino, una por próximo paso; la cámara avanza de las tres primeras a las tres últimas.
+conclusao.indice	Conclusão	Conclusion	Conclusión
+conclusao.rot	CONCLUSÃO	CONCLUSION	CONCLUSIÓN
+conclusao.titulo	Meça a utilidade;|*compare*|*distribuições.*	Measure utility;|*compare*|*distributions.*	Mida la utilidad;|*compare*|*distribuciones.*
+conclusao.a	Utilidade contra uma referência real de mesmo tamanho (TR–TR), com testes entre famílias de datasets.	Utility against a real reference of the same size (TR–TR), with tests across dataset families.	Utilidad frente a una referencia real del mismo tamaño (TR–TR), con pruebas entre familias de datasets.
+conclusao.b	Nos completos, os três se equivalem e o TVAE tem a maior média; com seleção, a WGAN-GP ganha em todas as famílias.	On the full datasets, the three are on par and TVAE has the highest mean; with selection, WGAN-GP gains in every family.	En los completos, los tres no se distinguen y TVAE tiene la mayor media; con selección, la WGAN-GP gana en todas las familias.
+conclusao.c	A distância média só acerta por acaso; a MMD² acerta 14 de 16 com seis geradores, mas não substitui o TS–TR.	Mean distance is right only by chance; MMD² gets 14 of 16 right with six generators, but does not replace TS–TR.	La distancia media solo acierta por azar; la MMD² acierta 14 de 16 con seis generadores, pero no sustituye al TS–TR.
+conclusao.nota	Mensagem final. Na cena, a distribuição real em vidro vermelho e a sintética em azul, encaixadas grupo a grupo: é isso que a MMD² e o erro de prevalência comparam. As alturas vêm do recorte de matriz mostrado na parte 4.	Final message. In the scene, the real distribution in red glass and the synthetic one in blue, fitted group by group: that is what MMD² and the prevalence error compare. Heights come from the matrix excerpt shown in part 4.	Mensaje final. En la escena, la distribución real en vidrio rojo y la sintética en azul, encajadas grupo a grupo: eso es lo que comparan la MMD² y el error de prevalencia. Las alturas provienen del recorte de matriz mostrado en la parte 4.
+obrigado.indice	Obrigado	Thank you	Gracias
+obrigado.titulo	Obrigado.	Thank you.	Gracias.
+obrigado.sub	Perguntas e discussão	Questions and discussion	Preguntas y discusión
+obrigado.qr	QR Code de maldatagen.github.io	QR code for maldatagen.github.io	Código QR de maldatagen.github.io
+obrigado.nota	Encerramento. O QR Code abre maldatagen.github.io. Digite o número de um slide e Enter para voltar a ele durante as perguntas.	Closing. The QR code opens maldatagen.github.io. Type a slide number and Enter to go back to it during the questions.	Cierre. El código QR abre maldatagen.github.io. Escriba el número de una diapositiva y Enter para volver a ella durante las preguntas.
+3d.real	dados reais	real data	datos reales
+3d.sintetico	dados sintéticos	synthetic data	datos sintéticos
+3d.benignos	benignos	benign	benignos
+3d.malware	malware	malware	malware
+3d.dataset	dataset guardado	stored dataset	dataset guardado
+3d.legendaClasses	vermelho: malware · cinza: benignos	red: malware · gray: benign	rojo: malware · gris: benignos
+3d.casas	77 de 10.000 casas	77 of 10,000 cells	77 de 10.000 casillas
+3d.treinoSintetico	treino sintético	synthetic training	entrenamiento sintético
+3d.treinoReal	treino real	real training	entrenamiento real
+3d.antes	definidas antes	set beforehand	definidas antes
+3d.exploratorias	exploratórias	exploratory	exploratorias
+3d.refReal	referência real (TR–TR)	real reference (TR–TR)	referencia real (TR–TR)
+3d.completa	versão completa	full version	versión completa
+3d.reduzida	versão reduzida	reduced version	versión reducida
+3d.eixoDistancia	distância média →	mean distance →	distancia media →
+3d.eixoUtilidade	↑ utilidade	↑ utility	↑ utilidad
+3d.ilustracao	ilustração	illustration	ilustración
+3d.realDiverso	reais: diversos	real: diverse	reales: diversos
+3d.sinteticoRepetido	sintéticos: repetidos	synthetic: repeated	sintéticos: repetidos
+3d.nSintetico	n sintéticos	n synthetic	n sintéticos
+3d.nReal	n reais	n real	n reales
+3d.gerador	gerador	generator	generador
+3d.critico	crítico: 5 passos	critic: 5 steps	crítico: 5 pasos
+3d.ruido	ruído	noise	ruido
+3d.dados	dados	data	datos
+3d.treina	treina	trains	entrena
+3d.testa	testa	tests	prueba
+3d.treinoFolds	reais, treino (80%)	real, training (80%)	reales, entrenamiento (80%)
+3d.testeFold	fold de teste (20%)	test fold (20%)	fold de prueba (20%)
+3d.substituicao	substituição	replacement	sustitución
+3d.aumento	aumento (futuro)	augmentation (future)	aumento (futuro)
+3d.comErro	com o erro	with the bug	con el error
+3d.corrigido	corrigido	fixed	corregido
+3d.amostra1	1ª amostra	1st sample	1.ª muestra
+3d.completa772	completo: 77,2%	full: 77.2%	completo: 77,2%
+3d.ref957	referência real: 95,7%	real reference: 95.7%	referencia real: 95,7%
+3d.atributos29	29 de 286 atributos	29 of 286 features	29 de 286 atributos
+3d.ref925	referência real: 92,5%	real reference: 92.5%	referencia real: 92,5%
+3d.melhorDosTres	melhor dos três em TR–TS	best of the three in TR–TS	mejor de los tres en TR–TS
+3d.tvae16	TVAE: 16 de 16 abaixo	TVAE: 16 of 16 below	TVAE: 16 de 16 por debajo
+3d.completos	completos	full	completos
+3d.reduzidos	reduzidos	reduced	reducidos
+3d.h1Completos	completos · referência real: 92,5%	full · real reference: 92.5%	completos · referencia real: 92,5%
+3d.h1Reduzidos	reduzidos · referência real	reduced · real reference	reducidos · referencia real
+3d.legendaGanho	barra: média · pontos: os 8 datasets	bar: mean · dots: the 8 datasets	barra: media · puntos: los 8 datasets
+3d.frequentes	frequentes	frequent	frecuentes
+3d.raros	raros (< 5%)	rare (< 5%)	raros (< 5%)
+3d.maisPerto	mais perto	closer	más cerca
+3d.maisLonge	mais longe	farther	más lejos
+3d.semRaros	sem os raros	without rare ones	sin los raros
+3d.comRaros	com os raros	with rare ones	con los raros
+3d.acaso	acaso ≈ 2,7	chance ≈ 2.7	azar ≈ 2,7
+3d.poucoDiverso	Δ > 0	Δ > 0	Δ > 0
+3d.menosPlausivel	Δ < 0	Δ < 0	Δ < 0
+3d.legendaDelta	clara: completos · cheia: reduzidos	light: full · solid: reduced	clara: completos · intensa: reducidos
+3d.legendaPrevalencia	prevalência dos atributos, recorte da parte 4	feature prevalence, excerpt from part 4	prevalencia de los atributos, recorte de la parte 4
