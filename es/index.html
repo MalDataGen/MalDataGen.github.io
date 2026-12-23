@@ -27,8 +27,8 @@
         <a class="topo__marca" href="#inicio"><img src="../assets/favicon.svg" width="26" height="26" alt="">Angelo Nogueira</a>
         <ul class="topo__links">
           <li><a href="#problema">Problema</a></li>
+          <li><a href="#trajetoria">Línea de tiempo</a></li>
           <li><a href="#video">Video</a></li>
-          <li><a href="#trajetoria">Hitos</a></li>
           <li><a href="#benchmark">Benchmark</a></li>
           <li><a href="#resultados">Resultados</a></li>
           <li><a href="#mapa">Mapa</a></li>
@@ -42,8 +42,6 @@
             <li><a href="../en/" hreflang="en" lang="en" title="English">EN</a></li>
             <li><a href="./" hreflang="es" lang="es" aria-current="true" title="Español">ES</a></li>
           </ul>
-          <a class="botao topo__github" href="https://github.com/SBSeg25/MalDataGen" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-</svg>GitHub</a>
         </div>
       </nav>
     </header>
@@ -56,7 +54,8 @@
           <p class="hero__lede">Los detectores de malware aprenden de datos escasos, desbalanceados, difíciles de compartir y que envejecen rápido. Esta maestría investigó si los modelos generativos profundos pueden producir datos tabulares que sustituyan a los reales en el entrenamiento, y cómo elegir el generador adecuado sin dejarse engañar por las métricas.</p>
           <p class="hero__autor"><strong>Angelo Gaspar Diniz Nogueira</strong> · Universidad Federal de Pampa (UNIPAMPA), Alegrete, RS</p>
           <ul class="acoes">
-            <li><a class="botao botao--principal" href="#resultados">Ver resultados</a></li>
+            <li><a class="botao botao--principal" href="#trajetoria">Ver la línea de tiempo</a></li>
+            <li><a class="botao" href="#resultados">Ver resultados</a></li>
             <li><a class="botao" href="#video">Ver el video</a></li>
             <li><a class="botao" href="../apresentacao/?lang=es">Presentación 3D</a></li>
             <li><a class="botao" href="https://github.com/SBSeg25/MalDataGen" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
@@ -98,7 +97,7 @@
             <div><dt>distancia de Hamming esperada entre una muestra real y una generada (entre dos reales: 11,74)</dt><dd id="leitura-distancia">11,74</dd></div>
             <div><dt>características raras que aparecen en las muestras generadas</dt><dd id="leitura-cobertura">29 de 36</dd></div>
           </dl>
-          <p class="demo__nota">La distancia disminuye cuando el generador deja de producir lo que es raro. En datos binarios dispersos, la distancia media de lo real a lo sintético premia justamente al generador menos diverso. En el artículo, el generador más cercano fue el más útil en solo 3 de los 8 datasets completos.</p>
+          <p class="demo__nota">La distancia disminuye cuando el generador deja de producir lo que es raro. En datos binarios dispersos, la distancia media de lo real a lo sintético premia justamente al generador menos diverso. En el benchmark, entre los tres generadores del framework, el más cercano según la distancia euclidiana fue el más útil en 3 de los 8 datasets completos y en ninguno de los 8 reducidos.</p>
           <noscript><p class="demo__nota">La demostración interactiva requiere JavaScript; el argumento completo está en la sección de resultados.</p></noscript>
         </aside>
       </section>
@@ -116,9 +115,629 @@
         </ul>
       </section>
 
+      <section class="faixa secao" id="trajetoria" aria-labelledby="trajetoria-titulo">
+        <p class="kicker">02 · Línea de tiempo</p>
+        <h2 id="trajetoria-titulo">Cada trabajo parte de lo que quedó abierto antes de él</h2>
+        <p class="secao__intro">Nueve trabajos encadenados llevan de la primera cGAN al benchmark. La línea gruesa pasa por los cuatro artículos de la tesis, y los ramales son los trabajos que los apoyaron. La etiqueta de cada conexión dice qué pasó de un trabajo a otro.</p>
+        <ul class="lt__legenda" aria-label="Leyenda de la línea de tiempo">
+          <li><span class="ponto" aria-hidden="true">1</span>Artículo de la tesis</li>
+          <li><span class="ponto ponto--apoio" aria-hidden="true"></span>Trabajo de apoyo</li>
+          <li><span class="estrela" aria-hidden="true">★</span>Trabajo premiado</li>
+        </ul>
+        <div class="lt" data-lt>
+          <nav class="rota" aria-label="Los nueve trabajos, por año">
+            <svg class="rota__linhas" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path class="elo elo--fora" data-para="ranking" d="M69 20.4H83.5"/>
+              <path class="elo" data-de="droidaugmentor" data-para="hiperparametros" d="M3.6 12.8C19.3 12.8 19.3 20.4 35 20.4"/>
+              <path class="elo" data-de="cgan" data-para="malsyngen" d="M24 12.8C29 12.8 29 4.8 34 4.8"/>
+              <path class="elo" data-de="cgan" data-para="hiperparametros" d="M24 12.8C29.5 12.8 29.5 20.4 35 20.4"/>
+              <path class="elo" data-de="malsyngen" data-para="metodologia" d="M34 4.8C42 4.8 42 12.8 50 12.8"/>
+              <path class="elo" data-de="malsyngen" data-para="maldatagen" d="M34 4.8C48.75 4.8 48.75 12.8 63.5 12.8"/>
+              <path class="elo" data-de="hiperparametros" data-para="metodologia" d="M35 20.4C42.5 20.4 42.5 12.8 50 12.8"/>
+              <path class="elo" data-de="maldatagen" data-para="supermetrica" d="M63.5 12.8C66.5 12.8 66.5 4.8 69.5 4.8"/>
+              <path class="elo" data-de="supermetrica" data-para="benchmark" d="M69.5 4.8C82.5 4.8 82.5 12.8 95.5 12.8"/>
+              <path class="elo" data-de="ranking" data-para="benchmark" d="M83.5 20.4C89.5 20.4 89.5 12.8 95.5 12.8"/>
+              <path class="elo elo--tronco" data-de="droidaugmentor" data-para="cgan" d="M3.6 12.8H24"/>
+              <path class="elo elo--tronco" data-de="cgan" data-para="metodologia" d="M24 12.8H50"/>
+              <path class="elo elo--tronco" data-de="metodologia" data-para="maldatagen" d="M50 12.8H63.5"/>
+              <path class="elo elo--tronco" data-de="maldatagen" data-para="benchmark" d="M63.5 12.8H95.5"/>
+            </svg>
+            <span class="elo__rotulo elo__rotulo--fora" aria-hidden="true" data-para="ranking" style="--x: 69%; --y: 20.4rem">SigAPI AutoCraft</span>
+            <span class="elo__rotulo" aria-hidden="true" data-de="droidaugmentor" data-para="hiperparametros" style="--x: 17.4%; --y: 15.7rem">la herramienta</span>
+            <span class="elo__rotulo" aria-hidden="true" data-de="cgan" data-para="malsyngen" style="--x: 29%; --y: 8.8rem">la cGAN</span>
+            <span class="elo__rotulo" aria-hidden="true" data-de="cgan" data-para="hiperparametros" style="--x: 30%; --y: 17.28rem">el ajuste manual</span>
+            <span class="elo__rotulo" aria-hidden="true" data-de="malsyngen" data-para="metodologia" style="--x: 43.47%; --y: 10.21rem">las dos direcciones</span>
+            <span class="elo__rotulo" aria-hidden="true" data-de="malsyngen" data-para="maldatagen" style="--x: 47.42%; --y: 8.08rem">la hoja de ruta</span>
+            <span class="elo__rotulo" aria-hidden="true" data-de="hiperparametros" data-para="metodologia" style="--x: 42.5%; --y: 16.6rem">el costo</span>
+            <span class="elo__rotulo" aria-hidden="true" data-de="maldatagen" data-para="supermetrica" style="--x: 66.5%; --y: 8.8rem">los generadores</span>
+            <span class="elo__rotulo" aria-hidden="true" data-de="supermetrica" data-para="benchmark" style="--x: 80.93%; --y: 7.85rem">la duda</span>
+            <span class="elo__rotulo" aria-hidden="true" data-de="ranking" data-para="benchmark" style="--x: 89.5%; --y: 16.6rem">las versiones reducidas</span>
+            <span class="elo__rotulo elo__rotulo--tronco" aria-hidden="true" data-de="droidaugmentor" data-para="cgan" style="--x: 13.8%; --y: 12.8rem">la idea</span>
+            <span class="elo__rotulo elo__rotulo--tronco" aria-hidden="true" data-de="cgan" data-para="metodologia" style="--x: 37%; --y: 12.8rem">la viabilidad</span>
+            <span class="elo__rotulo elo__rotulo--tronco" aria-hidden="true" data-de="metodologia" data-para="maldatagen" style="--x: 56.75%; --y: 12.8rem">el método</span>
+            <span class="elo__rotulo elo__rotulo--tronco" aria-hidden="true" data-de="maldatagen" data-para="benchmark" style="--x: 79.5%; --y: 12.8rem">la plataforma</span>
+            <ol class="rota__anos">
+              <li class="ano" style="--de: 0%; --largura: 14%">
+                <p class="ano__cabeca"><strong>2023</strong> <span>¿Se puede generar malware sintético?</span></p>
+                <ol>
+                  <li><a class="parada parada--acima parada--dir parada--curto" href="#trabalho-droidaugmentor" data-parada="droidaugmentor" style="--x: 3.6%; --y: 12.8rem"><span class="ponto ponto--apoio" aria-hidden="true"></span><span class="parada__texto"><strong>DroidAugmentor</strong> <span class="parada__frase">la idea de generar malware por clase</span></span></a></li>
+                </ol>
+              </li>
+              <li class="ano" style="--de: 14%; --largura: 29%">
+                <p class="ano__cabeca"><strong>2024</strong> <span>¿Funciona, y a qué costo?</span></p>
+                <ol>
+                  <li><a class="parada parada--acima parada--esq parada--curto" href="#trabalho-cgan" data-parada="cgan" style="--x: 24%; --y: 12.8rem"><span class="ponto" aria-hidden="true">1</span><span class="parada__texto"><span class="sr">Artículo 1: </span><strong>cGAN tabular<span class="estrela" aria-hidden="true">★</span><span class="sr"> (premiado)</span></strong> <span class="parada__frase">la viabilidad, en cuatro datasets</span></span></a></li>
+                  <li><a class="parada parada--acima" href="#trabalho-malsyngen" data-parada="malsyngen" style="--x: 34%; --y: 4.8rem"><span class="ponto ponto--apoio" aria-hidden="true"></span><span class="parada__texto"><strong>MalSynGen<span class="estrela" aria-hidden="true">★</span><span class="sr"> (premiado)</span></strong> <span class="parada__frase">la evaluación en las dos direcciones</span></span></a></li>
+                  <li><a class="parada parada--abaixo" href="#trabalho-hiperparametros" data-parada="hiperparametros" style="--x: 35%; --y: 20.4rem"><span class="ponto ponto--apoio" aria-hidden="true"></span><span class="parada__texto"><strong>Hiperparámetros<span class="estrela" aria-hidden="true">★</span><span class="sr"> (premiado)</span></strong> <span class="parada__frase">el peso y el costo del ajuste</span></span></a></li>
+                </ol>
+              </li>
+              <li class="ano" style="--de: 43%; --largura: 33%">
+                <p class="ano__cabeca"><strong>2025</strong> <span>¿Vale para otros datos y modelos?</span></p>
+                <ol>
+                  <li><a class="parada parada--abaixo parada--dir parada--curto" href="#trabalho-metodologia" data-parada="metodologia" style="--x: 50%; --y: 12.8rem"><span class="ponto" aria-hidden="true">2</span><span class="parada__texto"><span class="sr">Artículo 2: </span><strong>Metodología</strong> <span class="parada__frase">MalSynGen en seis datasets</span></span></a></li>
+                  <li><a class="parada parada--abaixo parada--dir parada--medio" href="#trabalho-maldatagen" data-parada="maldatagen" style="--x: 63.5%; --y: 12.8rem"><span class="ponto" aria-hidden="true">3</span><span class="parada__texto"><span class="sr">Artículo 3: </span><strong>MalDataGen<span class="estrela" aria-hidden="true">★</span><span class="sr"> (premiado)</span></strong> <span class="parada__frase">la misma vara para diez generadores</span></span></a></li>
+                  <li><a class="parada parada--acima parada--medio" href="#trabalho-supermetrica" data-parada="supermetrica" style="--x: 69.5%; --y: 4.8rem"><span class="ponto ponto--apoio" aria-hidden="true"></span><span class="parada__texto"><strong>Supermétrica</strong> <span class="parada__frase">la duda sobre la fidelidad</span></span></a></li>
+                </ol>
+              </li>
+              <li class="ano" style="--de: 76%; --largura: 24%">
+                <p class="ano__cabeca"><strong>2026</strong> <span>¿Cómo reconocer el mejor generador?</span></p>
+                <ol>
+                  <li><a class="parada parada--abaixo" href="#trabalho-ranking" data-parada="ranking" style="--x: 83.5%; --y: 20.4rem"><span class="ponto ponto--apoio" aria-hidden="true"></span><span class="parada__texto"><strong>Statistical Ranking</strong> <span class="parada__frase">las versiones con menos columnas</span></span></a></li>
+                  <li><a class="parada parada--acima parada--esq parada--curto" href="#trabalho-benchmark" data-parada="benchmark" style="--x: 95.5%; --y: 12.8rem"><span class="ponto" aria-hidden="true">4</span><span class="parada__texto"><span class="sr">Artículo 4: </span><strong>Benchmark</strong> <span class="parada__frase">qué generador es más útil, y cómo saberlo</span></span></a></li>
+                </ol>
+              </li>
+            </ol>
+          </nav>
+          <div class="lt__passos" role="group" aria-label="Recorrer la línea de tiempo">
+            <button type="button" class="botao" data-passo="-1">Anterior</button>
+            <span class="lt__contagem" aria-live="polite"></span>
+            <button type="button" class="botao" data-passo="1">Siguiente</button>
+          </div>
+          <ol class="cadeia">
+            <li class="cadeia__ano">
+              <p class="cadeia__cabeca"><strong>2023</strong> <span>¿Se puede generar malware sintético?</span></p>
+              <ol>
+                <li class="trabalho trabalho--apoio" data-trabalho="droidaugmentor">
+                  <details>
+                    <summary><span class="ponto ponto--apoio" aria-hidden="true"></span><strong>DroidAugmentor</strong> <span class="trabalho__frase">la idea de generar malware por clase</span></summary>
+                    <article class="painel" id="trabalho-droidaugmentor" aria-labelledby="trabalho-droidaugmentor-titulo">
+                      <div class="painel__recebeu">
+                        <h4>Recibió</h4>
+                        <p>Es el punto de partida de la línea.</p>
+                      </div>
+                      <div class="painel__centro">
+                        <p class="painel__rotulo">2023, trabajo de apoyo</p>
+                        <h3 id="trabalho-droidaugmentor-titulo" tabindex="-1">DroidAugmentor: la idea de generar malware por clase</h3>
+                        <p class="painel__meta">SBSeg 2023, Salón de Herramientas. Artículo de Casola, Paim, Mansilha y Kreutz; Angelo contribuyó con el código.</p>
+                        <dl class="passos">
+                          <div>
+                            <dt class="tipo tipo--desafio">Problema</dt>
+                            <dd><strong class="passos__valor">≈ 200 días</strong> para etiquetar 50 mil aplicaciones en el plan gratuito de VirusTotal, y los generadores de la época eran de uso general. <span class="passos__porque">Sin datos etiquetados y actuales, el detector no reconoce el malware nuevo.</span></dd>
+                          </div>
+                          <div>
+                            <dt class="tipo tipo--desenvolvimento">Solución</dt>
+                            <dd><strong class="passos__valor">1 cGAN</strong> especializada en malware Android: genera muestras ya etiquetadas, benignas o maliciosas.</dd>
+                          </div>
+                          <div>
+                            <dt class="tipo tipo--resultado">Resultado</dt>
+                            <dd><strong class="passos__valor">1 dataset</strong> 12.126 muestras sintéticas para Drebin-215, evaluadas por similitud y por utilidad.</dd>
+                          </div>
+                        </dl>
+                        <p class="painel__aberto"><strong>Quedó abierto:</strong> Un solo dataset no basta para afirmar que la idea funciona.</p>
+                        <ul class="painel__links">
+                          <li><a href="#repo-droidaugmentor">Repositorio</a></li>
+                        </ul>
+                      </div>
+                      <div class="painel__passou">
+                        <h4>Entregó</h4>
+                        <ul class="trocas">
+                          <li class="trocas__tronco"><b>la idea</b> <a href="#trabalho-cgan"><span class="ponto" aria-hidden="true">1</span>cGAN tabular</a></li>
+                          <li><b>la herramienta</b> <a href="#trabalho-hiperparametros"><span class="ponto ponto--apoio" aria-hidden="true"></span>Hiperparámetros</a></li>
+                        </ul>
+                      </div>
+                    </article>
+                  </details>
+                </li>
+              </ol>
+            </li>
+            <li class="cadeia__ano">
+              <p class="cadeia__cabeca"><strong>2024</strong> <span>¿Funciona, y a qué costo?</span></p>
+              <ol>
+                <li class="trabalho trabalho--artigo" data-trabalho="cgan">
+                  <ul class="trabalho__chega">
+                    <li><b>la idea</b>, de DroidAugmentor</li>
+                  </ul>
+                  <details>
+                    <summary><span class="ponto" aria-hidden="true">1</span><span class="sr">Artículo 1: </span><strong>cGAN tabular<span class="estrela" aria-hidden="true">★</span><span class="sr"> (premiado)</span></strong> <span class="trabalho__frase">la viabilidad, en cuatro datasets</span></summary>
+                    <article class="painel" id="trabalho-cgan" aria-labelledby="trabalho-cgan-titulo">
+                      <div class="painel__recebeu">
+                        <h4>Recibió</h4>
+                        <ul class="trocas">
+                          <li class="trocas__tronco"><b>la idea</b> <a href="#trabalho-droidaugmentor"><span class="ponto ponto--apoio" aria-hidden="true"></span>DroidAugmentor</a></li>
+                        </ul>
+                      </div>
+                      <div class="painel__centro">
+                        <p class="painel__rotulo">2024, artículo 1</p>
+                        <h3 id="trabalho-cgan-titulo" tabindex="-1">cGAN para datos tabulares: la prueba de viabilidad</h3>
+                        <p class="painel__meta">SBSeg 2024, sesión principal. Angelo es el primer autor.</p>
+                        <p class="painel__premio">Mención honorífica</p>
+                        <dl class="passos">
+                          <div>
+                            <dt class="tipo tipo--desafio">Problema</dt>
+                            <dd><strong class="passos__valor">1 dataset</strong> era todo lo que DroidAugmentor había probado, y las GAN nacieron para imágenes, no para tablas. <span class="passos__porque">Sin prueba de viabilidad, nada garantiza que el dato sintético le enseñe algo al detector.</span></dd>
+                          </div>
+                          <div>
+                            <dt class="tipo tipo--desenvolvimento">Solución</dt>
+                            <dd><strong class="passos__valor">4 datasets</strong> cGAN propia para tablas, con validación cruzada, 4 clasificadores y prueba estadística.</dd>
+                          </div>
+                          <div>
+                            <dt class="tipo tipo--resultado">Resultado</dt>
+                            <dd><strong class="passos__valor">p &gt; 0,05</strong> en promedio, en los 4 datasets: sin diferencia significativa entre entrenar con datos reales y con sintéticos.</dd>
+                          </div>
+                        </dl>
+                        <p class="painel__aberto"><strong>Quedó abierto:</strong> El ajuste es manual, rehecho para cada dataset, y la utilidad solo se midió en una dirección.</p>
+                        <div class="painel__questao">
+                          <p><strong>Pregunta 1 de la tesis.</strong> ¿Es viable usar una cGAN para ampliar datasets tabulares de malware Android con datos fieles y útiles, y qué lo limita?</p>
+                          <p>Sí. El límite es el ajuste de los hiperparámetros, rehecho para cada dataset.</p>
+                        </div>
+                        <ul class="painel__links">
+                          <li><a href="#pub-sbseg24">Publicación (SBSeg 2024)</a></li>
+                          <li><a href="#repo-malsyngen-sf">Repositorio</a></li>
+                        </ul>
+                      </div>
+                      <div class="painel__passou">
+                        <h4>Entregó</h4>
+                        <ul class="trocas">
+                          <li class="trocas__tronco"><b>la viabilidad</b> <a href="#trabalho-metodologia"><span class="ponto" aria-hidden="true">2</span>Metodología</a></li>
+                          <li><b>la cGAN</b> <a href="#trabalho-malsyngen"><span class="ponto ponto--apoio" aria-hidden="true"></span>MalSynGen</a></li>
+                          <li><b>el ajuste manual</b> <a href="#trabalho-hiperparametros"><span class="ponto ponto--apoio" aria-hidden="true"></span>Hiperparámetros</a></li>
+                        </ul>
+                      </div>
+                    </article>
+                  </details>
+                </li>
+                <li class="trabalho trabalho--apoio trabalho--ramo" data-trabalho="malsyngen">
+                  <ul class="trabalho__chega">
+                    <li><b>la cGAN</b>, de cGAN tabular</li>
+                  </ul>
+                  <details>
+                    <summary><span class="ponto ponto--apoio" aria-hidden="true"></span><strong>MalSynGen<span class="estrela" aria-hidden="true">★</span><span class="sr"> (premiado)</span></strong> <span class="trabalho__frase">la evaluación en las dos direcciones</span></summary>
+                    <article class="painel" id="trabalho-malsyngen" aria-labelledby="trabalho-malsyngen-titulo">
+                      <div class="painel__recebeu">
+                        <h4>Recibió</h4>
+                        <ul class="trocas">
+                          <li><b>la cGAN</b> <a href="#trabalho-cgan"><span class="ponto" aria-hidden="true">1</span>cGAN tabular</a></li>
+                        </ul>
+                      </div>
+                      <div class="painel__centro">
+                        <p class="painel__rotulo">2024, trabajo de apoyo</p>
+                        <h3 id="trabalho-malsyngen-titulo" tabindex="-1">MalSynGen: evaluar los datos en las dos direcciones</h3>
+                        <p class="painel__meta">SBSeg 2024, Salón de Herramientas. Angelo es el primer autor.</p>
+                        <p class="painel__premio">Artefacto destacado</p>
+                        <dl class="passos">
+                          <div>
+                            <dt class="tipo tipo--desafio">Problema</dt>
+                            <dd><strong class="passos__valor">0 de 9</strong> soluciones analizadas hacían validación cruzada de los datos generados, y la mayoría medía solo la utilidad. <span class="passos__porque">Una sola dirección no revela si la muestra generada es plausible.</span></dd>
+                          </div>
+                          <div>
+                            <dt class="tipo tipo--desenvolvimento">Solución</dt>
+                            <dd><strong class="passos__valor">2 direcciones</strong> <span class="sem-quebra">TS–TR</span> entrena en lo sintético y prueba en lo real; <span class="sem-quebra">TR–TS</span> hace lo inverso. Todo en una herramienta pública.</dd>
+                          </div>
+                          <div>
+                            <dt class="tipo tipo--resultado">Resultado</dt>
+                            <dd><strong class="passos__valor">12 de 12</strong> combinaciones de clasificador y dataset sin diferencia significativa entre las direcciones, en el promedio de las métricas.</dd>
+                          </div>
+                        </dl>
+                        <p class="painel__aberto"><strong>Quedó abierto:</strong> La base de prueba son dos variantes de un solo dataset, y la cGAN es la única familia de generadores.</p>
+                        <ul class="painel__links">
+                          <li><a href="#pub-malsyngen24">Publicación (SBSeg 2024)</a></li>
+                          <li><a href="#repo-malsyngen-sf">Repositorio</a></li>
+                        </ul>
+                      </div>
+                      <div class="painel__passou">
+                        <h4>Entregó</h4>
+                        <ul class="trocas">
+                          <li><b>las dos direcciones</b> <a href="#trabalho-metodologia"><span class="ponto" aria-hidden="true">2</span>Metodología</a></li>
+                          <li><b>la hoja de ruta</b> <a href="#trabalho-maldatagen"><span class="ponto" aria-hidden="true">3</span>MalDataGen</a></li>
+                        </ul>
+                      </div>
+                    </article>
+                  </details>
+                </li>
+                <li class="trabalho trabalho--apoio trabalho--ramo" data-trabalho="hiperparametros">
+                  <ul class="trabalho__chega">
+                    <li><b>la herramienta</b>, de DroidAugmentor</li>
+                    <li><b>el ajuste manual</b>, de cGAN tabular</li>
+                  </ul>
+                  <details>
+                    <summary><span class="ponto ponto--apoio" aria-hidden="true"></span><strong>Hiperparámetros<span class="estrela" aria-hidden="true">★</span><span class="sr"> (premiado)</span></strong> <span class="trabalho__frase">el peso y el costo del ajuste</span></summary>
+                    <article class="painel" id="trabalho-hiperparametros" aria-labelledby="trabalho-hiperparametros-titulo">
+                      <div class="painel__recebeu">
+                        <h4>Recibió</h4>
+                        <ul class="trocas">
+                          <li><b>la herramienta</b> <a href="#trabalho-droidaugmentor"><span class="ponto ponto--apoio" aria-hidden="true"></span>DroidAugmentor</a></li>
+                          <li><b>el ajuste manual</b> <a href="#trabalho-cgan"><span class="ponto" aria-hidden="true">1</span>cGAN tabular</a></li>
+                        </ul>
+                      </div>
+                      <div class="painel__centro">
+                        <p class="painel__rotulo">2024, trabajo de apoyo</p>
+                        <h3 id="trabalho-hiperparametros-titulo" tabindex="-1">Hiperparámetros: cuánto pesa y cuánto cuesta el ajuste</h3>
+                        <p class="painel__meta">WRSeg 2024, en el ERRC. Angelo es el primer autor.</p>
+                        <p class="painel__premio">Mejor artículo</p>
+                        <dl class="passos">
+                          <div>
+                            <dt class="tipo tipo--desafio">Problema</dt>
+                            <dd><strong class="passos__valor">≈ 4 horas</strong> en una sola ejecución de ejemplo, y el ajuste se rehacía a mano para cada dataset. <span class="passos__porque">Las GAN son muy sensibles, y un mal ajuste parece un defecto del modelo.</span></dd>
+                          </div>
+                          <div>
+                            <dt class="tipo tipo--desenvolvimento">Solución</dt>
+                            <dd><strong class="passos__valor">10 datasets</strong> en un estudio sistemático de dropout, capas y épocas, que midió también CPU y memoria.</dd>
+                          </div>
+                          <div>
+                            <dt class="tipo tipo--resultado">Resultado</dt>
+                            <dd><strong class="passos__valor">0,29 → 0,82</strong> de F1 en Adroit: la misma cGAN, con otra configuración.</dd>
+                          </div>
+                        </dl>
+                        <p class="painel__aberto"><strong>Quedó abierto:</strong> La búsqueda de la mejor configuración sigue siendo manual.</p>
+                        <ul class="painel__links">
+                          <li><a href="#pub-hp24">Publicación (WRSeg 2024)</a></li>
+                          <li><a href="#repo-wrseg24">Repositorio</a></li>
+                        </ul>
+                      </div>
+                      <div class="painel__passou">
+                        <h4>Entregó</h4>
+                        <ul class="trocas">
+                          <li><b>el costo</b> <a href="#trabalho-metodologia"><span class="ponto" aria-hidden="true">2</span>Metodología</a></li>
+                        </ul>
+                      </div>
+                    </article>
+                  </details>
+                </li>
+              </ol>
+            </li>
+            <li class="cadeia__ano">
+              <p class="cadeia__cabeca"><strong>2025</strong> <span>¿Vale para otros datos y modelos?</span></p>
+              <ol>
+                <li class="trabalho trabalho--artigo" data-trabalho="metodologia">
+                  <ul class="trabalho__chega">
+                    <li><b>la viabilidad</b>, de cGAN tabular</li>
+                    <li><b>las dos direcciones</b>, de MalSynGen</li>
+                    <li><b>el costo</b>, de Hiperparámetros</li>
+                  </ul>
+                  <details>
+                    <summary><span class="ponto" aria-hidden="true">2</span><span class="sr">Artículo 2: </span><strong>Metodología</strong> <span class="trabalho__frase">MalSynGen en seis datasets</span></summary>
+                    <article class="painel" id="trabalho-metodologia" aria-labelledby="trabalho-metodologia-titulo">
+                      <div class="painel__recebeu">
+                        <h4>Recibió</h4>
+                        <ul class="trocas">
+                          <li class="trocas__tronco"><b>la viabilidad</b> <a href="#trabalho-cgan"><span class="ponto" aria-hidden="true">1</span>cGAN tabular</a></li>
+                          <li><b>las dos direcciones</b> <a href="#trabalho-malsyngen"><span class="ponto ponto--apoio" aria-hidden="true"></span>MalSynGen</a></li>
+                          <li><b>el costo</b> <a href="#trabalho-hiperparametros"><span class="ponto ponto--apoio" aria-hidden="true"></span>Hiperparámetros</a></li>
+                        </ul>
+                      </div>
+                      <div class="painel__centro">
+                        <p class="painel__rotulo">2025, artículo 2</p>
+                        <h3 id="trabalho-metodologia-titulo" tabindex="-1">MalSynGen se vuelve metodología: de uno a seis datasets</h3>
+                        <p class="painel__meta">Journal of the Brazilian Computer Society, elaborado en 2025 y publicado en 2026. Angelo es el primer autor.</p>
+                        <dl class="passos">
+                          <div>
+                            <dt class="tipo tipo--desafio">Problema</dt>
+                            <dd><strong class="passos__valor">2 variantes</strong> de un solo dataset, KronoDroid, eran toda la base de prueba del protocolo de dos direcciones. <span class="passos__porque">Con una base tan estrecha, no se puede afirmar que el método funciona en general.</span></dd>
+                          </div>
+                          <div>
+                            <dt class="tipo tipo--desenvolvimento">Solución</dt>
+                            <dd><strong class="passos__valor">6 datasets</strong> en una metodología documentada: fidelidad, utilidad y costo, con la CTGAN como comparación en dos de ellos.</dd>
+                          </div>
+                          <div>
+                            <dt class="tipo tipo--resultado">Resultado</dt>
+                            <dd><strong class="passos__valor">5 de 6</strong> datasets con métricas de 0,75 a 0,98. En el sexto, hasta 0,61: ¿falla del generador o de los datos?</dd>
+                          </div>
+                        </dl>
+                        <p class="painel__aberto"><strong>Quedó abierto:</strong> Solo se evaluó una familia de generadores y, sin una referencia real, no se puede separar el generador malo del dataset difícil.</p>
+                        <div class="painel__questao">
+                          <p><strong>Pregunta 2 de la tesis.</strong> ¿La metodología de generación y evaluación funciona en otros datasets, y con qué costo computacional?</p>
+                          <p>Sí. Se verificó en seis datasets, en las dos direcciones, con el costo en CPU y memoria medido.</p>
+                        </div>
+                        <ul class="painel__links">
+                          <li><a href="#pub-jbcs26">Publicación (JBCS)</a></li>
+                          <li><a href="#repo-malsyngen">Repositorio</a></li>
+                        </ul>
+                      </div>
+                      <div class="painel__passou">
+                        <h4>Entregó</h4>
+                        <ul class="trocas">
+                          <li class="trocas__tronco"><b>el método</b> <a href="#trabalho-maldatagen"><span class="ponto" aria-hidden="true">3</span>MalDataGen</a></li>
+                        </ul>
+                      </div>
+                    </article>
+                  </details>
+                </li>
+                <li class="trabalho trabalho--artigo" data-trabalho="maldatagen">
+                  <ul class="trabalho__chega">
+                    <li><b>el método</b>, de Metodología</li>
+                    <li><b>la hoja de ruta</b>, de MalSynGen</li>
+                  </ul>
+                  <details>
+                    <summary><span class="ponto" aria-hidden="true">3</span><span class="sr">Artículo 3: </span><strong>MalDataGen<span class="estrela" aria-hidden="true">★</span><span class="sr"> (premiado)</span></strong> <span class="trabalho__frase">la misma vara para diez generadores</span></summary>
+                    <article class="painel" id="trabalho-maldatagen" aria-labelledby="trabalho-maldatagen-titulo">
+                      <div class="painel__recebeu">
+                        <h4>Recibió</h4>
+                        <ul class="trocas">
+                          <li class="trocas__tronco"><b>el método</b> <a href="#trabalho-metodologia"><span class="ponto" aria-hidden="true">2</span>Metodología</a></li>
+                          <li><b>la hoja de ruta</b> <a href="#trabalho-malsyngen"><span class="ponto ponto--apoio" aria-hidden="true"></span>MalSynGen</a></li>
+                        </ul>
+                      </div>
+                      <div class="painel__centro">
+                        <p class="painel__rotulo">2025, artículo 3</p>
+                        <h3 id="trabalho-maldatagen-titulo" tabindex="-1">MalDataGen: la misma vara para todos los generadores</h3>
+                        <p class="painel__meta">SBSeg 2025, Salón de Herramientas. Autoría principal de Kayuã Paim; Angelo es el segundo autor.</p>
+                        <p class="painel__premio">Mejor herramienta</p>
+                        <dl class="passos">
+                          <div>
+                            <dt class="tipo tipo--desafio">Problema</dt>
+                            <dd><strong class="passos__valor">1 familia</strong> de generadores: MalSynGen solo tenía la cGAN, y las bibliotecas existentes eran poco flexibles. <span class="passos__porque">Sin un protocolo común, la diferencia puede venir de la herramienta, y no del generador.</span></dd>
+                          </div>
+                          <div>
+                            <dt class="tipo tipo--desenvolvimento">Solución</dt>
+                            <dd><strong class="passos__valor">10 generadores</strong> 7 propios y 3 del SDV, con 7 clasificadores y las dos direcciones, en un framework abierto.</dd>
+                          </div>
+                          <div>
+                            <dt class="tipo tipo--resultado">Resultado</dt>
+                            <dd><strong class="passos__valor">Empate</strong> en AndroCrawl: el TVAE, del SDV, igualó a la WGAN-GP, el mejor generador propio.</dd>
+                          </div>
+                        </dl>
+                        <p class="painel__aberto"><strong>Quedó abierto:</strong> La comparación usó un solo dataset, y la idea de que el más cercano a los datos reales es el más útil quedó sin probar.</p>
+                        <div class="painel__questao">
+                          <p><strong>Pregunta 3 de la tesis.</strong> ¿Cómo comparar familias de generadores bajo el mismo protocolo, en un framework abierto y reproducible?</p>
+                          <p>Con MalDataGen, abierto y modular, que aplica el mismo protocolo a diez generadores.</p>
+                        </div>
+                        <ul class="painel__links">
+                          <li><a href="#pub-maldatagen25">Publicación (SBSeg 2025)</a></li>
+                          <li><a href="#repo-maldatagen">Repositorio</a></li>
+                        </ul>
+                      </div>
+                      <div class="painel__passou">
+                        <h4>Entregó</h4>
+                        <ul class="trocas">
+                          <li class="trocas__tronco"><b>la plataforma</b> <a href="#trabalho-benchmark"><span class="ponto" aria-hidden="true">4</span>Benchmark</a></li>
+                          <li><b>los generadores</b> <a href="#trabalho-supermetrica"><span class="ponto ponto--apoio" aria-hidden="true"></span>Supermétrica</a></li>
+                        </ul>
+                      </div>
+                    </article>
+                  </details>
+                </li>
+                <li class="trabalho trabalho--apoio trabalho--ramo" data-trabalho="supermetrica">
+                  <ul class="trabalho__chega">
+                    <li><b>los generadores</b>, de MalDataGen</li>
+                  </ul>
+                  <details>
+                    <summary><span class="ponto ponto--apoio" aria-hidden="true"></span><strong>Supermétrica</strong> <span class="trabalho__frase">la duda sobre la fidelidad</span></summary>
+                    <article class="painel" id="trabalho-supermetrica" aria-labelledby="trabalho-supermetrica-titulo">
+                      <div class="painel__recebeu">
+                        <h4>Recibió</h4>
+                        <ul class="trocas">
+                          <li><b>los generadores</b> <a href="#trabalho-maldatagen"><span class="ponto" aria-hidden="true">3</span>MalDataGen</a></li>
+                        </ul>
+                      </div>
+                      <div class="painel__centro">
+                        <p class="painel__rotulo">2025, trabajo de apoyo</p>
+                        <h3 id="trabalho-supermetrica-titulo" tabindex="-1">Supermétrica: ¿la fidelidad señala el mejor generador?</h3>
+                        <p class="painel__meta">SBSeg 2025 y ERRC 2025. Autoría principal de Anna Luiza Gomes da Silva; Angelo es coautor.</p>
+                        <dl class="passos">
+                          <div>
+                            <dt class="tipo tipo--desafio">Problema</dt>
+                            <dd><strong class="passos__valor">65 métricas</strong> de fidelidad encontradas en la literatura, usadas sin estándar y sin consenso. <span class="passos__porque">Si la métrica engaña, se elige el generador equivocado y se entrena un detector peor.</span></dd>
+                          </div>
+                          <div>
+                            <dt class="tipo tipo--desenvolvimento">Solución</dt>
+                            <dd><strong class="passos__valor">8 en 1</strong> ocho métricas, de cuatro dimensiones, combinadas con pesos ajustados a la utilidad.</dd>
+                          </div>
+                          <div>
+                            <dt class="tipo tipo--resultado">Resultado</dt>
+                            <dd><strong class="passos__valor">3×</strong> más estable que la similitud del coseno. En cambio, una métrica aislada a veces acompaña la utilidad y a veces la contradice.</dd>
+                          </div>
+                        </dl>
+                        <p class="painel__aberto"><strong>Quedó abierto:</strong> Falta explicar por qué la fidelidad y la utilidad divergen.</p>
+                        <ul class="painel__links">
+                          <li><a href="#pub-supermetrica25">Publicación (SBSeg 2025)</a></li>
+                          <li><a href="#pub-supermetric25">Publicación (ERRC 2025)</a></li>
+                        </ul>
+                      </div>
+                      <div class="painel__passou">
+                        <h4>Entregó</h4>
+                        <ul class="trocas">
+                          <li><b>la duda</b> <a href="#trabalho-benchmark"><span class="ponto" aria-hidden="true">4</span>Benchmark</a></li>
+                        </ul>
+                      </div>
+                    </article>
+                  </details>
+                </li>
+              </ol>
+            </li>
+            <li class="cadeia__ano">
+              <p class="cadeia__cabeca"><strong>2026</strong> <span>¿Cómo reconocer el mejor generador?</span></p>
+              <ol>
+                <li class="trabalho trabalho--apoio trabalho--ramo" data-trabalho="ranking">
+                  <ul class="trabalho__chega">
+                    <li><b>la selección de características</b>, de SigAPI AutoCraft</li>
+                  </ul>
+                  <details>
+                    <summary><span class="ponto ponto--apoio" aria-hidden="true"></span><strong>Statistical Ranking</strong> <span class="trabalho__frase">las versiones con menos columnas</span></summary>
+                    <article class="painel" id="trabalho-ranking" aria-labelledby="trabalho-ranking-titulo">
+                      <div class="painel__recebeu">
+                        <h4>Recibió</h4>
+                        <p>La selección de características, frente abierto en 2024 por <a href="#pub-sigapi24">SigAPI AutoCraft</a>.</p>
+                      </div>
+                      <div class="painel__centro">
+                        <p class="painel__rotulo">2026, trabajo de apoyo</p>
+                        <h3 id="trabalho-ranking-titulo" tabindex="-1">Statistical Ranking: qué cambia con menos columnas</h3>
+                        <p class="painel__meta">SBSeg 2026. Autoría principal de Anna Luiza Gomes da Silva; Angelo es coautor.</p>
+                        <dl class="passos">
+                          <div>
+                            <dt class="tipo tipo--desafio">Problema</dt>
+                            <dd><strong class="passos__valor">Hasta 5×</strong> más tiempo de entrenamiento por culpa de miles de características poco informativas. <span class="passos__porque">La selección es una práctica común, y el mejor generador puede cambiar después de ella.</span></dd>
+                          </div>
+                          <div>
+                            <dt class="tipo tipo--desenvolvimento">Solución</dt>
+                            <dd><strong class="passos__valor">2 de 3 votos</strong> queda la característica que al menos dos criterios eligen: χ², información mutua y Random Forest.</dd>
+                          </div>
+                          <div>
+                            <dt class="tipo tipo--resultado">Resultado</dt>
+                            <dd><strong class="passos__valor">≥ 89,8%</strong> de las características eliminadas en 11 datasets, con una caída mediana de 0,04 en la exhaustividad.</dd>
+                          </div>
+                        </dl>
+                        <p class="painel__aberto"><strong>Quedó abierto:</strong> Con menos columnas, ¿el mejor generador sigue siendo el mismo?</p>
+                        <ul class="painel__links">
+                          <li><a href="#pub-statrank26">Publicación (SBSeg 2026)</a></li>
+                          <li><a href="#repo-mh30plus">Repositorio</a></li>
+                        </ul>
+                      </div>
+                      <div class="painel__passou">
+                        <h4>Entregó</h4>
+                        <ul class="trocas">
+                          <li><b>las versiones reducidas</b> <a href="#trabalho-benchmark"><span class="ponto" aria-hidden="true">4</span>Benchmark</a></li>
+                        </ul>
+                      </div>
+                    </article>
+                  </details>
+                </li>
+                <li class="trabalho trabalho--artigo" data-trabalho="benchmark">
+                  <ul class="trabalho__chega">
+                    <li><b>la plataforma</b>, de MalDataGen</li>
+                    <li><b>la duda</b>, de Supermétrica</li>
+                    <li><b>las versiones reducidas</b>, de Statistical Ranking</li>
+                  </ul>
+                  <details>
+                    <summary><span class="ponto" aria-hidden="true">4</span><span class="sr">Artículo 4: </span><strong>Benchmark</strong> <span class="trabalho__frase">qué generador es más útil, y cómo saberlo</span></summary>
+                    <article class="painel" id="trabalho-benchmark" aria-labelledby="trabalho-benchmark-titulo">
+                      <div class="painel__recebeu">
+                        <h4>Recibió</h4>
+                        <ul class="trocas">
+                          <li class="trocas__tronco"><b>la plataforma</b> <a href="#trabalho-maldatagen"><span class="ponto" aria-hidden="true">3</span>MalDataGen</a></li>
+                          <li><b>la duda</b> <a href="#trabalho-supermetrica"><span class="ponto ponto--apoio" aria-hidden="true"></span>Supermétrica</a></li>
+                          <li><b>las versiones reducidas</b> <a href="#trabalho-ranking"><span class="ponto ponto--apoio" aria-hidden="true"></span>Statistical Ranking</a></li>
+                        </ul>
+                      </div>
+                      <div class="painel__centro">
+                        <p class="painel__rotulo">2026, artículo 4</p>
+                        <h3 id="trabalho-benchmark-titulo" tabindex="-1">Benchmark: el resultado que reúne los ocho trabajos</h3>
+                        <p class="painel__meta">Manuscrito en preparación. Angelo es el primer autor.</p>
+                        <dl class="passos">
+                          <div>
+                            <dt class="tipo tipo--desafio">Problema</dt>
+                            <dd><strong class="passos__valor">¿Cuál elegir?</strong> No se sabía qué generador produce los datos más útiles, ni si la fidelidad lo identifica. <span class="passos__porque">Elegir por la apariencia de los datos puede dar un detector peor.</span></dd>
+                          </div>
+                          <div>
+                            <dt class="tipo tipo--desenvolvimento">Solución</dt>
+                            <dd><strong class="passos__valor">6 × 8 × 2</strong> 6 generadores, 8 datasets y 2 versiones, contra una referencia real del mismo tamaño (<span class="sem-quebra">TR–TR</span>).</dd>
+                          </div>
+                          <div>
+                            <dt class="tipo tipo--resultado">Resultado</dt>
+                            <dd><strong class="passos__valor">≈ 97%</strong> del F1 con datos reales, en el mejor generador. En 14 de 16 escenarios, la MMD lo señala; la distancia euclidiana, en ninguno.</dd>
+                          </div>
+                        </dl>
+                        <p class="painel__aberto"><strong>Quedó abierto:</strong> Mezclar datos reales y sintéticos en el entrenamiento, repetir los entrenamientos con varias semillas, ajustar CTGAN y TVAE, incluir TabDDPM y TabSyn y validar la MMD en otros datasets.</p>
+                        <div class="painel__questao">
+                          <p><strong>Pregunta 4 de la tesis.</strong> ¿Qué generador produce los datos más útiles para la detección, y las medidas de fidelidad logran identificarlo?</p>
+                          <p>En parte. Ningún generador propio domina, y el TVAE lidera. La MMD identifica el más útil; la distancia media, no.</p>
+                        </div>
+                        <p class="painel__reune">Reúne <a href="#pecas">una pieza de cada uno de los ocho trabajos</a>.</p>
+                        <ul class="painel__links">
+                          <li><a href="#benchmark">El estudio</a></li>
+                          <li><a href="#resultados">Los resultados</a></li>
+                        </ul>
+                      </div>
+                    </article>
+                  </details>
+                </li>
+              </ol>
+            </li>
+          </ol>
+        </div>
+
+        <h3 class="subtitulo">Siete trabajos complementarios se ocupan del uso, del ajuste y de los datos</h3>
+        <div class="ramos">
+          <div class="ramo cartao">
+            <h4>Uso y enseñanza</h4>
+            <ol class="ramo__lista">
+              <li>
+                <p class="ramo__nome"><span class="ramo__ano">2024</span> <a href="#pub-gui24">GUI4MalSynGen</a></p>
+                <p>Da una interfaz gráfica a la herramienta, que solo tenía línea de comandos, para quienes están aprendiendo.</p>
+                <p class="ramo__elo">Viene de <a href="#trabalho-malsyngen"><span class="ponto ponto--apoio" aria-hidden="true"></span>MalSynGen</a></p>
+              </li>
+              <li>
+                <p class="ramo__nome"><span class="ramo__ano">2024</span> <a href="#pub-cloud24">Cloud AutoDroid</a></p>
+                <p>Ejecuta la herramienta como servicio, en contenedores en la nube.</p>
+                <p class="ramo__elo">Viene de <a href="#trabalho-malsyngen"><span class="ponto ponto--apoio" aria-hidden="true"></span>MalSynGen</a></p>
+              </li>
+              <li>
+                <p class="ramo__nome"><span class="ramo__ano">2026</span> <a href="#pub-datalab26">Malware DataLab</a></p>
+                <p>Reúne las dos piezas en una plataforma de enseñanza: 76 participantes, el 84,6% con todas las tareas completadas y un NPS de cerca de 81.</p>
+                <p class="ramo__elo">Viene de <a href="#pub-gui24">GUI4MalSynGen</a> y <a href="#pub-cloud24">Cloud AutoDroid</a></p>
+              </li>
+            </ol>
+          </div>
+          <div class="ramo cartao">
+            <h4>Ajuste automático</h4>
+            <ol class="ramo__lista">
+              <li>
+                <p class="ramo__nome"><span class="ramo__ano">2025</span> <a href="#pub-tune3">Tune3</a><span class="estrela" aria-hidden="true">★</span><span class="sr"> (premiado)</span></p>
+                <p>Automatiza en tres fases la búsqueda que era manual, con entre un 34% y un 44% menos de tiempo que la búsqueda aleatoria.</p>
+                <p class="ramo__elo">Viene de <a href="#trabalho-hiperparametros"><span class="ponto ponto--apoio" aria-hidden="true"></span>Hiperparámetros</a></p>
+              </li>
+              <li>
+                <p class="ramo__nome"><span class="ramo__ano">2026</span> <a href="#pub-mhautoml26">MH-AutoML</a></p>
+                <p>AutoML interpretable para el detector, comparado con siete herramientas en nueve datasets, con las mismas pruebas de Friedman y Nemenyi.</p>
+                <p class="ramo__elo">Converge con <a href="#trabalho-benchmark"><span class="ponto" aria-hidden="true">4</span>Benchmark</a></p>
+              </li>
+            </ol>
+          </div>
+          <div class="ramo cartao">
+            <h4>Selección y balanceo</h4>
+            <ol class="ramo__lista">
+              <li>
+                <p class="ramo__nome"><span class="ramo__ano">2024</span> <a href="#pub-sigapi24">SigAPI AutoCraft</a></p>
+                <p>Selección de características que se generaliza en diez datasets: abre el frente retomado en 2026.</p>
+                <p class="ramo__elo">Lleva a <a href="#trabalho-ranking"><span class="ponto ponto--apoio" aria-hidden="true"></span>Statistical Ranking</a></p>
+              </li>
+              <li>
+                <p class="ramo__nome"><span class="ramo__ano">2026</span> <a href="#pub-balancing26">When Balancing Harms</a></p>
+                <p>Balancear las clases ayuda en 7 datasets y perjudica en 4. El benchmark mantiene la proporción original.</p>
+                <p class="ramo__elo">Converge con <a href="#trabalho-benchmark"><span class="ponto" aria-hidden="true">4</span>Benchmark</a></p>
+              </li>
+            </ol>
+          </div>
+        </div>
+        <p class="ramos__outros">Completan la producción cuatro trabajos sobre sistemas y seguridad, ligados a la formación de Angelo: <a href="#pub-dind24">Docker in Docker</a> y <a href="#pub-sscad24">CUDA DP</a>, en 2024, <a href="#pub-integrity25">Play Integrity API</a>, en 2025, y <a href="#pub-netsecbed26">NetSecBed</a>, en 2026.</p>
+
+        <details>
+          <summary>Ver los nueve trabajos en una tabla</summary>
+          <div class="rolagem cartao tabela-cartao">
+            <table class="nove">
+              <caption>Nueve problemas, nueve soluciones, nueve resultados. En negrita, los cuatro artículos de la tesis.</caption>
+              <thead>
+                <tr><th scope="col">Año</th><th scope="col">Trabajo</th><th scope="col">Partió de</th><th scope="col">Problema</th><th scope="col">Solución</th><th scope="col">Resultado</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2023</td><th scope="row">DroidAugmentor</th><td>punto de partida</td><td>≈ 200 días para etiquetar</td><td>generación por clase</td><td>12.126 muestras</td></tr>
+                <tr><td>2024</td><th scope="row"><b>1. cGAN tabular</b></th><td>DroidAugmentor</td><td>solo 1 dataset probado</td><td>cGAN en 4 datasets</td><td>p &gt; 0,05, en promedio</td></tr>
+                <tr><td>2024</td><th scope="row">MalSynGen</th><td>cGAN tabular</td><td>una sola dirección</td><td>dos direcciones</td><td>12 de 12 sin diferencia</td></tr>
+                <tr><td>2024</td><th scope="row">Hiperparámetros</th><td>DroidAugmentor y cGAN tabular</td><td>ajuste manual y caro</td><td>estudio en 10 datasets</td><td>F1 de 0,29 a 0,82</td></tr>
+                <tr><td>2025</td><th scope="row"><b>2. Metodología</b></th><td>cGAN tabular, MalSynGen y Hiperparámetros</td><td>base de prueba estrecha</td><td>6 datasets, con costo</td><td>≥ 0,75 en 5 de 6</td></tr>
+                <tr><td>2025</td><th scope="row"><b>3. MalDataGen</b></th><td>Metodología y MalSynGen</td><td>una sola familia</td><td>10 generadores, 1 vara</td><td>TVAE y WGAN-GP empatados</td></tr>
+                <tr><td>2025</td><th scope="row">Supermétrica</th><td>MalDataGen</td><td>65 métricas sin estándar</td><td>8 métricas en una</td><td>3× más estable</td></tr>
+                <tr><td>2026</td><th scope="row">Statistical Ranking</th><td>SigAPI AutoCraft</td><td>miles de columnas</td><td>voto de 3 criterios</td><td>≥ 89,8% eliminadas</td></tr>
+                <tr><td>2026</td><th scope="row"><b>4. Benchmark</b></th><td>MalDataGen, Supermétrica y Statistical Ranking</td><td>¿qué generador elegir?</td><td>16 escenarios, con <span class="sem-quebra">TR–TR</span></td><td>MMD acierta 14 de 16</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+
 
       <section class="faixa secao" id="video" aria-labelledby="video-titulo">
-        <p class="kicker">02 · Video y presentación</p>
+        <p class="kicker">03 · Video y presentación</p>
         <h2 id="video-titulo">MalDataGen en menos de tres minutos</h2>
         <p class="secao__intro">Una breve historia que presenta el problema, MalDataGen y los resultados del estudio. Audio en inglés, con subtítulos en portugués, inglés y español.</p>
         <div class="video-grade">
@@ -145,226 +764,68 @@
         </div>
       </section>
 
-      <section class="faixa secao" id="trajetoria" aria-labelledby="trajetoria-titulo">
-        <p class="kicker">03 · Trayectoria</p>
-        <h2 id="trajetoria-titulo">Tres años, de una herramienta a una pregunta de investigación</h2>
-        <p class="secao__intro">La trayectoria comienza con la colaboración en una cGAN para aumentar datasets, pasa por la construcción de herramientas y plataformas y termina en un estudio que cuestiona cómo el área evalúa los datos sintéticos. Cada hito registra lo que se trabó, lo que se construyó y lo que salió de ahí.</p>
-        <ul class="legenda-tipos" aria-label="Leyenda de los hitos">
-          <li class="tipo tipo--desafio">Desafío</li>
-          <li class="tipo tipo--desenvolvimento">Desarrollo</li>
-          <li class="tipo tipo--resultado">Resultado</li>
-        </ul>
-
-        <div class="tl" data-tl>
-          <div class="tl__barra">
-            <ol class="tl__trilho" aria-label="Hitos de la trayectoria">
-            <li class="tl__ano tl__ano--1">
-              <span class="tl__ano-rotulo">hasta 2023</span>
-              <ol>
-                <li><a class="tl__no" href="#marco-01" data-alvo="marco-01"><span class="tl__data">2022–23</span><span class="tl__nome">Primer contacto</span></a></li>
-              </ol>
-            </li>
-            <li class="tl__ano tl__ano--3">
-              <span class="tl__ano-rotulo">2024</span>
-              <ol>
-                <li><a class="tl__no" href="#marco-02" data-alvo="marco-02"><span class="tl__data">2024</span><span class="tl__nome">Maestría y DataLab</span></a></li>
-                <li><a class="tl__no" href="#marco-03" data-alvo="marco-03"><span class="tl__data">jul–sep</span><span class="tl__nome">MalSynGen<span class="tl__estrela" aria-hidden="true">★</span><span class="sr"> (premiado)</span></span></a></li>
-                <li><a class="tl__no" href="#marco-04" data-alvo="marco-04"><span class="tl__data">oct–nov</span><span class="tl__nome">Optimización<span class="tl__estrela" aria-hidden="true">★</span><span class="sr"> (premiado)</span></span></a></li>
-              </ol>
-            </li>
-            <li class="tl__ano tl__ano--3">
-              <span class="tl__ano-rotulo">2025</span>
-              <ol>
-                <li><a class="tl__no" href="#marco-05" data-alvo="marco-05"><span class="tl__data">2024–25</span><span class="tl__nome">Framework modular</span></a></li>
-                <li><a class="tl__no" href="#marco-06" data-alvo="marco-06"><span class="tl__data">sep</span><span class="tl__nome">MalDataGen<span class="tl__estrela" aria-hidden="true">★</span><span class="sr"> (premiado)</span></span></a></li>
-                <li><a class="tl__no" href="#marco-07" data-alvo="marco-07"><span class="tl__data">nov–dic</span><span class="tl__nome">Tune3 y arXiv<span class="tl__estrela" aria-hidden="true">★</span><span class="sr"> (premiado)</span></span></a></li>
-              </ol>
-            </li>
-            <li class="tl__ano tl__ano--4">
-              <span class="tl__ano-rotulo">2026</span>
-              <ol>
-                <li><a class="tl__no" href="#marco-08" data-alvo="marco-08"><span class="tl__data">1.er sem.</span><span class="tl__nome">Revistas</span></a></li>
-                <li><a class="tl__no" href="#marco-09" data-alvo="marco-09"><span class="tl__data">jun–sep</span><span class="tl__nome">Datos y plataforma</span></a></li>
-                <li><a class="tl__no" href="#marco-10" data-alvo="marco-10"><span class="tl__data">oct–dic</span><span class="tl__nome">Benchmark</span></a></li>
-                <li><a class="tl__no" href="#marco-11" data-alvo="marco-11"><span class="tl__data">2026</span><span class="tl__nome">Defensa</span></a></li>
-              </ol>
-            </li>
-            </ol>
-          </div>
-          <ol class="linha">
-          <li class="marco cartao" id="marco-01">
-              <div class="marco__cabeca">
-                <p class="marco__num">Hito 01 de 11</p>
-                <p class="marco__quando">2022 y 2023<small>grado</small></p>
-                <h3>Primer contacto con el aprendizaje profundo y el malware</h3>
-              </div>
-              <ul class="marco__itens">
-                <li><span class="tipo tipo--desenvolvimento"><span class="sr">Desarrollo:</span></span><span>Aún en el grado en Ciencia de la Computación (UNIPAMPA, 2018 a 2023), se incorpora al proyecto de la RNP sobre técnicas de aprendizaje profundo para redes y sistemas distribuidos.</span></li>
-                <li><span class="tipo tipo--desenvolvimento"><span class="sr">Desarrollo:</span></span><span>Contribuye a <a href="#repo-droidaugmentor">DroidAugmentor</a>, herramienta de entrenamiento y evaluación de cGANs del grupo, presentada en el SBSeg 2023.</span></li>
-                <li><span class="tipo tipo--desafio"><span class="sr">Desafío:</span></span><span>Los datos de malware son tabulares, binarios y dispersos. Las técnicas consolidadas de aumento de datos vienen de imágenes y texto y no se transfieren directamente.</span></li>
-              </ul>
-            </li>
-
-          <li class="marco cartao" id="marco-02">
-              <div class="marco__cabeca">
-                <p class="marco__num">Hito 02 de 11</p>
-                <p class="marco__quando">Primer semestre de 2024<small>inicio de la maestría</small></p>
-                <h3>La maestría y el GT Malware DataLab</h3>
-              </div>
-              <ul class="marco__itens">
-                <li><span class="tipo tipo--desenvolvimento"><span class="sr">Desarrollo:</span></span><span>Ingresa en la maestría en Ingeniería de Software de la UNIPAMPA y en el GT Malware DataLab de la RNP (2024 y 2025), plataforma de enseñanza y experimentación con datos sintéticos para los "Hackers do Bem".</span></li>
-                <li><span class="tipo tipo--resultado"><span class="sr">Resultado:</span></span><span>Coautoría en la evaluación de <a href="#pub-dind24">Docker in Docker para microservicios</a> (Euromicro PDP 2024), base de la infraestructura en contenedores que usaría la plataforma.</span></li>
-              </ul>
-            </li>
-
-          <li class="marco cartao" id="marco-03">
-              <div class="marco__cabeca">
-                <p class="marco__num">Hito 03 de 11</p>
-                <p class="marco__quando">Julio a septiembre de 2024<small>SBSeg 2024</small></p>
-                <h3>Nace MalSynGen</h3>
-                <span class="marco__premio">Mención honorífica y artefacto destacado en el SBSeg 2024</span>
-              </div>
-              <ul class="marco__itens">
-                <li><span class="tipo tipo--desafio"><span class="sr">Desafío:</span></span><span>La cGAN solo producía datos fieles y útiles después de una exploración empírica de hiperparámetros, hecha dataset por dataset.</span></li>
-                <li><span class="tipo tipo--desenvolvimento"><span class="sr">Desarrollo:</span></span><span>Crea <a href="#repo-malsyngen-sf">MalSynGen</a>, con cGAN propia, evaluación de fidelidad estadística y de utilidad en clasificadores (280 commits en el repositorio del artefacto).</span></li>
-                <li><span class="tipo tipo--resultado"><span class="sr">Resultado:</span></span><span><a href="#pub-sbseg24">Estudio de caso en la sesión principal</a> con cuatro datasets y <a href="#pub-malsyngen24">artículo de herramienta</a> en el Salón de Herramientas. Coautoría en <a href="#pub-sigapi24">SigAPI AutoCraft</a>.</span></li>
-              </ul>
-            </li>
-
-          <li class="marco cartao" id="marco-04">
-              <div class="marco__cabeca">
-                <p class="marco__num">Hito 04 de 11</p>
-                <p class="marco__quando">Octubre y noviembre de 2024<small>SSCAD, ERES y ERRC</small></p>
-                <h3>Hiperparámetros, costo y una interfaz para enseñar</h3>
-                <span class="marco__premio">Mejor artículo en el WRSeg 2024</span>
-              </div>
-              <ul class="marco__itens">
-                <li><span class="tipo tipo--desafio"><span class="sr">Desafío:</span></span><span>Ajustar una cGAN en diez datasets cuesta CPU, memoria y tiempo, y nadie sabía cuánto pesaba cada hiperparámetro en la calidad de los datos.</span></li>
-                <li><span class="tipo tipo--resultado"><span class="sr">Resultado:</span></span><span><a href="#pub-hp24">Estudio de optimización de hiperparámetros de DroidAugmentor</a> en 10 datasets, midiendo utilidad, similitud y consumo de recursos.</span></li>
-                <li><span class="tipo tipo--desenvolvimento"><span class="sr">Desarrollo:</span></span><span><a href="#pub-gui24">Interfaz gráfica de MalSynGen</a> y <a href="#pub-cloud24">Cloud AutoDroid</a>, el backend que ejecuta las herramientas de IA generativa como servicio. En paralelo, <a href="#pub-sscad24">desempeño y energía con CUDA DP</a> (SSCAD 2024).</span></li>
-              </ul>
-            </li>
-
-          <li class="marco cartao" id="marco-05">
-              <div class="marco__cabeca">
-                <p class="marco__num">Hito 05 de 11</p>
-                <p class="marco__quando">Fines de 2024 a mediados de 2025<small>de herramienta a framework</small></p>
-                <h3>Un framework modular: SynDataGen se convierte en MalDataGen</h3>
-              </div>
-              <ul class="marco__itens">
-                <li><span class="tipo tipo--desafio"><span class="sr">Desafío:</span></span><span>Una única cGAN no responde qué familia de modelos funciona mejor. Era necesario comparar arquitecturas bajo el mismo protocolo, incluso frente a bibliotecas consolidadas como SDV.</span></li>
-                <li><span class="tipo tipo--desenvolvimento"><span class="sr">Desarrollo:</span></span><span>Con Kayuã Paim, construye <a href="#repo-syntheticocean">SyntheticOcean</a> y después <a href="#repo-maldatagen">MalDataGen</a>: cGAN, WGAN-GP, autoencoder, VAE, VQ-VAE y difusión latente, evaluación TR–TS y TS–TR, siete clasificadores e interfaz con SDV.</span></li>
-              </ul>
-            </li>
-
-          <li class="marco cartao" id="marco-06">
-              <div class="marco__cabeca">
-                <p class="marco__num">Hito 06 de 11</p>
-                <p class="marco__quando">Septiembre de 2025<small>SBSeg 2025</small></p>
-                <h3>MalDataGen y el problema de las métricas</h3>
-                <span class="marco__premio">Mejor herramienta en el Salón de Herramientas del SBSeg 2025</span>
-              </div>
-              <ul class="marco__itens">
-                <li><span class="tipo tipo--resultado"><span class="sr">Resultado:</span></span><span><a href="#pub-maldatagen25">MalDataGen en el Salón de Herramientas</a>, con un desempeño superior al de SDV en la evaluación del artículo.</span></li>
-                <li><span class="tipo tipo--desafio"><span class="sr">Desafío:</span></span><span>Las métricas de fidelidad resultaban inestables y discrepaban entre sí.</span></li>
-                <li><span class="tipo tipo--resultado"><span class="sr">Resultado:</span></span><span><a href="#pub-supermetrica25">Supermétrica</a> que agrega ocho medidas en cuatro dimensiones, con una desviación estándar tres veces menor que la similitud del coseno.</span></li>
-              </ul>
-            </li>
-
-          <li class="marco cartao" id="marco-07">
-              <div class="marco__cabeca">
-                <p class="marco__num">Hito 07 de 11</p>
-                <p class="marco__quando">Noviembre y diciembre de 2025<small>ERRC/WRSeg 2025 y arXiv</small></p>
-                <h3>Costo de optimización y las primeras versiones abiertas</h3>
-                <span class="marco__premio">Mención honorífica en el WRSeg 2025</span>
-              </div>
-              <ul class="marco__itens">
-                <li><span class="tipo tipo--resultado"><span class="sr">Resultado:</span></span><span><a href="#pub-tune3">Tune3</a>, optimización multietapa que iguala o supera a Random Search con hasta un 44% menos de tiempo de búsqueda; <a href="#pub-supermetric25">supermétrica integrada en MalDataGen</a>; <a href="#pub-integrity25">evaluación de la Play Integrity API</a>.</span></li>
-                <li><span class="tipo tipo--desenvolvimento"><span class="sr">Desarrollo:</span></span><span>Versiones de los artículos de MalSynGen, de MalDataGen y de la supermétrica publicadas en arXiv.</span></li>
-              </ul>
-            </li>
-
-          <li class="marco cartao" id="marco-08">
-              <div class="marco__cabeca">
-                <p class="marco__num">Hito 08 de 11</p>
-                <p class="marco__quando">Primer semestre de 2026<small>revistas</small></p>
-                <h3>MalSynGen llega a una revista</h3>
-              </div>
-              <ul class="marco__itens">
-                <li><span class="tipo tipo--resultado"><span class="sr">Resultado:</span></span><span><a href="#pub-jbcs26">"Synthetic Data: AI's New Weapon Against Android Malware"</a> en el Journal of the Brazilian Computer Society, con la metodología completa de MalSynGen en seis datasets.</span></li>
-                <li><span class="tipo tipo--resultado"><span class="sr">Resultado:</span></span><span>Coautoría en dos artículos más en el JBCS: <a href="#pub-sigapi26">SigAPI AutoCraft</a> y <a href="#pub-mhautoml26">MH-AutoML</a>.</span></li>
-              </ul>
-            </li>
-
-          <li class="marco cartao" id="marco-09">
-              <div class="marco__cabeca">
-                <p class="marco__num">Hito 09 de 11</p>
-                <p class="marco__quando">Junio a septiembre de 2026<small>datos y plataforma</small></p>
-                <h3>Datasets reducidos y la plataforma evaluada por usuarios</h3>
-              </div>
-              <ul class="marco__itens">
-                <li><span class="tipo tipo--desenvolvimento"><span class="sr">Desarrollo:</span></span><span>Organiza <a href="#repo-mh30plus">datasets-mh30plus</a> (45 commits), con versiones de los datasets reducidas por selección de características, usadas en <a href="#pub-statrank26">Statistical Ranking</a> y en <a href="#pub-balancing26">"When Balancing Harms"</a> (SBSeg 2026).</span></li>
-                <li><span class="tipo tipo--resultado"><span class="sr">Resultado:</span></span><span><a href="#pub-datalab26">Informe técnico de Malware DataLab</a> (RNP): 76 participantes, 84,6% de tareas completadas y un Net Promoter Score de alrededor de 81. Coautoría en <a href="#pub-netsecbed26">NetSecBed</a> (SBCUP 2026).</span></li>
-              </ul>
-            </li>
-
-          <li class="marco cartao" id="marco-10">
-              <div class="marco__cabeca">
-                <p class="marco__num">Hito 10 de 11</p>
-                <p class="marco__quando">Octubre a diciembre de 2026<small>el estudio central</small></p>
-                <h3>El benchmark y el desafío de la validez</h3>
-              </div>
-              <ul class="marco__itens">
-                <li><span class="tipo tipo--desafio"><span class="sr">Desafío:</span></span><span>La primera versión del estudio comparaba generadores con un único clasificador, sin referencia en datos reales y sin pruebas estadísticas. Indicaba que las distancias de fidelidad no acompañaban a la utilidad, pero no lograba sostener el porqué.</span></li>
-                <li><span class="tipo tipo--desenvolvimento"><span class="sr">Desarrollo:</span></span><span>El protocolo se rehízo: 8 datasets en versión completa y reducida, referencia TR–TR con el mismo número de muestras reales, 7 clasificadores, BA y MCC, pruebas de Friedman, Nemenyi y Wilcoxon con corrección de Holm, tres baselines de SDV, medidas de memorización y entrenamientos repetidos con semillas adicionales.</span></li>
-                <li><span class="tipo tipo--resultado"><span class="sr">Resultado:</span></span><span>Una explicación analítica de por qué la distancia media engaña en datos binarios dispersos, y recomendaciones prácticas para elegir generadores. <a href="#benchmark">Detalles más abajo.</a></span></li>
-              </ul>
-            </li>
-
-          <li class="marco cartao" id="marco-11">
-              <div class="marco__cabeca">
-                <p class="marco__num">Hito 11 de 11</p>
-                <p class="marco__quando">2026<small>conclusión</small></p>
-                <h3>Defensa de la maestría</h3>
-              </div>
-              <ul class="marco__itens">
-                <li><span class="tipo tipo--desenvolvimento"><span class="sr">Desarrollo:</span></span><span>Los trabajos siguen abiertos: ajustar CTGAN y TVAE para datos binarios dispersos, comparar con TabDDPM, TabSyn, SMOTE y bosques adversariales, probar el muestreo de Bernoulli en lugar del redondeo y evaluar la validez temporal de los datos sintéticos.</span></li>
-              </ul>
-            </li>
-          </ol>
-          <div class="tl__rodape">
-            <button type="button" class="botao" data-tl-passo="-1">← Anterior</button>
-            <span class="tl__contagem" aria-live="polite"></span>
-            <button type="button" class="botao" data-tl-passo="1">Siguiente →</button>
-          </div>
-        </div>
-      </section>
-
-
       <section class="faixa secao" id="benchmark" aria-labelledby="benchmark-titulo">
         <p class="kicker">04 · El estudio central</p>
         <h2 id="benchmark-titulo">¿Qué generador produce datos útiles, y cómo saberlo sin engañarse?</h2>
         <div class="ficha">
           <div class="cartao">
             <p class="ficha__titulo">Benchmarking Deep Generative Models for Synthetic Android Malware Data: Utility, Plausibility, and the Limits of Distance-Based Fidelity</p>
-            <p class="ficha__autores">Kayuã Oleques Paim, <b>Angelo Gaspar Diniz Nogueira</b>, Diego Kreutz, Weverton Cordeiro y Rodrigo Brandão Mansilha. UNIPAMPA y UFRGS. Manuscrito en preparación, 2026.</p>
-            <p>El estudio usa MalDataGen para comparar tres generadores condicionales adaptados a datos binarios (WGAN-GP, VAE y un modelo de difusión latente) con tres baselines del Synthetic Data Vault (Gaussian Copula, CTGAN y TVAE), en ocho datasets de malware Android con 141 a 6.002 características binarias, cada uno en versión completa y en versión reducida por selección de características.</p>
+            <p class="ficha__autores"><b>Angelo Gaspar Diniz Nogueira</b>, Kayuã Oleques Paim, Diego Kreutz, Rodrigo Brandão Mansilha, Dionatan R. Schmidt y Hendrio Bragança. UNIPAMPA, UFRGS y UFAM. Manuscrito en preparación, 2026.</p>
+            <p>El estudio usa MalDataGen para comparar tres generadores condicionales adaptados a datos binarios (WGAN-GP, VAE y un modelo de difusión latente, el LDM) con tres del Synthetic Data Vault, el SDV (Gaussian Copula, CTGAN y TVAE). Son ocho datasets de malware Android, con 141 a 6.002 características binarias, cada uno en versión completa y en versión reducida por selección de características: 16 escenarios.</p>
             <ol class="perguntas">
-              <li><b>PI1</b><span>¿Qué generador produce los datos sintéticos más útiles para detectar malware Android, y qué tan estable es entre datasets y folds?</span></li>
-              <li><b>PI2</b><span>¿Las métricas de fidelidad basadas en distancia identifican al generador cuyos datos son más útiles?</span></li>
-              <li><b>PI3</b><span>¿Cómo afectan a los generadores la dimensionalidad, la dispersión, el desbalance, los vectores duplicados y conflictivos y la selección de características?</span></li>
+              <li><b>RQ1</b><span><strong>Utilidad.</strong> ¿Qué generador produce los datos más útiles para detectar malware Android, y qué tan estable es?</span></li>
+              <li><b>RQ2</b><span><strong>Datos.</strong> ¿Cómo afectan a los generadores la dimensionalidad, la dispersión, el desbalance y la selección de características?</span></li>
+              <li><b>RQ3</b><span><strong>Calidad.</strong> ¿Qué hace buenos a los datos sintéticos: parecer reales o ser útiles? ¿La distancia señala el generador más útil?</span></li>
             </ol>
           </div>
           <div class="cartao">
             <h3>Tres preguntas por fold</h3>
             <p>Validación cruzada estratificada con 5 folds. El conjunto sintético tiene el mismo tamaño y la misma proporción de clases que el fold de prueba.</p>
             <ol class="protocolo">
-              <li><strong>TS–TR: utilidad</strong><span class="trilho">entrena con sintéticos, prueba con reales</span><br>¿Sustituye el dato sintético al real en el entrenamiento de un detector?</li>
-              <li><strong>TR–TS: plausibilidad</strong><span class="trilho">entrena con reales, prueba con sintéticos</span><br>¿Caen las muestras generadas donde un detector entrenado con datos reales las etiqueta correctamente?</li>
-              <li><strong>TR–TR: referencia</strong><span class="trilho">entrena con reales (mismo tamaño), prueba con reales</span><br>¿Cuánto se pierde al cambiar datos reales por sintéticos?</li>
+              <li><strong><span class="sem-quebra">TS–TR</span>: utilidad</strong><span class="trilho">entrena con sintéticos, prueba con reales</span><br>¿Sustituye el dato sintético al real en el entrenamiento de un detector?</li>
+              <li><strong><span class="sem-quebra">TR–TS</span>: plausibilidad</strong><span class="trilho">entrena con reales, prueba con sintéticos</span><br>¿Caen las muestras generadas donde un detector entrenado con datos reales las etiqueta correctamente?</li>
+              <li><strong><span class="sem-quebra">TR–TR</span>: referencia</strong><span class="trilho">entrena con reales (mismo tamaño), prueba con reales</span><br>¿Cuánto se pierde al cambiar datos reales por sintéticos?</li>
             </ol>
           </div>
         </div>
+
+        <h3 class="subtitulo" id="pecas">Cada trabajo dejó una pieza en el protocolo</h3>
+        <p class="secao__intro">El benchmark no partió de cero: ocho trabajos de la <a href="#trajetoria">línea de tiempo</a> dejaron en él una pieza. Sin cualquiera de ellos, el resultado final sería más débil.</p>
+        <table class="pecas cartao" aria-labelledby="pecas">
+          <thead>
+            <tr><th scope="col">Trabajo</th><th scope="col">Pieza que dejó</th><th scope="col">Sin ella</th><th scope="col">Con ella, en el benchmark</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><a href="#trabalho-droidaugmentor"><span class="ponto ponto--apoio" aria-hidden="true"></span><span><strong>DroidAugmentor</strong> <span class="pecas__ano">2023</span></span></a></th><td class="pecas__peca" data-rotulo="Pieza que dejó">Generación por clase</td><td class="pecas__sem" data-rotulo="Sin ella">Los datos sintéticos vendrían sin etiqueta controlada.</td><td class="pecas__com" data-rotulo="Con ella, en el benchmark">Las muestras maliciosas y benignas ya salen etiquetadas en los 16 escenarios.</td></tr>
+            <tr><th scope="row"><a href="#trabalho-cgan"><span class="ponto" aria-hidden="true">1</span><span><strong>cGAN tabular</strong> <span class="pecas__ano">2024</span></span></a></th><td class="pecas__peca" data-rotulo="Pieza que dejó">Validación cruzada y prueba estadística</td><td class="pecas__sem" data-rotulo="Sin ella">Las diferencias entre generadores quedarían sin prueba.</td><td class="pecas__com" data-rotulo="Con ella, en el benchmark">Las diferencias se prueban entre 7 familias de datasets.</td></tr>
+            <tr><th scope="row"><a href="#trabalho-malsyngen"><span class="ponto ponto--apoio" aria-hidden="true"></span><span><strong>MalSynGen</strong> <span class="pecas__ano">2024</span></span></a></th><td class="pecas__peca" data-rotulo="Pieza que dejó">Evaluación en dos direcciones, <span class="sem-quebra">TS–TR</span> y <span class="sem-quebra">TR–TS</span></td><td class="pecas__sem" data-rotulo="Sin ella">Solo se mediría la utilidad.</td><td class="pecas__com" data-rotulo="Con ella, en el benchmark">El LDM se revela plausible, pero poco diverso.</td></tr>
+            <tr><th scope="row"><a href="#trabalho-hiperparametros"><span class="ponto ponto--apoio" aria-hidden="true"></span><span><strong>Hiperparámetros</strong> <span class="pecas__ano">2024</span></span></a></th><td class="pecas__peca" data-rotulo="Pieza que dejó">Costo medido y configuración declarada</td><td class="pecas__sem" data-rotulo="Sin ella">Un mal ajuste pasaría por un mal modelo.</td><td class="pecas__com" data-rotulo="Con ella, en el benchmark">Hay una configuración por generador, y el LDM resulta el más caro.</td></tr>
+            <tr><th scope="row"><a href="#trabalho-metodologia"><span class="ponto" aria-hidden="true">2</span><span><strong>Metodología</strong> <span class="pecas__ano">2025</span></span></a></th><td class="pecas__peca" data-rotulo="Pieza que dejó">Varios datasets, y la falta de una referencia real</td><td class="pecas__sem" data-rotulo="Sin ella">Las caídas de F1 quedarían sin explicación.</td><td class="pecas__com" data-rotulo="Con ella, en el benchmark">El <span class="sem-quebra">TR–TR</span> separa al generador malo del dataset difícil.</td></tr>
+            <tr><th scope="row"><a href="#trabalho-maldatagen"><span class="ponto" aria-hidden="true">3</span><span><strong>MalDataGen</strong> <span class="pecas__ano">2025</span></span></a></th><td class="pecas__peca" data-rotulo="Pieza que dejó">Seis generadores en la misma plataforma</td><td class="pecas__sem" data-rotulo="Sin ella">La diferencia podría venir de la herramienta.</td><td class="pecas__com" data-rotulo="Con ella, en el benchmark">Los seis reciben los mismos datos y los mismos folds.</td></tr>
+            <tr><th scope="row"><a href="#trabalho-supermetrica"><span class="ponto ponto--apoio" aria-hidden="true"></span><span><strong>Supermétrica</strong> <span class="pecas__ano">2025</span></span></a></th><td class="pecas__peca" data-rotulo="Pieza que dejó">Fidelidad puesta a prueba</td><td class="pecas__sem" data-rotulo="Sin ella">La distancia media sería el criterio.</td><td class="pecas__com" data-rotulo="Con ella, en el benchmark">La distancia falla, y la MMD acierta 14 de 16.</td></tr>
+            <tr><th scope="row"><a href="#trabalho-ranking"><span class="ponto ponto--apoio" aria-hidden="true"></span><span><strong>Statistical Ranking</strong> <span class="pecas__ano">2026</span></span></a></th><td class="pecas__peca" data-rotulo="Pieza que dejó">Versiones reducidas de los datasets</td><td class="pecas__sem" data-rotulo="Sin ella">Faltarían 3 de las 8 versiones reducidas.</td><td class="pecas__com" data-rotulo="Con ella, en el benchmark">La WGAN-GP gana en 7 de 7 familias.</td></tr>
+            <tr class="pecas__fim"><th scope="row"><a href="#trabalho-benchmark"><span class="ponto" aria-hidden="true">4</span><span><strong>Benchmark</strong> <span class="pecas__ano">2026</span></span></a></th><td colspan="3">Las ocho piezas en un solo protocolo: 6 generadores, 16 escenarios y 3 preguntas por fold. <a href="#resultados">Ver los resultados</a></td></tr>
+          </tbody>
+        </table>
+
+        <details>
+          <summary>Ver cómo evolucionó el protocolo en los cuatro artículos</summary>
+          <div class="rolagem cartao tabela-cartao">
+            <table class="evolucao">
+              <caption>El protocolo de evaluación en cada artículo de la tesis.</caption>
+              <thead><tr><th scope="col">Aspecto</th><th scope="col">Artículo 1</th><th scope="col">Artículo 2</th><th scope="col">Artículo 3</th><th scope="col">Artículo 4</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Generadores</th><td>cGAN</td><td>cGAN y CTGAN</td><td>10</td><td>6</td></tr>
+                <tr><th scope="row">Datasets</th><td>4</td><td>6</td><td>1</td><td>8, en 2 versiones</td></tr>
+                <tr><th scope="row">Utilidad</th><td>entrenamiento real y sintético</td><td><span class="sem-quebra">TS–TR</span> y <span class="sem-quebra">TR–TS</span></td><td><span class="sem-quebra">TS–TR</span> y <span class="sem-quebra">TR–TS</span></td><td><span class="sem-quebra">TS–TR</span>, <span class="sem-quebra">TR–TS</span> y <span class="sem-quebra">TR–TR</span></td></tr>
+                <tr><th scope="row">Clasificadores</th><td>4</td><td>4</td><td>7</td><td>7</td></tr>
+                <tr><th scope="row">Fidelidad</th><td>coseno y error cuadrático</td><td>las mismas y la euclidiana</td><td>distancias medias</td><td>MMD, prevalencia y ancla real–real</td></tr>
+                <tr><th scope="row">Estadística</th><td>Mann-Whitney</td><td>Wilcoxon</td><td>no hay prueba</td><td>Friedman, Nemenyi y Wilcoxon</td></tr>
+                <tr><th scope="row">Costo</th><td>no medido</td><td>CPU y memoria</td><td>no medido</td><td>tiempo de entrenamiento y de generación</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
 
         <h3 class="subtitulo">Los tres generadores condicionales</h3>
         <div class="modelos">
@@ -385,87 +846,179 @@
 
       <section class="faixa secao" id="resultados" aria-labelledby="resultados-titulo">
         <p class="kicker">05 · Resultados</p>
-        <h2 id="resultados-titulo">Cerca de la referencia real, pero sin un ganador absoluto</h2>
-        <p class="secao__intro">F1 medio de la Random Forest en TS–TR, en los ocho datasets. La línea discontinua es la misma Random Forest entrenada con el mismo número de muestras reales.</p>
+        <h2 id="resultados-titulo">Cerca de los datos reales, pero ningún generador los alcanza</h2>
+        <p class="secao__intro">F1 medio de la Random Forest en <span class="sem-quebra">TS–TR</span>, en los ocho datasets. La línea discontinua es la misma Random Forest entrenada con el mismo número de muestras reales.</p>
 
         <div class="graficos">
           <figure class="grafico cartao" aria-labelledby="g1-titulo">
             <h3 id="g1-titulo">Datasets completos</h3>
-            <p class="grafico__sub">Referencia real (TR–TR): 92,50%</p>
+            <p class="grafico__sub">Referencia real (<span class="sem-quebra">TR–TR</span>): 92,50%</p>
             <ul class="pontos">
               <li class="pontos__linha"><span class="pontos__nome">WGAN-GP</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 85%"></span><button type="button" class="pontos__marca" style="left: 71.82%" aria-label="WGAN-GP, completos: 85,91% de F1, 6,59 puntos por debajo de la referencia real" data-dica="85,91% de F1, a 6,59 puntos de la referencia"></button></span><span class="pontos__valor">85,91</span></li>
               <li class="pontos__linha"><span class="pontos__nome">VAE</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 85%"></span><button type="button" class="pontos__marca" style="left: 73.84%" aria-label="VAE, completos: 86,92% de F1, 5,58 puntos por debajo de la referencia real" data-dica="86,92% de F1, a 5,58 puntos de la referencia"></button></span><span class="pontos__valor">86,92</span></li>
-              <li class="pontos__linha"><span class="pontos__nome">LDM</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 85%"></span><button type="button" class="pontos__marca" style="left: 63.98%" aria-label="LDM, completos: 81,99% de F1, 10,51 puntos por debajo de la referencia real" data-dica="81,99% de F1, a 10,51 puntos de la referencia"></button></span><span class="pontos__valor">81,99</span></li>
-              <li class="pontos__linha"><span class="pontos__nome">TVAE</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 85%"></span><button type="button" class="pontos__marca pontos__marca--sdv" style="left: 77.16%" aria-label="TVAE de SDV, completos: 88,58% de F1, 3,92 puntos por debajo de la referencia real" data-dica="88,58% de F1, a 3,92 puntos de la referencia"></button></span><span class="pontos__valor">88,58</span></li>
-              <li class="pontos__linha"><span class="pontos__nome">CTGAN</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 85%"></span><button type="button" class="pontos__marca pontos__marca--sdv" style="left: 5.62%" aria-label="CTGAN de SDV, completos: 52,81% de F1, 39,69 puntos por debajo de la referencia real" data-dica="52,81% de F1, a 39,69 puntos de la referencia"></button></span><span class="pontos__valor">52,81</span></li>
-              <li class="pontos__linha"><span class="pontos__nome">Copula</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 85%"></span><button type="button" class="pontos__marca pontos__marca--sdv" style="left: 39.4%" aria-label="Gaussian Copula de SDV, completos: 69,70% de F1, 22,80 puntos por debajo de la referencia real" data-dica="69,70% de F1, a 22,80 puntos de la referencia"></button></span><span class="pontos__valor">69,70</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">LDM</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 85%"></span><button type="button" class="pontos__marca" style="left: 70.2%" aria-label="LDM, completos: 85,10% de F1, 7,40 puntos por debajo de la referencia real" data-dica="85,10% de F1, a 7,40 puntos de la referencia"></button></span><span class="pontos__valor">85,10</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">TVAE</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 85%"></span><button type="button" class="pontos__marca pontos__marca--sdv" style="left: 78.94%" aria-label="SDV TVAE, completos: 89,47% de F1, 3,03 puntos por debajo de la referencia real" data-dica="89,47% de F1, a 3,03 puntos de la referencia"></button></span><span class="pontos__valor">89,47</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">CTGAN</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 85%"></span><button type="button" class="pontos__marca pontos__marca--sdv" style="left: 12.76%" aria-label="SDV CTGAN, completos: 56,38% de F1, 36,12 puntos por debajo de la referencia real" data-dica="56,38% de F1, a 36,12 puntos de la referencia"></button></span><span class="pontos__valor">56,38</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">Copula</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 85%"></span><button type="button" class="pontos__marca pontos__marca--sdv" style="left: 42.1%" aria-label="SDV Gaussian Copula, completos: 71,05% de F1, 21,45 puntos por debajo de la referencia real" data-dica="71,05% de F1, a 21,45 puntos de la referencia"></button></span><span class="pontos__valor">71,05</span></li>
             </ul>
             <div class="pontos__eixo" aria-hidden="true"><span>50</span><span>75</span><span>100</span></div>
           </figure>
-
           <figure class="grafico cartao" aria-labelledby="g2-titulo">
             <h3 id="g2-titulo">Datasets reducidos</h3>
-            <p class="grafico__sub">Referencia real (TR–TR): 91,94%</p>
+            <p class="grafico__sub">Referencia real (<span class="sem-quebra">TR–TR</span>): 91,94%</p>
             <ul class="pontos">
               <li class="pontos__linha"><span class="pontos__nome">WGAN-GP</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 83.88%"></span><button type="button" class="pontos__marca" style="left: 78.76%" aria-label="WGAN-GP, reducidos: 89,38% de F1, 2,56 puntos por debajo de la referencia real" data-dica="89,38% de F1, a 2,56 puntos de la referencia"></button></span><span class="pontos__valor">89,38</span></li>
               <li class="pontos__linha"><span class="pontos__nome">VAE</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 83.88%"></span><button type="button" class="pontos__marca" style="left: 64.46%" aria-label="VAE, reducidos: 82,23% de F1, 9,71 puntos por debajo de la referencia real" data-dica="82,23% de F1, a 9,71 puntos de la referencia"></button></span><span class="pontos__valor">82,23</span></li>
-              <li class="pontos__linha"><span class="pontos__nome">LDM</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 83.88%"></span><button type="button" class="pontos__marca" style="left: 65.9%" aria-label="LDM, reducidos: 82,95% de F1, 8,99 puntos por debajo de la referencia real" data-dica="82,95% de F1, a 8,99 puntos de la referencia"></button></span><span class="pontos__valor">82,95</span></li>
-              <li class="pontos__linha"><span class="pontos__nome">TVAE</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 83.88%"></span><button type="button" class="pontos__marca pontos__marca--sdv" style="left: 77.08%" aria-label="TVAE de SDV, reducidos: 88,54% de F1, 3,40 puntos por debajo de la referencia real" data-dica="88,54% de F1, a 3,40 puntos de la referencia"></button></span><span class="pontos__valor">88,54</span></li>
-              <li class="pontos__linha"><span class="pontos__nome">CTGAN</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 83.88%"></span><button type="button" class="pontos__marca pontos__marca--sdv" style="left: 65.62%" aria-label="CTGAN de SDV, reducidos: 82,81% de F1, 9,13 puntos por debajo de la referencia real" data-dica="82,81% de F1, a 9,13 puntos de la referencia"></button></span><span class="pontos__valor">82,81</span></li>
-              <li class="pontos__linha"><span class="pontos__nome">Copula</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 83.88%"></span><button type="button" class="pontos__marca pontos__marca--sdv" style="left: 49.66%" aria-label="Gaussian Copula de SDV, reducidos: 74,83% de F1, 17,11 puntos por debajo de la referencia real" data-dica="74,83% de F1, a 17,11 puntos de la referencia"></button></span><span class="pontos__valor">74,83</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">LDM</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 83.88%"></span><button type="button" class="pontos__marca" style="left: 69.88%" aria-label="LDM, reducidos: 84,94% de F1, 7,00 puntos por debajo de la referencia real" data-dica="84,94% de F1, a 7,00 puntos de la referencia"></button></span><span class="pontos__valor">84,94</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">TVAE</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 83.88%"></span><button type="button" class="pontos__marca pontos__marca--sdv" style="left: 79.7%" aria-label="SDV TVAE, reducidos: 89,85% de F1, 2,09 puntos por debajo de la referencia real" data-dica="89,85% de F1, a 2,09 puntos de la referencia"></button></span><span class="pontos__valor">89,85</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">CTGAN</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 83.88%"></span><button type="button" class="pontos__marca pontos__marca--sdv" style="left: 68.38%" aria-label="SDV CTGAN, reducidos: 84,19% de F1, 7,75 puntos por debajo de la referencia real" data-dica="84,19% de F1, a 7,75 puntos de la referencia"></button></span><span class="pontos__valor">84,19</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">Copula</span><span class="pontos__trilha"><span class="pontos__ref" style="left: 83.88%"></span><button type="button" class="pontos__marca pontos__marca--sdv" style="left: 45.82%" aria-label="SDV Gaussian Copula, reducidos: 72,91% de F1, 19,03 puntos por debajo de la referencia real" data-dica="72,91% de F1, a 19,03 puntos de la referencia"></button></span><span class="pontos__valor">72,91</span></li>
             </ul>
             <div class="pontos__eixo" aria-hidden="true"><span>50</span><span>75</span><span>100</span></div>
           </figure>
         </div>
         <ul class="legenda-grafico" aria-label="Leyenda de los gráficos">
-          <li><span class="sinal sinal--proprio" aria-hidden="true"></span>Generador de MalDataGen</li>
-          <li><span class="sinal sinal--sdv" aria-hidden="true"></span>Baseline de SDV, configuración por defecto</li>
-          <li><span class="sinal sinal--ref" aria-hidden="true"></span>Referencia real (TR–TR)</li>
+          <li><span class="sinal sinal--proprio" aria-hidden="true"></span><span>Generador de MalDataGen</span></li>
+          <li><span class="sinal sinal--sdv" aria-hidden="true"></span><span>Generador del SDV, configuración por defecto</span></li>
+          <li><span class="sinal sinal--ref" aria-hidden="true"></span><span>Referencia real (<span class="sem-quebra">TR–TR</span>)</span></li>
         </ul>
 
         <details>
-          <summary>Ver la tabla por dataset (F1 en TS–TR, media y desviación estándar en 5 folds)</summary>
+          <summary>Ver las tablas por dataset (F1 en <span class="sem-quebra">TS–TR</span>, media y desviación estándar en 5 folds)</summary>
           <div class="rolagem cartao tabela-cartao">
             <table>
-              <caption>Random Forest, F1 (%) en TS–TR. En negrita, el mejor generador por dataset y versión. TR–TR es la referencia con datos reales.</caption>
-              <thead>
-                <tr><th scope="col">Dataset</th><th scope="col" class="num">WGAN-GP</th><th scope="col" class="num">VAE</th><th scope="col" class="num">LDM</th><th scope="col" class="num">TR–TR</th><th scope="col" class="num">WGAN-GP red.</th><th scope="col" class="num">VAE red.</th><th scope="col" class="num">LDM red.</th><th scope="col" class="num">TR–TR red.</th></tr>
-              </thead>
+              <caption>Datasets completos. F1 (%) de la Random Forest en <span class="sem-quebra">TS–TR</span>; en negrita, el mejor generador de cada fila. <span class="sem-quebra">TR–TR</span> es la referencia con datos reales.</caption>
+              <thead><tr><th scope="col">Dataset</th><th scope="col" class="num">WGAN-GP</th><th scope="col" class="num">VAE</th><th scope="col" class="num">LDM</th><th scope="col" class="num">TVAE</th><th scope="col" class="num">CTGAN</th><th scope="col" class="num">Copula</th><th scope="col" class="num"><span class="sem-quebra">TR–TR</span></th></tr></thead>
               <tbody>
-                <tr><th scope="row">Adroit</th><td class="num"><b>79,41 ± 1,40</b></td><td class="num">78,18 ± 1,70</td><td class="num">76,18 ± 3,71</td><td class="num">83,49 ± 0,93</td><td class="num"><b>81,25 ± 1,31</b></td><td class="num">78,21 ± 2,96</td><td class="num">72,51 ± 5,36</td><td class="num">83,40 ± 0,97</td></tr>
-                <tr><th scope="row">AndroCrawl</th><td class="num"><b>89,87 ± 0,95</b></td><td class="num">83,25 ± 2,00</td><td class="num">71,18 ± 6,24</td><td class="num">92,38 ± 0,47</td><td class="num"><b>88,89 ± 0,66</b></td><td class="num">52,23 ± 7,36</td><td class="num">74,07 ± 13,62</td><td class="num">91,31 ± 0,31</td></tr>
-                <tr><th scope="row">DefenseDroid Closeness</th><td class="num"><b>89,89 ± 1,08</b></td><td class="num">88,40 ± 0,74</td><td class="num">83,56 ± 3,15</td><td class="num">92,13 ± 0,39</td><td class="num"><b>91,04 ± 0,72</b></td><td class="num">89,84 ± 1,00</td><td class="num">87,17 ± 2,63</td><td class="num">92,88 ± 0,44</td></tr>
-                <tr><th scope="row">DefenseDroid Degree</th><td class="num"><b>89,82 ± 1,14</b></td><td class="num">87,83 ± 1,30</td><td class="num">77,74 ± 5,64</td><td class="num">91,92 ± 0,34</td><td class="num"><b>90,99 ± 0,81</b></td><td class="num">88,88 ± 1,42</td><td class="num">85,39 ± 4,05</td><td class="num">92,92 ± 0,43</td></tr>
-                <tr><th scope="row">DefenseDroid PRS</th><td class="num">83,96 ± 5,34</td><td class="num"><b>88,36 ± 0,81</b></td><td class="num">87,77 ± 1,09</td><td class="num">90,76 ± 0,63</td><td class="num">86,48 ± 2,55</td><td class="num"><b>87,60 ± 0,88</b></td><td class="num">85,77 ± 0,84</td><td class="num">89,98 ± 0,72</td></tr>
-                <tr><th scope="row">Drebin-215</th><td class="num">91,71 ± 0,71</td><td class="num"><b>93,79 ± 0,95</b></td><td class="num">86,23 ± 1,84</td><td class="num">96,88 ± 0,46</td><td class="num"><b>92,39 ± 0,75</b></td><td class="num">91,89 ± 1,40</td><td class="num">87,43 ± 2,48</td><td class="num">96,55 ± 0,49</td></tr>
-                <tr><th scope="row">KronoDroid Emulator</th><td class="num">85,45 ± 2,46</td><td class="num"><b>85,89 ± 1,23</b></td><td class="num">83,54 ± 1,84</td><td class="num">95,58 ± 0,22</td><td class="num"><b>90,09 ± 0,32</b></td><td class="num">81,54 ± 1,50</td><td class="num">82,99 ± 3,02</td><td class="num">92,78 ± 0,28</td></tr>
-                <tr><th scope="row">KronoDroid Real Device</th><td class="num">77,21 ± 4,80</td><td class="num">89,64 ± 0,47</td><td class="num"><b>89,76 ± 1,15</b></td><td class="num">96,89 ± 0,10</td><td class="num"><b>93,93 ± 0,22</b></td><td class="num">87,63 ± 0,84</td><td class="num">88,27 ± 1,75</td><td class="num">95,71 ± 0,13</td></tr>
-
-                <tr><th scope="row">Media</th><td class="num">85,91</td><td class="num"><b>86,92</b></td><td class="num">81,99</td><td class="num">92,50</td><td class="num"><b>89,38</b></td><td class="num">82,23</td><td class="num">82,95</td><td class="num">91,94</td></tr>
+                <tr><th scope="row">Adroit</th><td class="num">79,41 ± 1,40</td><td class="num">78,18 ± 1,70</td><td class="num">75,18 ± 2,45</td><td class="num"><b>80,12 ± 0,54</b></td><td class="num">32,68 ± 41,18</td><td class="num">47,07 ± 39,01</td><td class="num">83,49 ± 0,93</td></tr>
+                <tr><th scope="row">AndroCrawl</th><td class="num"><b>89,87 ± 0,95</b></td><td class="num">83,25 ± 2,00</td><td class="num">79,13 ± 8,31</td><td class="num"><b>89,87 ± 0,51</b></td><td class="num">26,74 ± 26,77</td><td class="num">27,20 ± 38,00</td><td class="num">92,38 ± 0,47</td></tr>
+                <tr><th scope="row">DefenseDroid Closeness</th><td class="num">89,89 ± 1,08</td><td class="num">88,40 ± 0,74</td><td class="num">88,67 ± 1,97</td><td class="num"><b>90,02 ± 0,90</b></td><td class="num">71,72 ± 2,05</td><td class="num">81,90 ± 0,60</td><td class="num">92,13 ± 0,39</td></tr>
+                <tr><th scope="row">DefenseDroid Degree</th><td class="num">89,82 ± 1,14</td><td class="num">87,83 ± 1,30</td><td class="num">88,89 ± 0,88</td><td class="num"><b>89,94 ± 0,90</b></td><td class="num">71,00 ± 0,77</td><td class="num">78,65 ± 1,17</td><td class="num">91,92 ± 0,34</td></tr>
+                <tr><th scope="row">DefenseDroid PRS</th><td class="num">83,96 ± 5,34</td><td class="num"><b>88,36 ± 0,81</b></td><td class="num">87,83 ± 0,94</td><td class="num">87,85 ± 1,03</td><td class="num">49,98 ± 13,97</td><td class="num">85,46 ± 1,89</td><td class="num">90,76 ± 0,63</td></tr>
+                <tr><th scope="row">Drebin-215</th><td class="num">91,71 ± 0,71</td><td class="num">93,79 ± 0,95</td><td class="num">83,88 ± 0,89</td><td class="num"><b>93,82 ± 0,62</b></td><td class="num">57,51 ± 5,08</td><td class="num">81,72 ± 8,10</td><td class="num">96,88 ± 0,46</td></tr>
+                <tr><th scope="row">KronoDroid Emulator</th><td class="num">85,45 ± 2,46</td><td class="num">85,89 ± 1,23</td><td class="num">85,94 ± 1,35</td><td class="num"><b>90,39 ± 0,51</b></td><td class="num">63,28 ± 16,67</td><td class="num">78,03 ± 2,65</td><td class="num">95,58 ± 0,22</td></tr>
+                <tr><th scope="row">KronoDroid Real Device</th><td class="num">77,21 ± 4,80</td><td class="num">89,64 ± 0,47</td><td class="num">91,29 ± 0,35</td><td class="num"><b>93,76 ± 0,29</b></td><td class="num">78,11 ± 3,74</td><td class="num">88,34 ± 0,49</td><td class="num">96,89 ± 0,10</td></tr>
+                <tr><th scope="row">Media</th><td class="num">85,91</td><td class="num">86,92</td><td class="num">85,10</td><td class="num"><b>89,47</b></td><td class="num">56,38</td><td class="num">71,05</td><td class="num">92,50</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="rolagem cartao tabela-cartao">
+            <table>
+              <caption>Datasets reducidos por selección de características, con la misma medida.</caption>
+              <thead><tr><th scope="col">Dataset</th><th scope="col" class="num">WGAN-GP</th><th scope="col" class="num">VAE</th><th scope="col" class="num">LDM</th><th scope="col" class="num">TVAE</th><th scope="col" class="num">CTGAN</th><th scope="col" class="num">Copula</th><th scope="col" class="num"><span class="sem-quebra">TR–TR</span></th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Adroit</th><td class="num"><b>81,25 ± 1,31</b></td><td class="num">78,21 ± 2,96</td><td class="num">75,20 ± 2,27</td><td class="num">81,13 ± 2,39</td><td class="num">76,69 ± 1,96</td><td class="num">46,24 ± 39,34</td><td class="num">83,40 ± 0,97</td></tr>
+                <tr><th scope="row">AndroCrawl</th><td class="num">88,89 ± 0,66</td><td class="num">52,23 ± 7,36</td><td class="num">79,68 ± 8,04</td><td class="num"><b>90,80 ± 0,70</b></td><td class="num">89,58 ± 0,80</td><td class="num">36,50 ± 38,72</td><td class="num">91,31 ± 0,31</td></tr>
+                <tr><th scope="row">DefenseDroid Closeness</th><td class="num">91,04 ± 0,72</td><td class="num">89,84 ± 1,00</td><td class="num">88,69 ± 0,93</td><td class="num"><b>91,51 ± 0,54</b></td><td class="num">86,56 ± 0,94</td><td class="num">86,46 ± 0,74</td><td class="num">92,88 ± 0,44</td></tr>
+                <tr><th scope="row">DefenseDroid Degree</th><td class="num">90,99 ± 0,81</td><td class="num">88,88 ± 1,42</td><td class="num">89,54 ± 0,69</td><td class="num"><b>91,26 ± 0,49</b></td><td class="num">85,77 ± 1,38</td><td class="num">83,96 ± 1,28</td><td class="num">92,92 ± 0,43</td></tr>
+                <tr><th scope="row">DefenseDroid PRS</th><td class="num">86,48 ± 2,55</td><td class="num">87,60 ± 0,88</td><td class="num">86,96 ± 0,53</td><td class="num"><b>88,66 ± 0,84</b></td><td class="num">77,73 ± 3,47</td><td class="num">85,48 ± 1,30</td><td class="num">89,98 ± 0,72</td></tr>
+                <tr><th scope="row">Drebin-215</th><td class="num">92,39 ± 0,75</td><td class="num">91,89 ± 1,40</td><td class="num">84,49 ± 0,89</td><td class="num"><b>93,05 ± 0,84</b></td><td class="num">86,76 ± 1,53</td><td class="num">82,09 ± 10,83</td><td class="num">96,55 ± 0,49</td></tr>
+                <tr><th scope="row">KronoDroid Emulator</th><td class="num"><b>90,09 ± 0,32</b></td><td class="num">81,54 ± 1,50</td><td class="num">85,04 ± 1,23</td><td class="num">89,80 ± 0,23</td><td class="num">81,77 ± 1,45</td><td class="num">76,89 ± 4,33</td><td class="num">92,78 ± 0,28</td></tr>
+                <tr><th scope="row">KronoDroid Real Device</th><td class="num"><b>93,93 ± 0,22</b></td><td class="num">87,63 ± 0,84</td><td class="num">89,92 ± 0,71</td><td class="num">92,57 ± 0,61</td><td class="num">88,68 ± 0,51</td><td class="num">85,65 ± 1,84</td><td class="num">95,71 ± 0,13</td></tr>
+                <tr><th scope="row">Media</th><td class="num">89,38</td><td class="num">82,23</td><td class="num">84,94</td><td class="num"><b>89,85</b></td><td class="num">84,19</td><td class="num">72,91</td><td class="num">91,94</td></tr>
               </tbody>
             </table>
           </div>
         </details>
 
-        <h3 class="subtitulo">Cuatro hallazgos</h3>
-        <ol class="achados">
-          <li class="cartao"><strong>En los datasets completos, VAE, WGAN-GP y TVAE empatan en la cima.</strong>Alcanzan entre el 93% y el 96% de la referencia real, sin diferencia significativa entre ellos. Sin los dos datasets KronoDroid, donde la WGAN-GP es inestable entre entrenamientos, el orden entre VAE y WGAN-GP se invierte.</li>
-          <li class="cartao"><strong>Con selección de características, la WGAN-GP lidera.</strong>Primera en 7 de los 8 datasets reducidos (89,4% de F1, 97% de la referencia), por delante de la difusión latente con significancia estadística. La elección del generador depende de la versión del dataset.</li>
-          <li class="cartao"><strong>La distancia media premia a quien olvida lo raro.</strong>En datos binarios dispersos, la distancia de Hamming esperada es mínima para el generador que nunca produce características raras. El generador más cercano fue el más útil en 3 de 8 datasets completos y en 1 de 8 reducidos, cerca del azar; la MMD acertó en 7 y 8.</li>
-          <li class="cartao"><strong>La fidelidad descarta, la utilidad decide.</strong>El TVAE es útil y, al mismo tiempo, perfectamente distinguible de los datos reales. Las medidas de distribución ayudan a eliminar generadores malos, pero la elección final necesita medir la utilidad frente a una referencia real.</li>
+        <h3 class="subtitulo">Cuatro hipótesis, cuatro respuestas</h3>
+        <ol class="hipoteses">
+          <li class="cartao">
+            <p class="hipoteses__id"><b>H1</b> Utilidad<span class="estado estado--parcial">Parcialmente apoyada</span></p>
+            <h4>El mejor generador se acerca a lo real, sin alcanzarlo</h4>
+            <p>El TVAE, del SDV, obtiene el 96,7% del F1 de los datos reales en los datasets completos y el 97,7% en los reducidos, las medias más altas. Ningún generador alcanza lo real en ninguno de los 16 escenarios, y los tres del framework no se distinguen en los completos (p = 0,87).</p>
+          </li>
+          <li class="cartao">
+            <p class="hipoteses__id"><b>H2</b> Régimen de los datos<span class="estado estado--parcial">Parcialmente apoyada</span></p>
+            <h4>Menos características favorecen a la WGAN-GP</h4>
+            <p>Respecto a la referencia real, gana en 7 de 7 familias de datasets, 4,2 puntos en promedio, y queda primera entre los tres del framework en 7 de los 8 reducidos. El efecto no se extiende al TVAE, y la ganancia pierde significancia con la corrección de Holm (p = 0,063).</p>
+          </li>
+          <li class="cartao">
+            <p class="hipoteses__id"><b>H3</b> Fidelidad<span class="estado estado--apoiada">Apoyada*</span></p>
+            <h4>La distancia media no acompaña a la utilidad</h4>
+            <p>Entre los tres del framework, la distancia euclidiana señaló el generador más útil en 3 de los 16 escenarios, cuando el azar acertaría cerca de 5. La MMD, que compara distribuciones enteras, acertó en 14.</p>
+          </li>
+          <li class="cartao">
+            <p class="hipoteses__id"><b>H4</b> Plausibilidad<span class="estado estado--apoiada">Apoyada*</span></p>
+            <h4>Plausible no quiere decir diverso</h4>
+            <p>Cuantas menos características raras produce un generador, más supera el <span class="sem-quebra">TR–TS</span> al <span class="sem-quebra">TS–TR</span> (ρ = −0,54): las muestras convencen al detector, pero le enseñan poco. En el LDM, la diferencia media llega a 7,2 puntos en los reducidos.</p>
+          </li>
         </ol>
+        <p class="nota">* Exploratorias: formuladas después de examinar las distancias.</p>
 
-        <figure class="figura cartao">
-          <img src="../assets/img/hm-cmp.webp" width="1295" height="391" loading="lazy" alt="Cinco mapas de calor de 150 muestras maliciosas de DefenseDroid Degree: datos reales, autoencoder, difusión latente, WGAN-GP y VAE. A la izquierda de cada panel, características frecuentes; a la derecha, raras. El VAE cubre el 77% de las características raras y tiene la mayor distancia euclidiana; el autoencoder cubre el 32% y tiene la menor.">
-          <figcaption>DefenseDroid Degree, fold 1: 150 muestras maliciosas, características frecuentes a la izquierda y raras (prevalencia inferior al 5%) a la derecha. Ordenados por la distancia euclidiana, los paneles muestran el efecto: quien cubre más características raras queda más lejos de los datos reales, y es más útil.</figcaption>
-        </figure>
+        <h3 class="subtitulo">¿Qué medida señala el generador más útil?</h3>
+        <p class="secao__intro">En cuántos de los 16 escenarios el generador más cercano a los datos reales, según cada medida, es también el más útil. La línea discontinua marca el acierto esperado al azar.</p>
+        <div class="graficos">
+          <figure class="grafico cartao" aria-labelledby="medidas-tres">
+            <h4 id="medidas-tres">Entre los tres generadores del framework</h4>
+            <p class="grafico__sub">Al azar: 5,3 de 16</p>
+            <ul class="pontos pontos--barras">
+              <li class="pontos__linha"><span class="pontos__nome">MMD</span><span class="pontos__trilha"><button type="button" class="pontos__marca barra" style="--fim: 87.5%" data-x="43.75%" aria-label="MMD: 14 aciertos en 16 escenarios, 6 en los completos y 8 en los reducidos" data-dica="6 en los completos, 8 en los reducidos"></button><span class="pontos__ref" style="left: 33.33%"></span></span><span class="pontos__valor">14</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">Error de prevalencia</span><span class="pontos__trilha"><button type="button" class="pontos__marca barra" style="--fim: 81.25%" data-x="40.62%" aria-label="Error de prevalencia: 13 aciertos en 16 escenarios, 5 en los completos y 8 en los reducidos" data-dica="5 en los completos, 8 en los reducidos"></button><span class="pontos__ref" style="left: 33.33%"></span></span><span class="pontos__valor">13</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">C2ST</span><span class="pontos__trilha"><button type="button" class="pontos__marca barra" style="--fim: 56.25%" data-x="28.12%" aria-label="C2ST: 9 aciertos en 16 escenarios, 4 en los completos y 5 en los reducidos" data-dica="4 en los completos, 5 en los reducidos"></button><span class="pontos__ref" style="left: 33.33%"></span></span><span class="pontos__valor">9</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">Distancia de Jaccard</span><span class="pontos__trilha"><button type="button" class="pontos__marca barra barra--distancia" style="--fim: 25%" data-x="22%" aria-label="Distancia de Jaccard: 4 aciertos en 16 escenarios, 4 en los completos y 0 en los reducidos" data-dica="4 en los completos, 0 en los reducidos"></button><span class="pontos__ref" style="left: 33.33%"></span></span><span class="pontos__valor">4</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">Distancia euclidiana</span><span class="pontos__trilha"><button type="button" class="pontos__marca barra barra--distancia" style="--fim: 18.75%" data-x="22%" aria-label="Distancia euclidiana: 3 aciertos en 16 escenarios, 3 en los completos y 0 en los reducidos" data-dica="3 en los completos, 0 en los reducidos"></button><span class="pontos__ref" style="left: 33.33%"></span></span><span class="pontos__valor">3</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">Distancia de Hamming</span><span class="pontos__trilha"><button type="button" class="pontos__marca barra barra--distancia" style="--fim: 12.5%" data-x="22%" aria-label="Distancia de Hamming: 2 aciertos en 16 escenarios, 2 en los completos y 0 en los reducidos" data-dica="2 en los completos, 0 en los reducidos"></button><span class="pontos__ref" style="left: 33.33%"></span></span><span class="pontos__valor">2</span></li>
+            </ul>
+            <div class="pontos__eixo pontos__eixo--barras" aria-hidden="true"><span>0</span><span>8</span><span>16</span></div>
+          </figure>
+          <figure class="grafico cartao" aria-labelledby="medidas-seis">
+            <h4 id="medidas-seis">Entre los seis generadores, con los del SDV</h4>
+            <p class="grafico__sub">Al azar: 2,7 de 16</p>
+            <ul class="pontos pontos--barras">
+              <li class="pontos__linha"><span class="pontos__nome">MMD</span><span class="pontos__trilha"><button type="button" class="pontos__marca barra" style="--fim: 87.5%" data-x="43.75%" aria-label="MMD: 14 aciertos en 16 escenarios, 6 en los completos y 8 en los reducidos" data-dica="6 en los completos, 8 en los reducidos"></button><span class="pontos__ref" style="left: 16.67%"></span></span><span class="pontos__valor">14</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">Error de prevalencia</span><span class="pontos__trilha"><button type="button" class="pontos__marca barra" style="--fim: 75%" data-x="37.5%" aria-label="Error de prevalencia: 12 aciertos en 16 escenarios, 4 en los completos y 8 en los reducidos" data-dica="4 en los completos, 8 en los reducidos"></button><span class="pontos__ref" style="left: 16.67%"></span></span><span class="pontos__valor">12</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">C2ST</span><span class="pontos__trilha"><button type="button" class="pontos__marca barra" style="--fim: 93.75%" data-x="46.88%" aria-label="C2ST: 15 aciertos en 16 escenarios, 7 en los completos y 8 en los reducidos" data-dica="7 en los completos, 8 en los reducidos"></button><span class="pontos__ref" style="left: 16.67%"></span></span><span class="pontos__valor">15</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">Distancia de Jaccard</span><span class="pontos__trilha"><button type="button" class="pontos__marca barra barra--distancia" style="--fim: 12.5%" data-x="22%" aria-label="Distancia de Jaccard: 2 aciertos en 16 escenarios, 2 en los completos y 0 en los reducidos" data-dica="2 en los completos, 0 en los reducidos"></button><span class="pontos__ref" style="left: 16.67%"></span></span><span class="pontos__valor">2</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">Distancia euclidiana</span><span class="pontos__trilha"><button type="button" class="pontos__marca barra barra--distancia" style="--fim: 0%" data-x="22%" aria-label="Distancia euclidiana: 0 aciertos en 16 escenarios, 0 en los completos y 0 en los reducidos" data-dica="0 en los completos, 0 en los reducidos"></button><span class="pontos__ref" style="left: 16.67%"></span></span><span class="pontos__valor">0</span></li>
+              <li class="pontos__linha"><span class="pontos__nome">Distancia de Hamming</span><span class="pontos__trilha"><button type="button" class="pontos__marca barra barra--distancia" style="--fim: 6.25%" data-x="22%" aria-label="Distancia de Hamming: 1 aciertos en 16 escenarios, 1 en los completos y 0 en los reducidos" data-dica="1 en los completos, 0 en los reducidos"></button><span class="pontos__ref" style="left: 16.67%"></span></span><span class="pontos__valor">1</span></li>
+            </ul>
+            <div class="pontos__eixo pontos__eixo--barras" aria-hidden="true"><span>0</span><span>8</span><span>16</span></div>
+          </figure>
+        </div>
+        <ul class="legenda-grafico" aria-label="Leyenda de los gráficos">
+          <li><span class="sinal sinal--distribuicao" aria-hidden="true"></span><span>Compara distribuciones</span></li>
+          <li><span class="sinal sinal--distancia" aria-hidden="true"></span><span>Distancia media entre pares de muestras</span></li>
+          <li><span class="sinal sinal--ref" aria-hidden="true"></span><span>Acierto esperado al azar</span></li>
+        </ul>
+        <p class="nota">Con seis generadores, elegir siempre el TVAE, sin medir nada, acertaría 12 de 16. Y parte de la ventaja de las medidas viene de descartar Copula y CTGAN, claramente peores en los completos.</p>
+
+        <h3 class="subtitulo">El más distante es el que más cubre lo raro</h3>
+        <p class="secao__intro">Cada fila es una aplicación maliciosa de DefenseDroid Degree; cada columna, una característica; en rojo, presente. A la izquierda de la línea discontinua están las 80 más frecuentes; a la derecha, 120 sorteadas entre las 2.531 raras, presentes en hasta el 5% de las aplicaciones.</p>
+        <div class="calor">
+          <figure class="cartao">
+            <span class="calor__quadro"><img src="../assets/img/calor-real.png" width="800" height="600" loading="lazy" alt="Matriz de 150 muestras reales: columnas frecuentes llenas a la izquierda y puntos dispersos en las raras, a la derecha."></span>
+            <figcaption><strong>Datos reales</strong><dl><div><dt>distancia euclidiana</dt><dd>20,56</dd></div><div><dt>F1</dt><dd>91,9%</dd></div></dl></figcaption>
+          </figure>
+          <figure class="cartao">
+            <span class="calor__quadro"><img src="../assets/img/calor-wgan-gp.png" width="800" height="600" loading="lazy" alt="Matriz de 150 muestras maliciosas generadas por WGAN-GP, con las características frecuentes a la izquierda y las raras a la derecha."></span>
+            <figcaption><strong>WGAN-GP</strong><dl><div><dt>distancia euclidiana</dt><dd>20,64</dd></div><div><dt>raras cubiertas</dt><dd>55%</dd></div><div><dt>F1</dt><dd>89,8%</dd></div></dl></figcaption>
+          </figure>
+          <figure class="cartao">
+            <span class="calor__quadro"><img src="../assets/img/calor-ldm.png" width="800" height="600" loading="lazy" alt="Matriz de 150 muestras maliciosas generadas por LDM, con las características frecuentes a la izquierda y las raras a la derecha."></span>
+            <figcaption><strong>LDM</strong><dl><div><dt>distancia euclidiana</dt><dd>20,82</dd></div><div><dt>raras cubiertas</dt><dd>45%</dd></div><div><dt>F1</dt><dd>88,9%</dd></div></dl></figcaption>
+          </figure>
+          <figure class="cartao">
+            <span class="calor__quadro"><img src="../assets/img/calor-vae.png" width="800" height="600" loading="lazy" alt="Matriz de 150 muestras maliciosas generadas por VAE, con las características frecuentes a la izquierda y las raras a la derecha."></span>
+            <figcaption><strong>VAE</strong><dl><div><dt>distancia euclidiana</dt><dd>23,06</dd></div><div><dt>raras cubiertas</dt><dd>77%</dd></div><div><dt>F1</dt><dd>87,8%</dd></div></dl></figcaption>
+          </figure>
+        </div>
+        <p class="nota">Raras cubiertas: cuántas de las 2.531 aparecen al menos una vez en el conjunto de muestras maliciosas del fold, y no solo en las 150 dibujadas. Solo 2 puntos de F1 separan a la WGAN-GP del VAE: la distancia media no mide diversidad.</p>
+
+        <h3 class="subtitulo">Mida la utilidad; compare distribuciones</h3>
+        <dl class="conclusao">
+          <div><dt>Cómo evaluar</dt><dd>Por la utilidad, contra una referencia real del mismo tamaño, con pruebas entre familias de datasets.</dd></div>
+          <div><dt>Qué generador usar</dt><dd>Depende de los datos: el TVAE tiene la mayor media en los completos; con menos características, la WGAN-GP es la que más gana.</dd></div>
+          <div><dt>Qué evitar</dt><dd>La distancia media. La MMD acierta 14 de 16 y orienta la elección, pero no sustituye al <span class="sem-quebra">TS–TR</span>.</dd></div>
+        </dl>
+        <p class="conclusao__fecho">Nueve trabajos, de 2023 a 2026, construyeron este protocolo. <a href="#trajetoria">Volver a la línea de tiempo</a></p>
       </section>
 
 
       <section class="faixa secao" id="mapa" aria-labelledby="mapa-titulo">
         <p class="kicker">06 · Mapa</p>
         <h2 id="mapa-titulo">Veintiún trabajos y veinticuatro repositorios, una sola red</h2>
-        <p class="secao__intro">Todos los artículos y repositorios en los que participó Angelo, por tema y año. Pase el ratón o el foco del teclado sobre un elemento para resaltar lo que está conectado con él; haga clic para ver la referencia completa.</p>
+        <p class="secao__intro">Todos los artículos y repositorios en los que participó Angelo, por tema y año. Pase el ratón o el foco del teclado sobre un elemento para resaltar los trabajos y repositorios conectados con él; haga clic para ver la referencia completa.</p>
         <div class="filtros" role="group" aria-label="Filtrar el mapa">
           <button type="button" data-filtro="tudo" aria-pressed="true">Todo</button>
           <button type="button" data-filtro="paper" aria-pressed="false">Artículos</button>
@@ -485,13 +1038,13 @@
           <div class="mapa__tema">
             <h3>Generación y evaluación de datos sintéticos</h3>
             <div class="mapa__ano"><span class="mapa__ano-rotulo">Hasta 2023</span><ul>
-              <li><a class="no no--repo" href="#repo-droidaugmentor" data-no="r-droidaug" data-ligacoes="p-hp24">DroidAugmentor</a></li>
+              <li><a class="no no--repo" href="#repo-droidaugmentor" data-no="r-droidaug" data-ligacoes="p-sbseg24 p-hp24">DroidAugmentor</a></li>
             </ul></div>
             <div class="mapa__ano"><span class="mapa__ano-rotulo">2024</span><ul>
               <li><a class="no no--paper" href="#pub-sbseg24" data-no="p-sbseg24" data-primeiro="sim" data-ligacoes="r-malsyngen-sf r-malsyngen">Estudio de caso con cGAN (SBSeg)</a></li>
-              <li><a class="no no--paper" href="#pub-malsyngen24" data-no="p-malsyngen24" data-primeiro="sim" data-ligacoes="r-malsyngen-sf r-malsyngen">MalSynGen (SBSeg, herramientas)</a></li>
-              <li><a class="no no--paper" href="#pub-hp24" data-no="p-hp24" data-primeiro="sim" data-ligacoes="r-wrseg24 r-droidaug r-mh-datasets">Hiperparámetros de DroidAugmentor (ERRC)</a></li>
-              <li><a class="no no--paper" href="#pub-gui24" data-no="p-gui24" data-ligacoes="r-gui r-malsyngen">GUI de MalSynGen (ERES)</a></li>
+              <li><a class="no no--paper" href="#pub-malsyngen24" data-no="p-malsyngen24" data-primeiro="sim" data-ligacoes="p-sbseg24 r-malsyngen-sf r-malsyngen">MalSynGen (SBSeg, herramientas)</a></li>
+              <li><a class="no no--paper" href="#pub-hp24" data-no="p-hp24" data-primeiro="sim" data-ligacoes="p-sbseg24 r-wrseg24 r-droidaug r-mh-datasets">Hiperparámetros de DroidAugmentor (ERRC)</a></li>
+              <li><a class="no no--paper" href="#pub-gui24" data-no="p-gui24" data-ligacoes="p-malsyngen24 r-gui r-malsyngen">GUI de MalSynGen (ERES)</a></li>
               <li><a class="no no--repo" href="#repo-malsyngen-sf" data-no="r-malsyngen-sf">SBSegSF24/MalSynGen</a></li>
               <li><a class="no no--repo" href="#repo-malsyngen" data-no="r-malsyngen">MalwareDataLab/MalSynGen</a></li>
               <li><a class="no no--repo" href="#repo-wrseg24" data-no="r-wrseg24">WRSeg24-DroidAugmentor</a></li>
@@ -499,16 +1052,16 @@
               <li><a class="no no--repo" href="#repo-syntheticocean" data-no="r-synocean">SyntheticOceanAI</a></li>
             </ul></div>
             <div class="mapa__ano"><span class="mapa__ano-rotulo">2025</span><ul>
-              <li><a class="no no--paper" href="#pub-maldatagen25" data-no="p-maldatagen25" data-ligacoes="r-maldatagen r-synocean r-mh-datasets">MalDataGen (SBSeg, herramientas)</a></li>
-              <li><a class="no no--paper" href="#pub-supermetrica25" data-no="p-supermetrica25" data-ligacoes="r-maldatagen">Supermétrica (SBSeg)</a></li>
-              <li><a class="no no--paper" href="#pub-supermetric25" data-no="p-supermetric25" data-ligacoes="r-maldatagen">Super-Metric en MalDataGen (ERRC)</a></li>
+              <li><a class="no no--paper" href="#pub-maldatagen25" data-no="p-maldatagen25" data-ligacoes="p-jbcs26 p-malsyngen24 r-maldatagen r-synocean r-mh-datasets">MalDataGen (SBSeg, herramientas)</a></li>
+              <li><a class="no no--paper" href="#pub-supermetrica25" data-no="p-supermetrica25" data-ligacoes="p-maldatagen25 r-maldatagen">Supermétrica (SBSeg)</a></li>
+              <li><a class="no no--paper" href="#pub-supermetric25" data-no="p-supermetric25" data-ligacoes="p-maldatagen25 p-supermetrica25 r-maldatagen">Super-Metric en MalDataGen (ERRC)</a></li>
               <li><a class="no no--repo" href="#repo-maldatagen" data-no="r-maldatagen">MalDataGen</a></li>
               <li><a class="no no--repo" href="#repo-datasets-jbcs" data-no="r-datasets-jbcs">Datasets-JBCS</a></li>
               <li><a class="no no--repo" href="#repo-additional" data-no="r-additional">Maldatagen_additional_metrics</a></li>
             </ul></div>
             <div class="mapa__ano"><span class="mapa__ano-rotulo">2026</span><ul>
-              <li><a class="no no--paper" href="#pub-jbcs26" data-no="p-jbcs26" data-primeiro="sim" data-ligacoes="r-malsyngen r-datasets-jbcs">Synthetic Data (JBCS)</a></li>
-              <li><a class="no no--paper no--principal" href="#benchmark" data-no="p-benchmark" data-ligacoes="r-maldatagen r-additional r-mh30plus r-mh-datasets">Benchmark de generadores (en preparación)</a></li>
+              <li><a class="no no--paper" href="#pub-jbcs26" data-no="p-jbcs26" data-primeiro="sim" data-ligacoes="p-sbseg24 p-malsyngen24 p-hp24 r-malsyngen r-datasets-jbcs">Synthetic Data (JBCS)</a></li>
+              <li><a class="no no--paper no--principal" href="#benchmark" data-no="p-benchmark" data-primeiro="sim" data-ligacoes="p-maldatagen25 p-supermetrica25 p-supermetric25 p-statrank26 p-mhautoml26 p-balancing26 r-maldatagen r-additional r-mh30plus r-mh-datasets">Benchmark de generadores (en preparación)</a></li>
             </ul></div>
           </div>
 
@@ -523,14 +1076,14 @@
               <li><a class="no no--repo no--sem-codigo" href="#repo-mhautoml" data-no="r-mhautoml">MH-AutoML</a></li>
             </ul></div>
             <div class="mapa__ano"><span class="mapa__ano-rotulo">2025</span><ul>
-              <li><a class="no no--paper" href="#pub-tune3" data-no="p-tune3" data-ligacoes="r-tune3 r-maldatagen">Tune3 (ERRC)</a></li>
+              <li><a class="no no--paper" href="#pub-tune3" data-no="p-tune3" data-ligacoes="p-hp24 r-tune3 r-maldatagen">Tune3 (ERRC)</a></li>
               <li><a class="no no--repo" href="#repo-tune3" data-no="r-tune3">Tune3</a></li>
             </ul></div>
             <div class="mapa__ano"><span class="mapa__ano-rotulo">2026</span><ul>
-              <li><a class="no no--paper" href="#pub-sigapi26" data-no="p-sigapi26" data-ligacoes="r-sigapi">SigAPI AutoCraft (JBCS)</a></li>
+              <li><a class="no no--paper" href="#pub-sigapi26" data-no="p-sigapi26" data-ligacoes="p-sigapi24 r-sigapi">SigAPI AutoCraft (JBCS)</a></li>
               <li><a class="no no--paper" href="#pub-mhautoml26" data-no="p-mhautoml26" data-ligacoes="r-mhautoml">MH-AutoML (JBCS)</a></li>
-              <li><a class="no no--paper" href="#pub-statrank26" data-no="p-statrank26" data-ligacoes="r-mh30plus">Statistical Ranking (SBSeg)</a></li>
-              <li><a class="no no--paper" href="#pub-balancing26" data-no="p-balancing26" data-ligacoes="r-mh30plus r-additional">When Balancing Harms (SBSeg)</a></li>
+              <li><a class="no no--paper" href="#pub-statrank26" data-no="p-statrank26" data-ligacoes="p-sigapi24 r-mh30plus">Statistical Ranking (SBSeg)</a></li>
+              <li><a class="no no--paper" href="#pub-balancing26" data-no="p-balancing26" data-ligacoes="p-maldatagen25 r-mh30plus r-additional">When Balancing Harms (SBSeg)</a></li>
               <li><a class="no no--repo" href="#repo-mh30plus" data-no="r-mh30plus">datasets-mh30plus</a></li>
               <li><a class="no no--repo" href="#repo-fsp" data-no="r-fsp">feature_selection_pipeline</a></li>
             </ul></div>
@@ -541,7 +1094,7 @@
             <div class="mapa__ano"><span class="mapa__ano-rotulo">Hasta 2023</span><ul></ul></div>
             <div class="mapa__ano"><span class="mapa__ano-rotulo">2024</span><ul>
               <li><a class="no no--paper" href="#pub-dind24" data-no="p-dind24">Docker in Docker (PDP)</a></li>
-              <li><a class="no no--paper" href="#pub-cloud24" data-no="p-cloud24" data-ligacoes="r-api r-worker r-sdk r-site-mdl">Cloud AutoDroid (ERES)</a></li>
+              <li><a class="no no--paper" href="#pub-cloud24" data-no="p-cloud24" data-ligacoes="p-malsyngen24 r-api r-worker r-sdk r-site-mdl">Cloud AutoDroid (ERES)</a></li>
               <li><a class="no no--repo" href="#repo-site-mdl" data-no="r-site-mdl">malwaredatalab.github.io</a></li>
               <li><a class="no no--repo no--sem-codigo" href="#repo-api" data-no="r-api">autodroid-api</a></li>
               <li><a class="no no--repo no--sem-codigo" href="#repo-worker" data-no="r-worker">autodroid-worker</a></li>
@@ -553,7 +1106,7 @@
               <li><a class="no no--repo" href="#repo-net2d" data-no="r-net2d">net2d</a></li>
             </ul></div>
             <div class="mapa__ano"><span class="mapa__ano-rotulo">2026</span><ul>
-              <li><a class="no no--paper" href="#pub-datalab26" data-no="p-datalab26" data-ligacoes="r-api r-worker r-sdk r-watch-server r-watch-client r-site-mdl r-malsyngen r-gui">Malware DataLab (informe de la RNP)</a></li>
+              <li><a class="no no--paper" href="#pub-datalab26" data-no="p-datalab26" data-ligacoes="p-gui24 p-cloud24 r-api r-worker r-sdk r-watch-server r-watch-client r-site-mdl r-malsyngen r-gui">Malware DataLab (informe de la RNP)</a></li>
               <li><a class="no no--paper" href="#pub-netsecbed26" data-no="p-netsecbed26">NetSecBed (SBCUP)</a></li>
             </ul></div>
           </div>
@@ -577,12 +1130,12 @@
       <section class="faixa secao" id="publicacoes" aria-labelledby="publicacoes-titulo">
         <p class="kicker">07 · Publicaciones</p>
         <h2 id="publicacoes-titulo">Todas las publicaciones</h2>
-        <p class="secao__intro">Veinte trabajos publicados entre 2024 y 2026, cinco con Angelo como primer autor, además del manuscrito del benchmark. Los PDF están en las páginas de los DOI, en acceso abierto en SBC OpenLib, excepto el del PDP (IEEE).</p>
+        <p class="secao__intro">Veinte trabajos publicados entre 2024 y 2026, cinco de ellos con Angelo como primer autor, como en el manuscrito del benchmark, aún en preparación. Los PDF están en las páginas de los DOI, en acceso abierto en SBC OpenLib, excepto el del PDP (IEEE).</p>
         <div class="publicacoes">
           <h3>2026</h3>
           <ol class="ref-lista">
-            <li class="ref" id="pub-jbcs26"><span class="ref__titulo">Synthetic Data: AI's New Weapon Against Android Malware</span><span class="ref__autores"><b>Angelo Gaspar Diniz Nogueira</b>, Kayuã Oleques Paim, Hendrio Bragança, Rodrigo Brandão Mansilha, Diego Kreutz.</span> <span class="ref__local">Journal of the Brazilian Computer Society, v. 32, p. 1047–1060.</span><p class="ref__resumo">La metodología MalSynGen: una cGAN que genera datos tabulares sintéticos preservando propiedades estadísticas de los datos reales, evaluada en fidelidad, utilidad y costo computacional en seis datasets.</p><span class="ref__extra"><a href="https://doi.org/10.5753/jbcs.2026.5655" target="_blank" rel="noopener">DOI 10.5753/jbcs.2026.5655</a><a href="https://arxiv.org/abs/2511.19649" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/MalwareDataLab/MalSynGen" target="_blank" rel="noopener">código</a></span></li>
-            <li class="ref" id="pub-statrank26"><span class="ref__titulo">Statistical Ranking: A Voting-Based Ensemble Approach to Feature Selection in Android Malware Detection</span><span class="ref__autores">Anna Luiza Gomes da Silva, Lucas Ferreira Areias de Oliveira, <b>Angelo Diniz</b>, Diego Kreutz, Dionatan R. Schmidt, Rodrigo Mansilha, Kayuã Oleques Paim.</span> <span class="ref__local">SBSeg 2026, p. 1118–1133.</span><p class="ref__resumo">Selección de características por consenso de tres criterios: elimina del 89,8% al 99,6% de las características en 11 datasets, con una caída mediana del recall de 0,04.</p><span class="ref__extra"><a href="https://doi.org/10.5753/sbseg.2026.29203" target="_blank" rel="noopener">DOI 10.5753/sbseg.2026.29203</a><a href="https://github.com/AILabs4All/datasets-mh30plus" target="_blank" rel="noopener">datos</a></span></li>
+            <li class="ref" id="pub-jbcs26"><span class="ref__titulo">Synthetic Data: AI's New Weapon Against Android Malware</span><span class="ref__autores"><b>Angelo Gaspar Diniz Nogueira</b>, Kayuã Oleques Paim, Hendrio Bragança, Rodrigo Brandão Mansilha, Diego Kreutz.</span> <span class="ref__local">Journal of the Brazilian Computer Society, v. 32, p. 1047–1060.</span><p class="ref__resumo">La metodología MalSynGen: una cGAN que genera datos tabulares sintéticos preservando propiedades estadísticas de los datos reales, evaluada en fidelidad, utilidad y costo computacional en seis datasets.</p><span class="ref__extra"><a href="https://doi.org/10.5753/jbcs.2026.5655" target="_blank" rel="noopener">DOI 10.5753/jbcs.2026.5655</a><a href="https://arxiv.org/abs/2511.19649" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/MalwareDataLab/MalSynGen" target="_blank" rel="noopener">código</a><a href="#trabalho-metodologia">en la línea de tiempo</a></span></li>
+            <li class="ref" id="pub-statrank26"><span class="ref__titulo">Statistical Ranking: A Voting-Based Ensemble Approach to Feature Selection in Android Malware Detection</span><span class="ref__autores">Anna Luiza Gomes da Silva, Lucas Ferreira Areias de Oliveira, <b>Angelo Diniz</b>, Diego Kreutz, Dionatan R. Schmidt, Rodrigo Mansilha, Kayuã Oleques Paim.</span> <span class="ref__local">SBSeg 2026, p. 1118–1133.</span><p class="ref__resumo">Selección de características por consenso de tres criterios: elimina del 89,8% al 99,6% de las características en 11 datasets, con una caída mediana del recall de 0,04.</p><span class="ref__extra"><a href="https://doi.org/10.5753/sbseg.2026.29203" target="_blank" rel="noopener">DOI 10.5753/sbseg.2026.29203</a><a href="https://github.com/AILabs4All/datasets-mh30plus" target="_blank" rel="noopener">datos</a><a href="#trabalho-ranking">en la línea de tiempo</a></span></li>
             <li class="ref" id="pub-balancing26"><span class="ref__titulo">When Balancing Harms: Structural Conditions That Degrade Android Malware Detection After Class Imbalance Correction</span><span class="ref__autores">Lucas Ferreira Areias de Oliveira, Anna Luiza Gomes da Silva, <b>Angelo Diniz</b>, Diego Kreutz, Dionatan R. Schmidt, Rodrigo Mansilha, Kayuã Oleques Paim.</span> <span class="ref__local">SBSeg 2026, p. 1324–1339.</span><p class="ref__resumo">La reducción de dimensionalidad seguida de balanceo mejora 7 de 11 datasets, pero el balanceo empeora 4, sobre todo con alta dispersión o poca diversidad.</p><span class="ref__extra"><a href="https://doi.org/10.5753/sbseg.2026.29256" target="_blank" rel="noopener">DOI 10.5753/sbseg.2026.29256</a></span></li>
             <li class="ref" id="pub-mhautoml26"><span class="ref__titulo">Interpretable by Design: MH-AutoML for Transparent and Efficient Android Malware Detection without Compromising Performance</span><span class="ref__autores">Joner Assolin, Gabriel Canto, Diego Kreutz, Hendrio Bragança, Eduardo Feitosa, <b>Angelo Nogueira</b>, Vanderson Rocha.</span> <span class="ref__local">Journal of the Brazilian Computer Society, p. 2152–2182.</span><p class="ref__resumo">AutoML basado en metaheurísticas para la detección de malware Android, con interpretabilidad y trazabilidad de experimentos, comparado con siete frameworks de AutoML.</p><span class="ref__extra"><a href="https://doi.org/10.5753/jbcs.2026.6185" target="_blank" rel="noopener">DOI 10.5753/jbcs.2026.6185</a></span></li>
             <li class="ref" id="pub-sigapi26"><span class="ref__titulo">Generalizing Feature Selection in Android Malware Detection: The SigAPI AutoCraft Approach</span><span class="ref__autores">Vanderson Rocha, Laura Tschiedel, Diego Kreutz, Hendrio Bragança, Joner Assolin, Rodrigo Brandão Mansilha, Silvio E. Quincozes, <b>Angelo Gaspar Diniz Nogueira</b>.</span> <span class="ref__local">Journal of the Brazilian Computer Society, p. 250–263.</span><p class="ref__resumo">Versión automatizada de SigAPI: ganancia del 5% al 15% en el MCC y una reducción de características hasta 7,6 veces mayor en diez datasets.</p><span class="ref__extra"><a href="https://doi.org/10.5753/jbcs.2026.6043" target="_blank" rel="noopener">DOI 10.5753/jbcs.2026.6043</a></span></li>
@@ -592,19 +1145,19 @@
 
           <h3>2025</h3>
           <ol class="ref-lista">
-            <li class="ref" id="pub-maldatagen25"><span class="ref__titulo">MalDataGen: A Modular Framework for Synthetic Tabular Data Generation in Malware Detection</span><span class="ref__autores">Kayuã Oleques Paim, <b>Angelo Gaspar Diniz Nogueira</b>, Diego Kreutz, Weverton Cordeiro, Rodrigo Brandão Mansilha.</span> <span class="ref__local">SBSeg 2025, Salón de Herramientas, p. 38–47.</span><p class="ref__resumo">Framework abierto y modular de modelos generativos (WGAN-GP, VQ-VAE y otros) con validación doble TR–TS y TS–TR y siete clasificadores.</p><span class="ref__extra"><span class="selo">Mejor herramienta</span><a href="https://doi.org/10.5753/sbseg_estendido.2025.12113" target="_blank" rel="noopener">DOI 10.5753/sbseg_estendido.2025.12113</a><a href="https://arxiv.org/abs/2511.00361" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/SBSeg25/MalDataGen" target="_blank" rel="noopener">código</a></span></li>
-            <li class="ref" id="pub-supermetrica25"><span class="ref__titulo">Além da Similaridade: Uma super-métrica Generalizável para Avaliação de Fidelidade em Dados Sintéticos de Malware</span><span class="ref__autores">Anna Luiza Gomes da Silva, <b>Angelo Gaspar Diniz Nogueira</b>, Diego Kreutz, Kayuã Oleques Paim, Rodrigo Brandão Mansilha, Celso Nobre da Fonseca.</span> <span class="ref__local">SBSeg 2025, p. 955–962.</span><p class="ref__resumo">Ocho medidas en cuatro dimensiones combinadas en una puntuación ponderada; desviación estándar de 0,026 frente a 0,083 de la similitud del coseno.</p><span class="ref__extra"><a href="https://doi.org/10.5753/sbseg.2025.11451" target="_blank" rel="noopener">DOI 10.5753/sbseg.2025.11451</a></span></li>
-            <li class="ref" id="pub-supermetric25"><span class="ref__titulo">Reducing Instability in Synthetic Data Evaluation with a Super-Metric in MalDataGen</span><span class="ref__autores">Anna Luiza Gomes da Silva, Diego Kreutz, <b>Angelo Diniz</b>, Rodrigo Mansilha, Celso Nobre da Fonseca.</span> <span class="ref__local">ERRC 2025, p. 137–143.</span><p class="ref__resumo">La supermétrica integrada en MalDataGen, probada con diez modelos generativos y cinco datasets balanceados.</p><span class="ref__extra"><a href="https://doi.org/10.5753/errc.2025.17810" target="_blank" rel="noopener">DOI 10.5753/errc.2025.17810</a><a href="https://arxiv.org/abs/2511.16373" target="_blank" rel="noopener">arXiv</a></span></li>
-            <li class="ref" id="pub-tune3"><span class="ref__titulo">Tune3: Otimização Multiestágio de Hiperparâmetros com Redução de Custo e Maior Estabilidade em Modelos de Detecção</span><span class="ref__autores">Lucas Ferreira Areias de Oliveira, <b>Angelo Gaspar Diniz</b>, Diego Kreutz, Dionatan Schmidt, Rodrigo Mansilha.</span> <span class="ref__local">ERRC 2025, p. 165–171.</span><p class="ref__resumo">Inicialización informada, muestreo de extremos y refinamiento iterativo: iguala o supera a Random Search con hasta un 44% menos de tiempo.</p><span class="ref__extra"><a href="https://doi.org/10.5753/errc.2025.17793" target="_blank" rel="noopener">DOI 10.5753/errc.2025.17793</a><a href="https://tune3-hpo.github.io" target="_blank" rel="noopener">sitio del proyecto</a></span></li>
+            <li class="ref" id="pub-maldatagen25"><span class="ref__titulo">MalDataGen: A Modular Framework for Synthetic Tabular Data Generation in Malware Detection</span><span class="ref__autores">Kayuã Oleques Paim, <b>Angelo Gaspar Diniz Nogueira</b>, Diego Kreutz, Weverton Cordeiro, Rodrigo Brandão Mansilha.</span> <span class="ref__local">SBSeg 2025, Salón de Herramientas, p. 38–47.</span><p class="ref__resumo">Framework abierto y modular de modelos generativos (WGAN-GP, VQ-VAE y otros) con validación doble <span class="sem-quebra">TR–TS</span> y <span class="sem-quebra">TS–TR</span> y siete clasificadores.</p><span class="ref__extra"><span class="selo">Mejor herramienta</span><a href="https://doi.org/10.5753/sbseg_estendido.2025.12113" target="_blank" rel="noopener">DOI 10.5753/sbseg_estendido.2025.12113</a><a href="https://arxiv.org/abs/2511.00361" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/SBSeg25/MalDataGen" target="_blank" rel="noopener">código</a><a href="#trabalho-maldatagen">en la línea de tiempo</a></span></li>
+            <li class="ref" id="pub-supermetrica25"><span class="ref__titulo">Além da Similaridade: Uma super-métrica Generalizável para Avaliação de Fidelidade em Dados Sintéticos de Malware</span><span class="ref__autores">Anna Luiza Gomes da Silva, <b>Angelo Gaspar Diniz Nogueira</b>, Diego Kreutz, Kayuã Oleques Paim, Rodrigo Brandão Mansilha, Celso Nobre da Fonseca.</span> <span class="ref__local">SBSeg 2025, p. 955–962.</span><p class="ref__resumo">Ocho medidas en cuatro dimensiones combinadas en una puntuación ponderada; desviación estándar de 0,026 frente a 0,083 de la similitud del coseno.</p><span class="ref__extra"><a href="https://doi.org/10.5753/sbseg.2025.11451" target="_blank" rel="noopener">DOI 10.5753/sbseg.2025.11451</a><a href="#trabalho-supermetrica">en la línea de tiempo</a></span></li>
+            <li class="ref" id="pub-supermetric25"><span class="ref__titulo">Reducing Instability in Synthetic Data Evaluation with a Super-Metric in MalDataGen</span><span class="ref__autores">Anna Luiza Gomes da Silva, Diego Kreutz, <b>Angelo Diniz</b>, Rodrigo Mansilha, Celso Nobre da Fonseca.</span> <span class="ref__local">ERRC 2025, p. 137–143.</span><p class="ref__resumo">La supermétrica integrada en MalDataGen, probada con diez modelos generativos y cinco datasets balanceados.</p><span class="ref__extra"><a href="https://doi.org/10.5753/errc.2025.17810" target="_blank" rel="noopener">DOI 10.5753/errc.2025.17810</a><a href="https://arxiv.org/abs/2511.16373" target="_blank" rel="noopener">arXiv</a><a href="#trabalho-supermetrica">en la línea de tiempo</a></span></li>
+            <li class="ref" id="pub-tune3"><span class="ref__titulo">Tune3: Otimização Multiestágio de Hiperparâmetros com Redução de Custo e Maior Estabilidade em Modelos de Detecção</span><span class="ref__autores">Lucas Ferreira Areias de Oliveira, <b>Angelo Gaspar Diniz</b>, Diego Kreutz, Dionatan Schmidt, Rodrigo Mansilha.</span> <span class="ref__local">ERRC 2025, p. 165–171.</span><p class="ref__resumo">Inicialización informada, muestreo de extremos y refinamiento iterativo: iguala o supera a Random Search con hasta un 44% menos de tiempo.</p><span class="ref__extra"><span class="selo">Mención honorífica</span><a href="https://doi.org/10.5753/errc.2025.17793" target="_blank" rel="noopener">DOI 10.5753/errc.2025.17793</a><a href="https://tune3-hpo.github.io" target="_blank" rel="noopener">sitio del proyecto</a></span></li>
             <li class="ref" id="pub-integrity25"><span class="ref__titulo">Assessing the Security Coverage of the Google Play Integrity API on Android</span><span class="ref__autores">Francis Vargas, <b>Angelo Gaspar</b>, Diego Kreutz, Rodrigo Mansilha.</span> <span class="ref__local">ERRC 2025, p. 102–108.</span><p class="ref__resumo">La API detecta modificaciones en el dispositivo y en el binario, pero no la manipulación en tiempo de ejecución ni la repetición de solicitudes.</p><span class="ref__extra"><a href="https://doi.org/10.5753/errc.2025.17825" target="_blank" rel="noopener">DOI 10.5753/errc.2025.17825</a></span></li>
           </ol>
 
           <h3>2024</h3>
           <ol class="ref-lista">
-            <li class="ref" id="pub-sbseg24"><span class="ref__titulo">Geração de dados sintéticos tabulares para detecção de malware Android: um estudo de caso</span><span class="ref__autores"><b>Angelo Gaspar Diniz Nogueira</b>, Kayuã Oleques Paim, Hendrio Bragança, Rodrigo Mansilha, Diego Kreutz.</span> <span class="ref__local">SBSeg 2024, sesión principal, p. 808–814.</span><p class="ref__resumo">Tras una exploración empírica de hiperparámetros, una cGAN amplía cuatro datasets con datos fieles y útiles para clasificadores.</p><span class="ref__extra"><a href="https://doi.org/10.5753/sbseg.2024.241731" target="_blank" rel="noopener">DOI 10.5753/sbseg.2024.241731</a><a href="https://github.com/SBSegSF24/MalSynGen" target="_blank" rel="noopener">código</a></span></li>
-            <li class="ref" id="pub-malsyngen24"><span class="ref__titulo">MalSynGen: redes neurais artificiais na geração de dados tabulares sintéticos para detecção de malware</span><span class="ref__autores"><b>Angelo Gaspar Diniz Nogueira</b>, Kayuã Oleques Paim, Hendrio Bragança, Rodrigo Mansilha, Diego Kreutz.</span> <span class="ref__local">SBSeg 2024, Salón de Herramientas, p. 129–136.</span><p class="ref__resumo">La herramienta MalSynGen, evaluada en el aumento de dos datasets por fidelidad estadística y utilidad.</p><span class="ref__extra"><a href="https://doi.org/10.5753/sbseg_estendido.2024.243359" target="_blank" rel="noopener">DOI 10.5753/sbseg_estendido.2024.243359</a><a href="https://github.com/SBSegSF24/MalSynGen" target="_blank" rel="noopener">código</a></span></li>
+            <li class="ref" id="pub-sbseg24"><span class="ref__titulo">Geração de dados sintéticos tabulares para detecção de malware Android: um estudo de caso</span><span class="ref__autores"><b>Angelo Gaspar Diniz Nogueira</b>, Kayuã Oleques Paim, Hendrio Bragança, Rodrigo Mansilha, Diego Kreutz.</span> <span class="ref__local">SBSeg 2024, sesión principal, p. 808–814.</span><p class="ref__resumo">Tras una exploración empírica de hiperparámetros, una cGAN amplía cuatro datasets con datos fieles y útiles para clasificadores.</p><span class="ref__extra"><span class="selo">Mención honorífica</span><a href="https://doi.org/10.5753/sbseg.2024.241731" target="_blank" rel="noopener">DOI 10.5753/sbseg.2024.241731</a><a href="https://github.com/SBSegSF24/MalSynGen" target="_blank" rel="noopener">código</a><a href="#trabalho-cgan">en la línea de tiempo</a></span></li>
+            <li class="ref" id="pub-malsyngen24"><span class="ref__titulo">MalSynGen: redes neurais artificiais na geração de dados tabulares sintéticos para detecção de malware</span><span class="ref__autores"><b>Angelo Gaspar Diniz Nogueira</b>, Kayuã Oleques Paim, Hendrio Bragança, Rodrigo Mansilha, Diego Kreutz.</span> <span class="ref__local">SBSeg 2024, Salón de Herramientas, p. 129–136.</span><p class="ref__resumo">La herramienta MalSynGen, evaluada en el aumento de dos datasets por fidelidad estadística y utilidad.</p><span class="ref__extra"><span class="selo">Artefacto destacado</span><a href="https://doi.org/10.5753/sbseg_estendido.2024.243359" target="_blank" rel="noopener">DOI 10.5753/sbseg_estendido.2024.243359</a><a href="https://github.com/SBSegSF24/MalSynGen" target="_blank" rel="noopener">código</a><a href="#trabalho-malsyngen">en la línea de tiempo</a></span></li>
             <li class="ref" id="pub-sigapi24"><span class="ref__titulo">SigAPI AutoCraft: uma ferramenta de seleção de características com capacidade de generalização</span><span class="ref__autores">Laura C. Tschiedel, Vanderson Rocha, Diego Kreutz, Hendrio Bragança, Silvio E. Quincozes, <b>Angelo G. D. Nogueira</b>, Joner Assolin.</span> <span class="ref__local">SBSeg 2024, Salón de Herramientas, p. 169–176.</span><p class="ref__resumo">Selección de características con generalización incorporada, evaluada en diez datasets heterogéneos.</p><span class="ref__extra"><a href="https://doi.org/10.5753/sbseg_estendido.2024.243361" target="_blank" rel="noopener">DOI 10.5753/sbseg_estendido.2024.243361</a><a href="https://github.com/SBSegSF24/SigAPI-AutoCraft" target="_blank" rel="noopener">código</a></span></li>
-            <li class="ref" id="pub-hp24"><span class="ref__titulo">Otimização de hiperparâmetros da DroidAugmentor para geração de dados sintéticos de malware Android</span><span class="ref__autores"><b>Angelo Gaspar Diniz Nogueira</b>, Lucas Ferreira Areias de Oliveira, Anna Luiza Gomes da Silva, Diego Kreutz, Rodrigo Brandão Mansilha.</span> <span class="ref__local">ERRC 2024 (WRSeg), p. 141–147.</span><p class="ref__resumo">Impacto del dropout y del número de capas ocultas en 10 datasets, sobre utilidad, similitud, CPU y memoria.</p><span class="ref__extra"><span class="selo">Mejor artículo</span><a href="https://doi.org/10.5753/errc.2024.4676" target="_blank" rel="noopener">DOI 10.5753/errc.2024.4676</a><a href="https://github.com/MalwareDataLab/WRSeg24-DroidAugmentor" target="_blank" rel="noopener">código</a></span></li>
+            <li class="ref" id="pub-hp24"><span class="ref__titulo">Otimização de hiperparâmetros da DroidAugmentor para geração de dados sintéticos de malware Android</span><span class="ref__autores"><b>Angelo Gaspar Diniz Nogueira</b>, Lucas Ferreira Areias de Oliveira, Anna Luiza Gomes da Silva, Diego Kreutz, Rodrigo Brandão Mansilha.</span> <span class="ref__local">ERRC 2024 (WRSeg), p. 141–147.</span><p class="ref__resumo">Impacto del dropout y del número de capas ocultas en 10 datasets, sobre utilidad, similitud, CPU y memoria.</p><span class="ref__extra"><span class="selo">Mejor artículo</span><a href="https://doi.org/10.5753/errc.2024.4676" target="_blank" rel="noopener">DOI 10.5753/errc.2024.4676</a><a href="https://github.com/MalwareDataLab/WRSeg24-DroidAugmentor" target="_blank" rel="noopener">código</a><a href="#trabalho-hiperparametros">en la línea de tiempo</a></span></li>
             <li class="ref" id="pub-cloud24"><span class="ref__titulo">Cloud AutoDroid: uma Arquitetura de Backend para Executar Serviços de IA Generativa na Nuvem</span><span class="ref__autores">Luiz Felipe Laviola, <b>Angelo Gaspar Diniz Nogueira</b>, Diego Kreutz, Rodrigo Brandão Mansilha.</span> <span class="ref__local">ERES 2024, p. 258–267.</span><p class="ref__resumo">Arquitectura distribuida con virtualización ligera que ofrece herramientas de IA como servicio, con un estudio de caso en Malware DataLab.</p><span class="ref__extra"><a href="https://doi.org/10.5753/eres.2024.4302" target="_blank" rel="noopener">DOI 10.5753/eres.2024.4302</a><a href="https://github.com/MalwareDataLab/autodroid-api" target="_blank" rel="noopener">código</a></span></li>
             <li class="ref" id="pub-gui24"><span class="ref__titulo">Uma GUI para hackers do bem aprenderem sobre malwares sintéticos</span><span class="ref__autores">Leonardo Karling Sonco, <b>Angelo Nogueira</b>, Diego Kreutz, Rodrigo Brandão Mansilha.</span> <span class="ref__local">ERES 2024, p. 109–117.</span><p class="ref__resumo">Interfaz gráfica de MalSynGen para la enseñanza de la generación de datos sintéticos en Malware DataLab.</p><span class="ref__extra"><a href="https://doi.org/10.5753/eres.2024.4293" target="_blank" rel="noopener">DOI 10.5753/eres.2024.4293</a><a href="https://github.com/MalwareDataLab/GUI4MalSynGen" target="_blank" rel="noopener">código</a></span></li>
             <li class="ref" id="pub-sscad24"><span class="ref__titulo">Análise de Desempenho e Consumo Energético de Aplicações Recursivas em Ambientes OpenMP, CUDA e CUDA DP</span><span class="ref__autores"><b>Angelo Gaspar Diniz Nogueira</b>, Arthur Francisco Lorenzon, Claudio Schepke, Diego Kreutz.</span> <span class="ref__local">SSCAD 2024, p. 264–275.</span><p class="ref__resumo">CUDA Dynamic Parallelism reduce hasta 23 veces el tiempo y 7 veces la energía en aplicaciones del tipo Mergesort.</p><span class="ref__extra"><a href="https://doi.org/10.5753/sscad.2024.244712" target="_blank" rel="noopener">DOI 10.5753/sscad.2024.244712</a></span></li>
@@ -657,11 +1210,11 @@
         <p class="kicker">09 · Premios</p>
         <h2 id="premios-titulo">Seis reconocimientos en dos años</h2>
         <ul class="premios">
-          <li class="cartao"><strong>Mejor herramienta</strong><span>XXV Salón de Herramientas del SBSeg 2025, con MalDataGen.</span></li>
-          <li class="cartao"><strong>Mejor artículo</strong><span>WRSeg 2024, con la optimización de hiperparámetros de DroidAugmentor.</span></li>
-          <li class="cartao"><strong>Mención honorífica</strong><span>Sesión principal del SBSeg 2024.</span></li>
-          <li class="cartao"><strong>Artefacto destacado</strong><span>SBSeg 2024.</span></li>
-          <li class="cartao"><strong>Mención honorífica</strong><span>Sesión principal del WRSeg 2025.</span></li>
+          <li class="cartao"><strong>Mejor herramienta</strong><span>XXV Salón de Herramientas del SBSeg 2025, con <a href="#trabalho-maldatagen">MalDataGen</a>.</span></li>
+          <li class="cartao"><strong>Mejor artículo</strong><span>WRSeg 2024, con la <a href="#trabalho-hiperparametros">optimización de hiperparámetros de DroidAugmentor</a>.</span></li>
+          <li class="cartao"><strong>Mención honorífica</strong><span>Sesión principal del SBSeg 2024, con el <a href="#trabalho-cgan">estudio de caso de la cGAN</a>.</span></li>
+          <li class="cartao"><strong>Artefacto destacado</strong><span>SBSeg 2024, con la herramienta <a href="#trabalho-malsyngen">MalSynGen</a>.</span></li>
+          <li class="cartao"><strong>Mención honorífica</strong><span>Sesión principal del WRSeg 2025, con <a href="#pub-tune3">Tune3</a>.</span></li>
           <li class="cartao"><strong>Revisor destacado</strong><span>VIII Salón de Herramientas del SBSeg 2024.</span></li>
         </ul>
       </section>

@@ -436,10 +436,10 @@ function atualizarFolds(e, t) {
 const BARRAS = [
   { nome: "WGAN-GP", valor: 85.91, mdg: true },
   { nome: "VAE", valor: 86.92, mdg: true },
-  { nome: "LDM", valor: 81.99, mdg: true },
-  { nome: "TVAE", valor: 88.58, mdg: false },
-  { nome: "CTGAN", valor: 52.81, mdg: false },
-  { nome: "Copula", valor: 69.7, mdg: false },
+  { nome: "LDM", valor: 85.1, mdg: true },
+  { nome: "TVAE", valor: 89.47, mdg: false },
+  { nome: "CTGAN", valor: 56.38, mdg: false },
+  { nome: "Copula", valor: 71.05, mdg: false },
 ];
 const REFERENCIA = 92.5;
 const ESCALA_F1 = 0.11;

@@ -19,7 +19,7 @@
 
     "s1-rot": { en: "Master's thesis", es: "Tesis de maestría" },
     "s1-titulo": { en: "Synthetic data against Android malware", es: "Datos sintéticos contra el malware Android" },
-    "s1-sub": { en: "From the first cGAN to MalDataGen", es: "De la primera cGAN a MalDataGen" },
+    "s1-sub": { en: "From the first cGAN to the benchmark", es: "De la primera cGAN al benchmark" },
     "s1-inst": {
       en: "Master's in Software Engineering, UNIPAMPA, 2024 to 2026",
       es: "Maestría en Ingeniería de Software, UNIPAMPA, 2024 a 2026",
@@ -70,10 +70,10 @@
       es: "Framework abierto y modular para generar y evaluar datos tabulares sintéticos",
     },
     "s5-a": {
-      en: "6 generators: cGAN, WGAN-GP, autoencoder, VAE, VQ-VAE and latent diffusion",
-      es: "6 generadores: cGAN, WGAN-GP, autoencoder, VAE, VQ-VAE y difusión latente",
+      en: "7 generators of its own, from GANs to latent diffusion",
+      es: "7 generadores propios, de GAN a difusión latente",
     },
-    "s5-b": { en: "SDV baselines through the same interface", es: "Baselines de SDV con la misma interfaz" },
+    "s5-b": { en: "Plus 3 from SDV, through the same interface", es: "Más 3 del SDV, con la misma interfaz" },
     "s5-c": { en: "TR–TS and TS–TR evaluation with 7 classifiers", es: "Evaluación TR–TS y TS–TR con 7 clasificadores" },
 
     "s6-rot": { en: "Contributions", es: "Contribuciones" },
@@ -116,19 +116,19 @@
     },
     "s7-d": {
       en: "8 datasets, 141 to 6,002 binary features, 5 folds, 7 classifiers",
-      es: "8 datasets, de 141 a 6.002 features binarias, 5 folds, 7 clasificadores",
+      es: "8 datasets, de 141 a 6.002 características binarias, 5 folds, 7 clasificadores",
     },
 
     "s8-rot": { en: "Results", es: "Resultados" },
-    "s8-num": { en: "93–96%", es: "93–96%" },
+    "s8-num": { en: "97%", es: "97%" },
     "s8-titulo": { en: "of the real-data reference", es: "de la referencia real" },
     "s8-a": {
-      en: "VAE, WGAN-GP and TVAE tie at the top, with no significant difference",
-      es: "VAE, WGAN-GP y TVAE empatan en la cima, sin diferencia significativa",
+      en: "With TVAE; the three from MalDataGen reach 92% to 94%",
+      es: "Con el TVAE; los tres de MalDataGen quedan entre el 92% y el 94%",
     },
     "s8-b": {
-      en: "With feature selection, WGAN-GP leads in 7 of 8 datasets",
-      es: "Con selección de características, WGAN-GP lidera en 7 de 8 datasets",
+      en: "With fewer columns, WGAN-GP leads the three in 7 of 8 datasets",
+      es: "Con menos columnas, WGAN-GP lidera a los tres en 7 de 8 datasets",
     },
     "s8-leg-sdv": { en: "SDV, default settings", es: "SDV, configuración predeterminada" },
     "s8-leg-ref": { en: "Real-data reference (TR–TR)", es: "Referencia real (TR–TR)" },
@@ -144,17 +144,14 @@
       es: "La distancia media premia a quien olvida lo raro",
     },
     "s9-a": {
-      en: "The closest generator was the most useful in only 3 of 8 full datasets",
-      es: "El generador más cercano fue el más útil en solo 3 de 8 datasets completos",
+      en: "The closest of the three generators was the most useful in only 3 of 16 scenarios",
+      es: "El más cercano de los tres generadores fue el más útil en solo 3 de 16 casos",
     },
-    "s9-b": {
-      en: "MMD got it right in 7 of 8 full and 8 of 8 reduced",
-      es: "La MMD acertó en 7 de 8 completos y 8 de 8 reducidos",
-    },
-    "s9-c": { en: "Fidelity filters, utility decides.", es: "La fidelidad descarta, la utilidad decide." },
+    "s9-b": { en: "MMD compares distributions: 14 of 16", es: "La MMD compara distribuciones y acertó 14 de 16" },
+    "s9-c": { en: "Measure utility; compare distributions.", es: "Mida la utilidad; compare distribuciones." },
 
     "s10-rot": { en: "Output", es: "Producción" },
-    "s10-titulo": { en: "Three years of open work", es: "Tres años de trabajo abierto" },
+    "s10-titulo": { en: "Open work, from 2023 to 2026", es: "Trabajo abierto, de 2023 a 2026" },
     "s10-a": { en: "publications", es: "publicaciones" },
     "s10-b": { en: "public repositories", es: "repositorios públicos" },
     "s10-c": { en: "commits by Angelo", es: "commits de Angelo" },

@@ -35,7 +35,7 @@
       <section class="slide" id="s1" data-cena="titulo" aria-labelledby="t1">
         <p class="rot r" data-i18n="s1-rot">Dissertação de mestrado</p>
         <h1 class="capa r" id="t1" data-i18n="s1-titulo">Dados sintéticos contra malware Android</h1>
-        <p class="subtitulo r" data-i18n="s1-sub">Da primeira cGAN ao MalDataGen</p>
+        <p class="subtitulo r" data-i18n="s1-sub">Da primeira cGAN ao benchmark</p>
         <hr class="filete r">
         <p class="autor r">Angelo Gaspar Diniz Nogueira</p>
         <p class="apoio r" data-i18n="s1-inst">Mestrado em Engenharia de Software, UNIPAMPA, 2024 a 2026</p>
@@ -83,8 +83,8 @@
         <h2 class="manchete r" id="t5">MalDataGen</h2>
         <p class="texto r" data-i18n="s5-sub">Framework aberto e modular para gerar e avaliar dados tabulares sintéticos</p>
         <ul class="itens itens--simples">
-          <li class="r" data-i18n="s5-a">6 geradores: cGAN, WGAN-GP, autoencoder, VAE, VQ-VAE e difusão latente</li>
-          <li class="r" data-i18n="s5-b">Baselines do SDV pela mesma interface</li>
+          <li class="r" data-i18n="s5-a">7 geradores próprios, de GANs a difusão latente</li>
+          <li class="r" data-i18n="s5-b">Mais 3 do SDV, pela mesma interface</li>
           <li class="r" data-i18n="s5-c">Avaliação TR–TS e TS–TR com 7 classificadores</li>
         </ul>
       </section>
@@ -105,22 +105,22 @@
       <!-- 7. BENCHMARK (manuscrito em preparação): avaliação. Slide removível como bloco. -->
       <section class="slide" id="s7" data-cena="avaliacao" aria-labelledby="t7">
         <p class="rot r" data-i18n="s7-rot">Estudo comparativo (manuscrito em preparação)</p>
-        <h2 class="titulo r" id="t7" data-i18n="s7-titulo">Três perguntas por fold</h2>
+        <h2 class="titulo r" id="t7" data-i18n="s7-titulo">Três perguntas por dobra</h2>
         <ul class="itens">
           <li class="r"><strong data-i18n="s7-a">TS–TR, utilidade</strong> <span data-i18n="s7-a2">o sintético substitui o real no treino?</span></li>
           <li class="r"><strong data-i18n="s7-b">TR–TS, plausibilidade</strong> <span data-i18n="s7-b2">um detector treinado com dados reais acerta as amostras?</span></li>
           <li class="r"><strong data-i18n="s7-c">TR–TR, referência</strong> <span data-i18n="s7-c2">quanto se perde ao trocar o real pelo sintético?</span></li>
         </ul>
-        <p class="apoio r" data-i18n="s7-d">8 datasets, de 141 a 6.002 features binárias, 5 folds, 7 classificadores</p>
+        <p class="apoio r" data-i18n="s7-d">8 datasets, de 141 a 6.002 características binárias, 5 dobras, 7 classificadores</p>
       </section>
       <!-- fim do slide 7 (benchmark) -->
 
       <!-- 8. BENCHMARK (manuscrito em preparação): resultados de F1. Slide removível como bloco. -->
       <section class="slide" id="s8" data-cena="resultados" aria-labelledby="t8">
         <p class="rot r" data-i18n="s8-rot">Resultados</p>
-        <h2 class="gigante r" id="t8"><span data-i18n="s8-num">93–96%</span> <span class="gigante-legenda" data-i18n="s8-titulo">da referência real</span></h2>
-        <p class="texto r" data-i18n="s8-a">VAE, WGAN-GP e TVAE empatam no topo, sem diferença significativa</p>
-        <p class="texto r" data-i18n="s8-b">Com seleção de características, a WGAN-GP lidera em 7 de 8 datasets</p>
+        <h2 class="gigante r" id="t8"><span data-i18n="s8-num">97%</span> <span class="gigante-legenda" data-i18n="s8-titulo">da referência real</span></h2>
+        <p class="texto r" data-i18n="s8-a">Com o TVAE; os três do MalDataGen ficam entre 92% e 94%</p>
+        <p class="texto r" data-i18n="s8-b">Com menos colunas, a WGAN-GP lidera os três em 7 de 8 datasets</p>
         <ul class="legenda r">
           <li><span class="amostra amostra--mdg"></span><span>MalDataGen</span></li>
           <li><span class="amostra amostra--sdv"></span><span data-i18n="s8-leg-sdv">SDV, configuração padrão</span></li>
@@ -130,10 +130,10 @@
         <ol class="barras-alt" aria-label="F1 por gerador" data-i18n-aria="s8-aria">
           <li><span>WGAN-GP</span> <span data-num="85.91" data-dec="2">85,91</span></li>
           <li><span>VAE</span> <span data-num="86.92" data-dec="2">86,92</span></li>
-          <li><span>LDM</span> <span data-num="81.99" data-dec="2">81,99</span></li>
-          <li><span>TVAE</span> <span data-num="88.58" data-dec="2">88,58</span></li>
-          <li><span>CTGAN</span> <span data-num="52.81" data-dec="2">52,81</span></li>
-          <li><span>Copula</span> <span data-num="69.7" data-dec="2">69,70</span></li>
+          <li><span>LDM</span> <span data-num="85.1" data-dec="2">85,10</span></li>
+          <li><span>TVAE</span> <span data-num="89.47" data-dec="2">89,47</span></li>
+          <li><span>CTGAN</span> <span data-num="56.38" data-dec="2">56,38</span></li>
+          <li><span>Copula</span> <span data-num="71.05" data-dec="2">71,05</span></li>
         </ol>
       </section>
       <!-- fim do slide 8 (benchmark) -->
@@ -143,17 +143,17 @@
         <p class="rot r" data-i18n="s9-rot">Achado central</p>
         <h2 class="titulo r" id="t9" data-i18n="s9-titulo">A distância média premia quem esquece o raro</h2>
         <ul class="itens itens--simples">
-          <li class="r" data-i18n="s9-a">O gerador mais próximo foi o mais útil em só 3 de 8 datasets completos</li>
-          <li class="r" data-i18n="s9-b">A MMD acertou em 7 de 8 completos e 8 de 8 reduzidos</li>
+          <li class="r" data-i18n="s9-a">O mais próximo dos três geradores foi o mais útil em só 3 de 16 cenários</li>
+          <li class="r" data-i18n="s9-b">A MMD compara distribuições e acertou 14 de 16</li>
         </ul>
-        <p class="lema r" data-i18n="s9-c">Fidelidade descarta, utilidade decide.</p>
+        <p class="lema r" data-i18n="s9-c">Meça a utilidade; compare distribuições.</p>
       </section>
       <!-- fim do slide 9 (benchmark) -->
 
       <!-- 10. Produção -->
       <section class="slide" id="s10" data-cena="producao" aria-labelledby="t10">
         <p class="rot r" data-i18n="s10-rot">Produção</p>
-        <h2 class="titulo r" id="t10" data-i18n="s10-titulo">Três anos de trabalho aberto</h2>
+        <h2 class="titulo r" id="t10" data-i18n="s10-titulo">Trabalho aberto, de 2023 a 2026</h2>
         <dl class="numeros">
           <div class="r"><dt data-i18n="s10-a">publicações</dt><dd data-contar="20">20</dd></div>
           <div class="r"><dt data-i18n="s10-b">repositórios públicos</dt><dd data-contar="24">24</dd></div>

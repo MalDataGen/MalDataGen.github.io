@@ -6,9 +6,9 @@
 
   const LINGUA = (document.documentElement.lang || "pt-BR").slice(0, 2);
   const TEXTOS = {
-    pt: { local: "pt-BR", de: "de", marco: "Marco" },
-    en: { local: "en-US", de: "of", marco: "Milestone" },
-    es: { local: "es-ES", de: "de", marco: "Hito" },
+    pt: { local: "pt-BR", de: "de", trabalho: "Trabalho" },
+    en: { local: "en-US", de: "of", trabalho: "Work" },
+    es: { local: "es-ES", de: "de", trabalho: "Trabajo" },
   };
   const T = TEXTOS[LINGUA] || TEXTOS.pt;
 
@@ -139,8 +139,13 @@
       dica.className = "dica";
       dica.setAttribute("aria-hidden", "true");
       dica.textContent = marca.dataset.dica || "";
-      dica.style.left = marca.style.left;
+      dica.style.left = marca.dataset.x || marca.style.left;
       marca.parentElement.appendChild(dica);
+      // Perto da borda da tela, a dica anda o necessário para caber inteira.
+      const caixa = dica.getBoundingClientRect();
+      const limite = document.documentElement.clientWidth - 8;
+      const desvio = Math.max(8 - caixa.left, Math.min(0, limite - caixa.right));
+      dica.style.marginLeft = `${desvio}px`;
       aberta = dica;
     };
     document.querySelectorAll(".pontos__marca").forEach((marca) => {
@@ -224,88 +229,147 @@
     });
   };
 
-  // Chama avanca(+1 ou -1) quando o dedo desliza mais de 60 px para um dos lados.
-  const ligaToque = (painel, avanca) => {
-    if (!painel) {
-      return;
-    }
-    let x0 = null;
-    painel.addEventListener("touchstart", (e) => {
-      x0 = e.touches[0].clientX;
-    }, { passive: true });
-    painel.addEventListener("touchend", (e) => {
-      if (x0 === null) {
-        return;
-      }
-      const dx = e.changedTouches[0].clientX - x0;
-      x0 = null;
-      if (Math.abs(dx) > 60) {
-        avanca(dx < 0 ? 1 : -1);
-      }
-    }, { passive: true });
+  // Linha do tempo. Em telas largas, o mapa escolhe o trabalho mostrado no painel; nas
+  // estreitas, a lista é a própria linha do tempo, e cada trabalho se abre no lugar.
+  const PREFIXO = "trabalho-";
+
+  const idDoEndereco = (endereco) => {
+    const corte = endereco.indexOf(`#${PREFIXO}`);
+    return corte < 0 ? "" : endereco.slice(corte + PREFIXO.length + 1);
   };
 
-  // Linha do tempo horizontal: o trilho escolhe o marco mostrado no painel.
+  // Acende, no mapa, as ligações do trabalho e os trabalhos da outra ponta.
+  const realcaLigacoes = (rota, id, classe) => {
+    const vizinhos = new Set([id]);
+    rota.querySelectorAll("[data-para]").forEach((elo) => {
+      const liga = elo.dataset.de === id || elo.dataset.para === id;
+      elo.classList.toggle(classe, liga);
+      if (liga) {
+        vizinhos.add(elo.dataset.de).add(elo.dataset.para);
+      }
+    });
+    return vizinhos;
+  };
+
+  const ligaRealce = (rota, paradas) => {
+    const aoEntrar = (evento) => {
+      const parada = evento.target.closest("[data-parada]");
+      const semTeclado = evento.type === "focusin" && !evento.target.matches(":focus-visible");
+      if (!parada || semTeclado) {
+        return;
+      }
+      const vizinhos = realcaLigacoes(rota, parada.dataset.parada, "e-ligado");
+      paradas.forEach((p) => p.classList.toggle("e-ligado", vizinhos.has(p.dataset.parada)));
+      rota.classList.add("esta-focada");
+    };
+    const aoSair = () => rota.classList.remove("esta-focada");
+    rota.addEventListener("mouseover", aoEntrar);
+    rota.addEventListener("focusin", aoEntrar);
+    rota.addEventListener("mouseout", aoSair);
+    rota.addEventListener("focusout", aoSair);
+  };
+
+  const criaLinha = (raiz) => {
+    const rota = raiz.querySelector(".rota");
+    const paradas = Array.from(raiz.querySelectorAll("[data-parada]"));
+    const trabalhos = Array.from(raiz.querySelectorAll("[data-trabalho]"));
+    const passos = Array.from(raiz.querySelectorAll("[data-passo]"));
+    const contagem = raiz.querySelector(".lt__contagem");
+    const ultimo = trabalhos.length - 1;
+    const linha = { rota, paradas, passos, atual: 0 };
+
+    linha.indice = (id) => trabalhos.findIndex((t) => t.dataset.trabalho === id);
+
+    linha.mostra = (indice) => {
+      linha.atual = Math.max(0, Math.min(ultimo, indice));
+      const id = trabalhos[linha.atual].dataset.trabalho;
+      trabalhos.forEach((t, i) => t.classList.toggle("e-atual", i === linha.atual));
+      paradas.forEach((p) => {
+        if (p.dataset.parada === id) {
+          p.setAttribute("aria-current", "step");
+        } else {
+          p.removeAttribute("aria-current");
+        }
+      });
+      realcaLigacoes(rota, id, "e-atual");
+      passos.forEach((b) => {
+        b.disabled = linha.atual === (Number(b.dataset.passo) < 0 ? 0 : ultimo);
+      });
+      contagem.textContent = `${T.trabalho} ${linha.atual + 1} ${T.de} ${ultimo + 1}`;
+      return id;
+    };
+
+    // No mapa, todos os painéis ficam abertos e só o atual aparece; na lista, só o pedido.
+    linha.arruma = (larga) => {
+      const pedido = linha.indice(idDoEndereco(window.location.hash));
+      raiz.classList.toggle("lt--mapa", larga);
+      trabalhos.forEach((t, i) => {
+        t.querySelector("details").open = larga || i === pedido;
+      });
+      linha.mostra(pedido >= 0 ? pedido : linha.atual);
+    };
+    return linha;
+  };
+
   const iniciaLinha = () => {
-    const raiz = document.querySelector("[data-tl]");
+    const raiz = document.querySelector("[data-lt]");
     if (!raiz) {
       return;
     }
-    const marcos = Array.from(raiz.querySelectorAll(".marco"));
-    const nos = Array.from(raiz.querySelectorAll(".tl__no"));
-    const passos = Array.from(raiz.querySelectorAll("[data-tl-passo]"));
-    const contagem = raiz.querySelector(".tl__contagem");
-    if (!marcos.length || nos.length !== marcos.length) {
-      return;
-    }
-    let atual = 0;
+    const linha = criaLinha(raiz);
+    const larga = window.matchMedia("(min-width: 1080px)");
+    linha.arruma(larga.matches);
+    // Ao imprimir, o papel é mais estreito que a tela: os painéis continuam abertos.
+    larga.addEventListener("change", () => {
+      if (!window.matchMedia("print").matches) {
+        linha.arruma(larga.matches);
+      }
+    });
+    window.addEventListener("hashchange", () => {
+      if (idDoEndereco(window.location.hash)) {
+        linha.arruma(larga.matches);
+      }
+    });
+    ligaRealce(linha.rota, linha.paradas);
 
-    const mostra = (indice, rolar) => {
-      atual = Math.max(0, Math.min(marcos.length - 1, indice));
-      marcos.forEach((m, i) => m.classList.toggle("e-atual", i === atual));
-      nos.forEach((no, i) => {
-        if (i === atual) {
-          no.setAttribute("aria-current", "step");
-        } else {
-          no.removeAttribute("aria-current");
-        }
-      });
-      passos.forEach((b) => {
-        const passo = Number(b.dataset.tlPasso);
-        b.disabled = (passo < 0 && atual === 0) || (passo > 0 && atual === marcos.length - 1);
-      });
-      if (contagem) {
-        contagem.textContent = `${T.marco} ${atual + 1} ${T.de} ${marcos.length}`;
-      }
-      if (rolar) {
-        nos[atual].scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
-      }
+    const vai = (indice) => {
+      window.history.replaceState(null, "", `#${PREFIXO}${linha.mostra(indice)}`);
     };
 
-    raiz.classList.add("tl--ativa");
-    const inicial = marcos.findIndex((m) => `#${m.id}` === window.location.hash);
-    mostra(inicial >= 0 ? inicial : 0, false);
+    // Links para um trabalho: dentro da linha, trocam o painel sem rolar a página.
+    document.addEventListener("click", (evento) => {
+      const link = evento.target.closest(`a[href^="#${PREFIXO}"]`);
+      if (!link || !larga.matches) {
+        return;
+      }
+      const id = idDoEndereco(link.hash);
+      if (!raiz.contains(link)) {
+        linha.mostra(linha.indice(id));
+        return;
+      }
+      evento.preventDefault();
+      vai(linha.indice(id));
+      if (!link.dataset.parada) {
+        document.getElementById(`${PREFIXO}${id}-titulo`).focus({ preventScroll: true });
+      }
+    });
 
-    nos.forEach((no, i) => {
-      no.addEventListener("click", (evento) => {
+    linha.rota.addEventListener("keydown", (evento) => {
+      const destinos = {
+        ArrowRight: linha.atual + 1,
+        ArrowLeft: linha.atual - 1,
+        Home: 0,
+        End: linha.paradas.length - 1,
+      };
+      if (evento.key in destinos) {
         evento.preventDefault();
-        mostra(i, true);
-      });
-      no.addEventListener("keydown", (evento) => {
-        const mapa = { ArrowRight: 1, ArrowLeft: -1, Home: -marcos.length, End: marcos.length };
-        if (evento.key in mapa) {
-          evento.preventDefault();
-          mostra(atual + mapa[evento.key], true);
-          nos[atual].focus();
-        }
-      });
+        vai(destinos[evento.key]);
+        linha.paradas[linha.atual].focus();
+      }
     });
-    passos.forEach((botao) => {
-      botao.addEventListener("click", () => mostra(atual + Number(botao.dataset.tlPasso), true));
+    linha.passos.forEach((botao) => {
+      botao.addEventListener("click", () => vai(linha.atual + Number(botao.dataset.passo)));
     });
-
-    // Deslizar o painel para os lados troca de marco (telas de toque).
-    ligaToque(raiz.querySelector(".linha"), (sentido) => mostra(atual + sentido, true));
   };
 
   iniciaDemo();
