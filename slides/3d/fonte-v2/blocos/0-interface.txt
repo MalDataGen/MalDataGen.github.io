@@ -1,0 +1,112 @@
+# Textos da interface. Formato: @chave e três linhas (português, inglês, espanhol),
+# ou @chave = valor, igual nos três idiomas.
+
+@ui.inicio
+Primeiro slide (Home)
+First slide (Home)
+Primera diapositiva (Home)
+
+@ui.anterior
+Voltar (←)
+Back (←)
+Volver (←)
+
+@ui.proximo
+Avançar (→)
+Next (→)
+Avanzar (→)
+
+@ui.fim
+Último slide (End)
+Last slide (End)
+Última diapositiva (End)
+
+@ui.indice
+Índice (I)
+Index (I)
+Índice (I)
+
+@ui.telaCheia
+Tela cheia (F)
+Full screen (F)
+Pantalla completa (F)
+
+@ui.navegacao
+Navegação dos slides
+Slide navigation
+Navegación de las diapositivas
+
+@ui.carregando
+Abrindo a apresentação
+Opening the presentation
+Abriendo la presentación
+
+@ui.a1
+→ espaço clique
+→ space click
+→ espacio clic
+
+@ui.b1
+avança um passo
+next step
+avanza un paso
+
+@ui.a2
+← clique direito
+← right click
+← clic derecho
+
+@ui.b2
+volta um passo
+previous step
+vuelve un paso
+
+@ui.a3 = ↓ ↑
+
+@ui.b3
+pula o slide inteiro
+skips the whole slide
+salta la diapositiva entera
+
+@ui.a4
+número + Enter
+number + Enter
+número + Enter
+
+@ui.b4
+vai ao slide
+goes to the slide
+va a la diapositiva
+
+@ui.a5 = I
+
+@ui.b5
+índice
+index
+índice
+
+@ui.a6 = L
+
+@ui.b6
+idioma (PT, EN, ES)
+language (PT, EN, ES)
+idioma (PT, EN, ES)
+
+@ui.a7 = N
+
+@ui.b7
+notas do apresentador
+presenter notes
+notas del presentador
+
+@ui.a8 = F · B · ?
+
+@ui.b8
+tela cheia, tela preta, ajuda
+full screen, black screen, help
+pantalla completa, pantalla negra, ayuda
+
+@pagina.titulo
+MalDataGen 3D · Dados sintéticos de malware Android: da cGAN ao benchmark
+MalDataGen 3D · Synthetic Android malware data: from the cGAN to the benchmark
+MalDataGen 3D · Datos sintéticos de malware Android: de la cGAN al benchmark

@@ -1,0 +1,405 @@
+# Slides 24 a 29: geradores, datasets, protocolo e os dois erros corrigidos.
+
+# ---------- 24. geradores ----------
+
+@geradores.indice
+Seis geradores
+Six generators
+Seis generadores
+@geradores.chamada
+O que se compara
+What is compared
+Qué se compara
+@geradores.titulo
+Seis geradores na mesma plataforma, o MalDataGen
+Six generators on the same platform, MalDataGen
+Seis generadores en la misma plataforma, MalDataGen
+@geradores.a
+Três do framework
+Three from the framework
+Tres del framework
+@geradores.b
+Três do SDV, com a configuração padrão
+Three from SDV, with the default configuration
+Tres del SDV, con la configuración por defecto
+@geradores.1.p
+Rede adversária: um gerador tenta enganar um crítico.
+Adversarial network: a generator tries to fool a critic.
+Red adversaria: un generador intenta engañar a un crítico.
+@geradores.2.p
+Autoencoder variacional: comprime a amostra e a reconstrói.
+Variational autoencoder: compresses the sample and rebuilds it.
+Autoencoder variacional: comprime la muestra y la reconstruye.
+@geradores.3.p
+Difusão latente: aprende a remover ruído, passo a passo.
+Latent diffusion: learns to remove noise, step by step.
+Difusión latente: aprende a eliminar el ruido, paso a paso.
+@geradores.4.p
+Um VAE com tratamento próprio para colunas de tabela.
+A VAE with its own treatment for table columns.
+Un VAE con tratamiento propio para columnas de tabla.
+@geradores.5.p
+Uma rede adversária projetada para tabelas.
+An adversarial network designed for tables.
+Una red adversaria diseñada para tablas.
+@geradores.6.p
+Modelo estatístico, sem rede neural.
+A statistical model, with no neural network.
+Modelo estadístico, sin red neuronal.
+@geradores.nota
+O MalDataGen é o framework aberto do Artigo 3. Dele vêm três geradores próprios, um de cada família: a WGAN-GP, adversária; o VAE, variacional; e o LDM, de difusão latente. Os três recebem o rótulo no treino e na geração, por isso produzem amostras de cada classe. Como referência externa, entram três modelos do Synthetic Data Vault, o SDV, com a configuração padrão da biblioteca: TVAE, CTGAN e Gaussian Copula. As cores que aparecem aqui identificam os geradores em todos os gráficos.
+MalDataGen is the open framework of Article 3. It provides three generators of our own, one from each family: WGAN-GP, adversarial; VAE, variational; and LDM, latent diffusion. All three receive the label in training and in generation, so they produce samples of each class. As an external reference, three models of the Synthetic Data Vault, SDV, are included with the default configuration of the library: TVAE, CTGAN and Gaussian Copula. The colors shown here identify the generators in all the charts.
+MalDataGen es el framework abierto del Artículo 3. De él vienen tres generadores propios, uno de cada familia: la WGAN-GP, adversaria; el VAE, variacional; y el LDM, de difusión latente. Los tres reciben la etiqueta en el entrenamiento y en la generación, por eso producen muestras de cada clase. Como referencia externa, entran tres modelos del Synthetic Data Vault, el SDV, con la configuración por defecto de la biblioteca: TVAE, CTGAN y Gaussian Copula. Los colores que aparecen aquí identifican los generadores en todos los gráficos.
+
+# ---------- 25. três caminhos ----------
+
+@caminhos.indice
+Como cada família gera uma amostra
+How each family generates a sample
+Cómo cada familia genera una muestra
+@caminhos.chamada
+Como cada família gera uma amostra
+How each family generates a sample
+Cómo cada familia genera una muestra
+@caminhos.titulo
+Três caminhos diferentes até o dado sintético
+Three different paths to synthetic data
+Tres caminos diferentes hasta el dato sintético
+@caminhos.1.t = WGAN-GP
+@caminhos.1.p
+Do ruído e do rótulo, o gerador cria a amostra, e o crítico responde: real ou sintética?
+From noise and label, the generator creates the sample, and the critic answers: real or synthetic?
+Del ruido y la etiqueta, el generador crea la muestra, y el crítico responde: ¿real o sintética?
+@caminhos.1.q
+*Ponto de atenção:* o treino adversário pode ser instável.
+*Point of attention:* adversarial training can be unstable.
+*Punto de atención:* el entrenamiento adversario puede ser inestable.
+@caminhos.2.t = VAE
+@caminhos.2.p
+O codificador leva a amostra real ao espaço latente, e o decodificador a reconstrói.
+The encoder takes the real sample to the latent space, and the decoder rebuilds it.
+El codificador lleva la muestra real al espacio latente, y el decodificador la reconstruye.
+@caminhos.2.q
+*Ponto de atenção:* as amostras podem ficar pouco variadas.
+*Point of attention:* the samples may show little variety.
+*Punto de atención:* las muestras pueden quedar poco variadas.
+@caminhos.3.t = LDM
+@caminhos.3.p
+Do ruído, uma U-Net chega ao espaço latente em 1.000 passos, e o decodificador entrega a amostra.
+From noise, a U-Net reaches the latent space in 1,000 steps, and the decoder delivers the sample.
+Del ruido, una U-Net llega al espacio latente en 1.000 pasos, y el decodificador entrega la muestra.
+@caminhos.3.q
+*Ponto de atenção:* é o mais caro para treinar e para gerar.
+*Point of attention:* it is the most expensive to train and to generate with.
+*Punto de atención:* es el más caro para entrenar y para generar.
+@caminhos.nota
+Um resumo de cada família. Na WGAN-GP, o gerador transforma ruído e rótulo em uma amostra, e um crítico tenta distinguir o real do sintético; os dois melhoram juntos, mas esse equilíbrio pode ser instável. O VAE comprime a amostra real em um espaço latente e aprende a reconstruí-la; é estável, mas pode produzir amostras pouco variadas. O LDM parte de ruído e aprende a removê-lo passo a passo, em mil passos, dentro de um espaço latente, guiado pelo rótulo; é o mais caro. Esses pontos de atenção voltam nos resultados.
+A summary of each family. In WGAN-GP, the generator turns noise and label into a sample, and a critic tries to tell the real from the synthetic; both improve together, but this balance can be unstable. The VAE compresses the real sample into a latent space and learns to rebuild it; it is stable, but it may produce samples with little variety. The LDM starts from noise and learns to remove it step by step, in a thousand steps, inside a latent space, guided by the label; it is the most expensive. These points of attention return in the results.
+Un resumen de cada familia. En la WGAN-GP, el generador transforma ruido y etiqueta en una muestra, y un crítico intenta distinguir lo real de lo sintético; los dos mejoran juntos, pero ese equilibrio puede ser inestable. El VAE comprime la muestra real en un espacio latente y aprende a reconstruirla; es estable, pero puede producir muestras poco variadas. El LDM parte del ruido y aprende a eliminarlo paso a paso, en mil pasos, dentro de un espacio latente, guiado por la etiqueta; es el más caro. Esos puntos de atención vuelven en los resultados.
+
+@3d.gerador
+Gerador
+Generator
+Generador
+@3d.critico
+Crítico
+Critic
+Crítico
+@3d.codificador
+Codificador
+Encoder
+Codificador
+@3d.latente
+Espaço latente
+Latent space
+Espacio latente
+@3d.decodificador
+Decodificador
+Decoder
+Decodificador
+@3d.ruido
+Ruído
+Noise
+Ruido
+@3d.amostra
+Amostra
+Sample
+Muestra
+@3d.milPassos
+1.000 passos
+1,000 steps
+1.000 pasos
+
+# ---------- 26. datasets ----------
+
+@datasets.indice
+Oito datasets
+Eight datasets
+Ocho datasets
+@datasets.chamada
+Os dados
+The data
+Los datos
+@datasets.titulo
+Oito datasets, de 141 a 6.002 características
+Eight datasets, from 141 to 6,002 features
+Ocho datasets, de 141 a 6.002 características
+@datasets.c1 = Dataset
+@datasets.c2
+Características
+Features
+Características
+@datasets.c3
+Reduzidas
+Reduced
+Reducidas
+@datasets.c4 = Malware
+@datasets.c5
+Benignos
+Benign
+Benignas
+@datasets.c6
+Densidade
+Density
+Densidad
+@datasets.0.p
+*Sete famílias independentes:* Closeness e Degree vêm dos mesmos aplicativos.
+*Seven independent families:* Closeness and Degree come from the same apps.
+*Siete familias independientes:* Closeness y Degree vienen de las mismas aplicaciones.
+@datasets.1.n = 6.002
+@datasets.1.p
+características no DefenseDroid Degree, o maior; a versão reduzida fica com 300.
+features in DefenseDroid Degree, the largest; the reduced version keeps 300.
+características en DefenseDroid Degree, el mayor; la versión reducida queda con 300.
+@datasets.2.n = 0,77%
+@datasets.2.p
+dos valores são iguais a 1 no DefenseDroid PRS, o mais esparso.
+of the values are equal to 1 in DefenseDroid PRS, the sparsest.
+de los valores son iguales a 1 en DefenseDroid PRS, el más disperso.
+@datasets.3.n = 8,5
+@datasets.3.p
+benignos para cada malware no AndroCrawl, o mais desbalanceado.
+benign apps for each malware in AndroCrawl, the most imbalanced.
+benignas por cada malware en AndroCrawl, el más desbalanceado.
+@datasets.nota
+São oito datasets binários e públicos de malware Android, cada um em duas versões: a completa e a reduzida por seleção de características. Três valores mostram por que eles são difíceis: 6.002 características no DefenseDroid Degree; 0,77% de valores iguais a 1 no DefenseDroid PRS; e 8,5 benignos por malware no AndroCrawl. Densidade é a parcela de valores iguais a 1. Três das versões reduzidas vêm do Statistical Ranking: AndroCrawl e os dois KronoDroid. Um cuidado estatístico: Closeness e Degree vêm dos mesmos aplicativos, por isso os testes contam sete famílias independentes. O Android Permissions, usado no Artigo 2, ficou de fora porque mal pode ser aprendido até com dados reais. Na cena, as torres, as réguas e a placa estão em escala: são 10.000 casas, com 77 acesas.
+These are eight binary, public Android malware datasets, each in two versions: the full one and the one reduced by feature selection. Three values show why they are hard: 6,002 features in DefenseDroid Degree; 0.77% of values equal to 1 in DefenseDroid PRS; and 8.5 benign apps per malware in AndroCrawl. Density is the share of values equal to 1. Three of the reduced versions come from Statistical Ranking: AndroCrawl and the two KronoDroid ones. A statistical precaution: Closeness and Degree come from the same apps, so the tests count seven independent families. Android Permissions, used in Article 2, was left out because it can hardly be learned even with real data. In the scene, the towers, the bars and the plate are drawn to scale: there are 10,000 cells, with 77 lit.
+Son ocho datasets binarios y públicos de malware Android, cada uno en dos versiones: la completa y la reducida por selección de características. Tres valores muestran por qué son difíciles: 6.002 características en DefenseDroid Degree; 0,77% de valores iguales a 1 en DefenseDroid PRS; y 8,5 benignas por malware en AndroCrawl. Densidad es la proporción de valores iguales a 1. Tres de las versiones reducidas vienen de Statistical Ranking: AndroCrawl y los dos KronoDroid. Un cuidado estadístico: Closeness y Degree vienen de las mismas aplicaciones, por eso las pruebas cuentan siete familias independientes. Android Permissions, usado en el Artículo 2, quedó fuera porque apenas puede aprenderse incluso con datos reales. En la escena, las torres, las reglas y la placa están a escala: son 10.000 casillas, con 77 encendidas.
+
+@3d.casas
+10.000 casas, 77 acesas
+10,000 cells, 77 lit
+10.000 casillas, 77 encendidas
+@3d.reduzidas
+Na frente, a reduzida
+In front, the reduced one
+Delante, la reducida
+
+# ---------- 27. protocolo ----------
+
+@protocolo.indice
+TS–TR, TR–TS e TR–TR
+TS–TR, TR–TS and TR–TR
+TS–TR, TR–TS y TR–TR
+@protocolo.chamada
+O que se mede
+What is measured
+Qué se mide
+@protocolo.titulo
+Três formas de treinar e testar o detector
+Three ways to train and test the detector
+Tres formas de entrenar y probar el detector
+@protocolo.1.id = TS–TR
+@protocolo.1.t
+Utilidade
+Utility
+Utilidad
+@protocolo.1.p
+*Treina no sintético, testa no real.* O sintético ensina a reconhecer o real?
+*Trains on synthetic, tests on real.* Does the synthetic teach it to recognize the real?
+*Entrena en lo sintético, prueba en lo real.* ¿Lo sintético enseña a reconocer lo real?
+@protocolo.2.id = TR–TS
+@protocolo.2.t
+Plausibilidade
+Plausibility
+Plausibilidad
+@protocolo.2.p
+*Treina no real, testa no sintético.* O real ensina a reconhecer o sintético?
+*Trains on real, tests on synthetic.* Does the real teach it to recognize the synthetic?
+*Entrena en lo real, prueba en lo sintético.* ¿Lo real enseña a reconocer lo sintético?
+@protocolo.3.id = TR–TR
+@protocolo.3.t
+Referência
+Reference
+Referencia
+@protocolo.3.p
+*Treina no real, testa no real.* Quanto se alcança só com dados reais?
+*Trains on real, tests on real.* How far can real data alone go?
+*Entrena en lo real, prueba en lo real.* ¿Hasta dónde se llega solo con datos reales?
+@protocolo.3.q
+É a peça nova: separa o gerador ruim do dataset difícil.
+It is the new piece: it separates the bad generator from the hard dataset.
+Es la pieza nueva: separa el generador malo del dataset difícil.
+@protocolo.nota
+Este é o coração do protocolo. TS–TR: treino com dados sintéticos, teste com dados reais. Mede a utilidade: o sintético ensina o detector a reconhecer o real? TR–TS: treino com dados reais, teste com sintéticos. Mede a plausibilidade: um detector treinado no real reconhece o sintético? As duas direções vêm da MalSynGen. O TR–TR, acrescentado neste trabalho, treina e testa com dados reais, com o mesmo número de amostras e a mesma proporção de classes. É o teto esperado, e responde à pergunta que o Artigo 2 deixou: a queda é do gerador ou do dataset?
+This is the heart of the protocol. TS–TR: training on synthetic data, testing on real data. It measures utility: does the synthetic teach the detector to recognize the real? TR–TS: training on real data, testing on synthetic data. It measures plausibility: does a detector trained on real data recognize the synthetic? Both directions come from MalSynGen. TR–TR, added in this work, trains and tests on real data, with the same number of samples and the same class proportion. It is the expected ceiling, and it answers the question left by Article 2: does the drop come from the generator or from the dataset?
+Este es el corazón del protocolo. TS–TR: entrenamiento con datos sintéticos, prueba con datos reales. Mide la utilidad: ¿lo sintético enseña al detector a reconocer lo real? TR–TS: entrenamiento con datos reales, prueba con sintéticos. Mide la plausibilidad: ¿un detector entrenado en lo real reconoce lo sintético? Las dos direcciones vienen de MalSynGen. El TR–TR, añadido en este trabajo, entrena y prueba con datos reales, con el mismo número de muestras y la misma proporción de clases. Es el techo esperado, y responde a la pregunta que dejó el Artículo 2: ¿la caída es del generador o del dataset?
+
+@3d.treina
+Treina
+Trains
+Entrena
+@3d.testa
+Testa
+Tests
+Prueba
+@3d.realTreino
+Reais de treino|(4 dobras)
+Real training data|(4 folds)
+Reales de entrenamiento|(4 folds)
+@3d.realTeste
+Reais de teste|(1 dobra)
+Real test data|(1 fold)
+Reales de prueba|(1 fold)
+
+# ---------- 28. números do protocolo ----------
+
+@regua.indice
+O protocolo em números
+The protocol in numbers
+El protocolo en números
+@regua.chamada
+O protocolo em números
+The protocol in numbers
+El protocolo en números
+@regua.titulo
+A mesma régua para todos os geradores
+The same yardstick for all the generators
+La misma vara para todos los generadores
+@regua.1.n = 16
+@regua.1.p
+cenários: 8 datasets em 2 versões
+scenarios: 8 datasets in 2 versions
+escenarios: 8 datasets en 2 versiones
+@regua.2.n = 6
+@regua.2.p
+geradores: 3 do framework e 3 do SDV
+generators: 3 from the framework and 3 from SDV
+generadores: 3 del framework y 3 del SDV
+@regua.3.n = 5
+@regua.3.p
+dobras estratificadas, iguais para todos
+stratified folds, the same for all
+folds estratificados, iguales para todos
+@regua.4.n = 7
+@regua.4.p
+classificadores treinados em cada caso
+classifiers trained in each case
+clasificadores entrenados en cada caso
+@regua.5.t
+O que se mede
+What is measured
+Qué se mide
+@regua.5.p
+F1 com Random Forest. Acurácia balanceada e MCC cobrem o desbalanceamento.
+F1 with Random Forest. Balanced accuracy and MCC cover the imbalance.
+F1 con Random Forest. La exactitud balanceada y el MCC cubren el desbalance.
+@regua.6.t
+Como se compara
+How it is compared
+Cómo se compara
+@regua.6.p
+Testes de Friedman e de Wilcoxon entre 7 famílias de datasets, com correção de Holm.
+Friedman and Wilcoxon tests across 7 dataset families, with Holm correction.
+Pruebas de Friedman y de Wilcoxon entre 7 familias de datasets, con corrección de Holm.
+@regua.7.t
+Escopo: substituição
+Scope: replacement
+Alcance: sustitución
+@regua.7.p
+O detector treina só com dados sintéticos, sem misturá-los aos reais.
+The detector trains only on synthetic data, without mixing it with real data.
+El detector entrena solo con datos sintéticos, sin mezclarlos con los reales.
+@regua.nota
+Todos os geradores passam pela mesma régua: as mesmas cinco dobras estratificadas, os mesmos sete classificadores e as mesmas dezesseis versões de datasets. O bloco da cena tem uma célula para cada combinação de cenário, gerador e dobra. A medida principal é o F1 com Random Forest; acurácia balanceada e MCC entram porque os dados são desbalanceados. As diferenças são testadas entre sete famílias independentes, com o teste de Friedman, o pós-teste de Nemenyi e o teste de Wilcoxon com correção de Holm; na cena, cada pódio é uma família, com a ordem dos três geradores do framework nos completos. O escopo é a substituição: o detector é treinado só com dados sintéticos. Misturar dados reais e sintéticos, o chamado aumento, não foi avaliado e fica como trabalho futuro.
+All the generators go through the same yardstick: the same five stratified folds, the same seven classifiers and the same sixteen dataset versions. The block in the scene has one cell for each combination of scenario, generator and fold. The main measure is F1 with Random Forest; balanced accuracy and MCC are included because the data are imbalanced. The differences are tested across seven independent families, with the Friedman test, the Nemenyi post-hoc test and the Wilcoxon test with Holm correction; in the scene, each podium is a family, with the order of the three framework generators on the full versions. The scope is replacement: the detector is trained only on synthetic data. Mixing real and synthetic data, the so-called augmentation, was not evaluated and is left as future work.
+Todos los generadores pasan por la misma vara: los mismos cinco folds estratificados, los mismos siete clasificadores y las mismas dieciséis versiones de datasets. El bloque de la escena tiene una celda para cada combinación de escenario, generador y fold. La medida principal es el F1 con Random Forest; la exactitud balanceada y el MCC entran porque los datos están desbalanceados. Las diferencias se prueban entre siete familias independientes, con la prueba de Friedman, la prueba post hoc de Nemenyi y la prueba de Wilcoxon con corrección de Holm; en la escena, cada podio es una familia, con el orden de los tres generadores del framework en los completos. El alcance es la sustitución: el detector se entrena solo con datos sintéticos. Mezclar datos reales y sintéticos, el llamado aumento, no se evaluó y queda como trabajo futuro.
+
+@3d.dezesseisCenarios
+16 cenários
+16 scenarios
+16 escenarios
+@3d.cincoDobras
+5 dobras
+5 folds
+5 folds
+@3d.closenessDegree
+Closeness|e Degree
+Closeness|and Degree
+Closeness|y Degree
+@3d.substituicao
+Substituição
+Replacement
+Sustitución
+@3d.aumento
+Aumento: não avaliado
+Augmentation: not evaluated
+Aumento: no evaluado
+
+# ---------- 29. dois erros ----------
+
+@erros.indice
+Dois erros silenciosos
+Two silent errors
+Dos errores silenciosos
+@erros.chamada
+O que o benchmark revelou nas ferramentas
+What the benchmark revealed in the tools
+Lo que el benchmark reveló en las herramientas
+@erros.titulo
+Dois erros silenciosos, encontrados e corrigidos
+Two silent errors, found and fixed
+Dos errores silenciosos, encontrados y corregidos
+@erros.1.t = LDM
+@erros.1.v = 82,0% → 85,1%
+@erros.1.p
+O ruído previsto para a primeira amostra era aplicado a todas as outras. Retreinado, o LDM ganhou F1 nos completos.
+The noise predicted for the first sample was applied to all the others. Once retrained, the LDM gained F1 on the full versions.
+El ruido previsto para la primera muestra se aplicaba a todas las demás. Reentrenado, el LDM ganó F1 en los completos.
+@erros.2.t
+Interface com o SDV
+Interface with SDV
+Interfaz con el SDV
+@erros.2.v
+3 retreinados
+3 retrained
+3 reentrenados
+@erros.2.p
+De 7 a 84 características ficavam fixas em 1, e só 63% das linhas eram distintas. TVAE, CTGAN e Copula voltaram ao treino nos 16 cenários.
+From 7 to 84 features were stuck at 1, and only 63% of the rows were distinct. TVAE, CTGAN and Copula were trained again on the 16 scenarios.
+De 7 a 84 características quedaban fijas en 1, y solo el 63% de las filas eran distintas. TVAE, CTGAN y Copula volvieron al entrenamiento en los 16 escenarios.
+@erros.fecho
+*Lição:* nenhum erro interrompia a execução. Só inspecionar os dados gerados os revelou.
+*Lesson:* neither error interrupted the run. Only inspecting the generated data revealed them.
+*Lección:* ningún error interrumpía la ejecución. Solo inspeccionar los datos generados los reveló.
+@erros.nota
+O benchmark também serviu para auditar as ferramentas. No LDM, durante a amostragem, o ruído previsto para a primeira amostra era aplicado a todas. Com a correção, o F1 médio subiu de 82,0% para 85,1% nos completos e de 83,0% para 84,9% nos reduzidos. Na interface com o SDV, os tipos eram inferidos pelo nome da coluna, o que fixava de 7 a 84 características em 1, e as linhas eram reamostradas com reposição, deixando cerca de 63% de linhas distintas. Os quatro geradores afetados, LDM, TVAE, CTGAN e Copula, foram retreinados nos 16 cenários; a WGAN-GP e o VAE não usam esse código. A lição é geral: nenhum dos dois erros gerava mensagem de falha. As maquetes ilustram o defeito e a correção, sem escala.
+The benchmark also served to audit the tools. In the LDM, during sampling, the noise predicted for the first sample was applied to all of them. With the fix, the mean F1 rose from 82.0% to 85.1% on the full versions and from 83.0% to 84.9% on the reduced ones. In the interface with SDV, the types were inferred from the column name, which stuck from 7 to 84 features at 1, and the rows were resampled with replacement, leaving about 63% of distinct rows. The four affected generators, LDM, TVAE, CTGAN and Copula, were retrained on the 16 scenarios; WGAN-GP and VAE do not use this code. The lesson is general: neither error produced a failure message. The models in the scene illustrate the defect and the fix, not to scale.
+El benchmark también sirvió para auditar las herramientas. En el LDM, durante el muestreo, el ruido previsto para la primera muestra se aplicaba a todas. Con la corrección, el F1 promedio subió de 82,0% a 85,1% en los completos y de 83,0% a 84,9% en los reducidos. En la interfaz con el SDV, los tipos se inferían por el nombre de la columna, lo que fijaba de 7 a 84 características en 1, y las filas se remuestreaban con reposición, dejando cerca del 63% de filas distintas. Los cuatro generadores afectados, LDM, TVAE, CTGAN y Copula, se reentrenaron en los 16 escenarios; la WGAN-GP y el VAE no usan ese código. La lección es general: ninguno de los dos errores generaba mensaje de falla. Las maquetas ilustran el defecto y la corrección, sin escala.
+
+@3d.comErro
+Com o erro
+With the error
+Con el error
+@3d.corrigido
+Corrigido
+Fixed
+Corregido
+@3d.amostra1
+1ª amostra
+1st sample
+1.ª muestra
+@3d.semMensagem
+Nenhuma mensagem|de erro
+No error|message
+Ningún mensaje|de error

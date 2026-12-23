@@ -1,0 +1,519 @@
+# Slides 47 a 53: apoio para as perguntas.
+
+@apoio.chamada
+Apoio
+Support
+Apoyo
+
+# ---------- 47. papel em cada trabalho ----------
+
+@papel.indice
+Apoio: papel em cada trabalho
+Support: role in each work
+Apoyo: papel en cada trabajo
+@papel.titulo
+Papel em cada trabalho da linha do tempo
+Role in each work of the timeline
+Papel en cada trabajo de la línea de tiempo
+@papel.c1
+Trabalho
+Work
+Trabajo
+@papel.c2
+Ano
+Year
+Año
+@papel.c3
+Papel
+Role
+Papel
+@papel.1.1 = DroidAugmentor
+@papel.1.2 = 2023
+@papel.1.3
+Contribuição com o código; não é autor do artigo
+Contribution to the code; not an author of the paper
+Contribución con el código; no es autor del artículo
+@papel.2.1
+cGAN tabular (Artigo 1)
+Tabular cGAN (Article 1)
+cGAN tabular (Artículo 1)
+@papel.2.2 = 2024
+@papel.2.3
+Primeiro autor
+First author
+Primer autor
+@papel.3.1
+MalSynGen, ferramenta
+MalSynGen, tool
+MalSynGen, herramienta
+@papel.3.2 = 2024
+@papel.3.3
+Primeiro autor
+First author
+Primer autor
+@papel.4.1
+Hiperparâmetros
+Hyperparameters
+Hiperparámetros
+@papel.4.2 = 2024
+@papel.4.3
+Primeiro autor
+First author
+Primer autor
+@papel.5.1
+Metodologia (Artigo 2)
+Methodology (Article 2)
+Metodología (Artículo 2)
+@papel.5.2 = 2025
+@papel.5.3
+Primeiro autor; publicado no JBCS em 2026
+First author; published in JBCS in 2026
+Primer autor; publicado en JBCS en 2026
+@papel.6.1
+MalDataGen (Artigo 3)
+MalDataGen (Article 3)
+MalDataGen (Artículo 3)
+@papel.6.2 = 2025
+@papel.6.3
+Segundo autor; autoria principal: Kayuã Paim
+Second author; lead author: Kayuã Paim
+Segundo autor; autoría principal: Kayuã Paim
+@papel.7.1
+Super-métrica
+Super-metric
+Supermétrica
+@papel.7.2 = 2025
+@papel.7.3
+Segundo autor; autoria principal: Anna Luiza Gomes da Silva
+Second author; lead author: Anna Luiza Gomes da Silva
+Segundo autor; autoría principal: Anna Luiza Gomes da Silva
+@papel.8.1 = Statistical Ranking
+@papel.8.2 = 2026
+@papel.8.3
+Terceiro autor; autoria principal: Anna Luiza Gomes da Silva
+Third author; lead author: Anna Luiza Gomes da Silva
+Tercer autor; autoría principal: Anna Luiza Gomes da Silva
+@papel.9.1
+Benchmark (Artigo 4)
+Benchmark (Article 4)
+Benchmark (Artículo 4)
+@papel.9.2 = 2026
+@papel.9.3
+Primeiro autor
+First author
+Primer autor
+@papel.nota
+Sobre a autoria: a DroidAugmentor é de Casola, Paim, Mansilha e Kreutz; Angelo Nogueira contribuiu com o código, mas não é autor do artigo. É primeiro autor dos Artigos 1, 2 e 4, da ferramenta MalSynGen e do estudo de hiperparâmetros. É segundo autor do MalDataGen, cuja autoria principal é de Kayuã Paim, e da super-métrica, cuja autoria principal é de Anna Luiza Gomes da Silva. No Statistical Ranking, é o terceiro autor.
+On authorship: DroidAugmentor is by Casola, Paim, Mansilha and Kreutz; Angelo Nogueira contributed to the code, but is not an author of the paper. First author of Articles 1, 2 and 4, of the MalSynGen tool and of the hyperparameter study. Second author of MalDataGen, whose lead author is Kayuã Paim, and of the super-metric, whose lead author is Anna Luiza Gomes da Silva. In Statistical Ranking, third author.
+Sobre la autoría: DroidAugmentor es de Casola, Paim, Mansilha y Kreutz; Angelo Nogueira contribuyó con el código, pero no es autor del artículo. Es primer autor de los Artículos 1, 2 y 4, de la herramienta MalSynGen y del estudio de hiperparámetros. Es segundo autor de MalDataGen, cuya autoría principal es de Kayuã Paim, y de la supermétrica, cuya autoría principal es de Anna Luiza Gomes da Silva. En Statistical Ranking, es el tercer autor.
+
+# ---------- 48. os outros sete trabalhos ----------
+
+@outros.indice
+Apoio: os outros sete trabalhos
+Support: the other seven works
+Apoyo: los otros siete trabajos
+@outros.titulo
+Os outros sete trabalhos da linha
+The other seven works of the line
+Los otros siete trabajos de la línea
+@outros.c1
+Ano
+Year
+Año
+@outros.c2
+Trabalho
+Work
+Trabajo
+@outros.c3
+Problema
+Problem
+Problema
+@outros.c4
+Solução
+Solution
+Solución
+@outros.c5
+Resultado
+Result
+Resultado
+@outros.1.1 = 2024
+@outros.1.2 = GUI4MalSynGen
+@outros.1.3
+só linha de comando
+command line only
+solo línea de comandos
+@outros.1.4
+interface gráfica
+graphical interface
+interfaz gráfica
+@outros.1.5
+10 respostas, positivas
+10 answers, positive
+10 respuestas, positivas
+@outros.2.1 = 2024
+@outros.2.2 = Cloud AutoDroid
+@outros.2.3
+execução cara e difícil
+costly, complex runs
+ejecución cara y difícil
+@outros.2.4
+contêineres na nuvem
+containers in the cloud
+nube con contenedores
+@outros.2.5
+viável em testes
+feasible in tests
+viable en pruebas
+@outros.3.1 = 2024
+@outros.3.2 = SigAPI AutoCraft
+@outros.3.3
+seleção pouco geral
+narrow selection
+selección poco general
+@outros.3.4
+critérios automáticos
+automatic criteria
+criterios automáticos
+@outros.3.5
+até 20% melhor
+up to 20% better
+hasta 20% mejor
+@outros.4.1 = 2025
+@outros.4.2 = Tune3
+@outros.4.3
+busca manual e cara
+manual, costly search
+búsqueda manual y cara
+@outros.4.4
+busca em três fases
+three-phase search
+búsqueda en tres fases
+@outros.4.5
+34% a 44% menos tempo
+34% to 44% less time
+34 a 44% menos tiempo
+@outros.5.1 = 2026
+@outros.5.2 = When Balancing Harms
+@outros.5.3
+balancear por hábito
+balancing out of habit
+balancear por hábito
+@outros.5.4
+teste em 11 datasets
+test on 11 datasets
+prueba en 11 datasets
+@outros.5.5
+ajuda 7, prejudica 4
+helps 7, harms 4
+ayuda a 7, perjudica a 4
+@outros.6.1 = 2026
+@outros.6.2 = MH-AutoML
+@outros.6.3
+AutoML caixa-preta
+black-box AutoML
+AutoML caja negra
+@outros.6.4
+AutoML interpretável
+interpretable AutoML
+AutoML interpretable
+@outros.6.5
+3ª mais rápida entre 8
+3rd fastest of 8
+3.ª más rápida entre 8
+@outros.7.1 = 2026
+@outros.7.2 = Malware DataLab
+@outros.7.3
+ferramentas isoladas
+isolated tools
+herramientas aisladas
+@outros.7.4
+plataforma de ensino
+teaching platform
+plataforma educativa
+@outros.7.5
+76 usuários, NPS ≈ 81
+76 users, NPS ≈ 81
+76 usuarios, NPS ≈ 81
+@outros.fecho
+*Dois convergem com escolhas do benchmark:* manter a proporção original das classes (When Balancing Harms) e usar os testes de Friedman e Nemenyi (MH-AutoML).
+*Two converge with choices of the benchmark:* keeping the original class ratio (When Balancing Harms) and using the Friedman and Nemenyi tests (MH-AutoML).
+*Dos convergen con elecciones del benchmark:* mantener la proporción original de las clases (When Balancing Harms) y usar las pruebas de Friedman y Nemenyi (MH-AutoML).
+@outros.nota
+Além dos nove trabalhos da linha do tempo, sete trabalhos cuidam do uso, do custo e dos dados. Em 2024, a GUI4MalSynGen e o Cloud AutoDroid tiraram do usuário o peso da linha de comando e do hardware, e a SigAPI AutoCraft abriu a frente de seleção de características, que o Statistical Ranking retoma. Em 2025, a Tune3 automatizou a busca de hiperparâmetros e recebeu menção honrosa no WRSeg. Em 2026, o estudo When Balancing Harms, feito com o MalDataGen, mostrou que balancear as classes ajuda em sete datasets e prejudica em quatro; a MH-AutoML foi comparada a sete ferramentas em nove datasets; e o Malware DataLab integrou geração, interface e execução em uma plataforma de ensino. Detalhe: a avaliação da GUI4MalSynGen teve só 10 respostas, em geral positivas; os 20% da SigAPI AutoCraft são o ganho máximo sobre o método original, e a versão em periódico, no JBCS em 2026, relata de 5% a 15% no MCC; a MH-AutoML é a terceira mais rápida entre oito, mas fica em sétimo lugar em MCC; no Malware DataLab, 84,6% completaram todas as tarefas, e o NPS, que mede a disposição de recomendar, foi de cerca de 81. Angelo Nogueira é coautor dos sete, sem ser o autor principal.
+Besides the nine works of the timeline, seven works take care of usage, cost and data. In 2024, GUI4MalSynGen and Cloud AutoDroid took the burden of the command line and of the hardware off the user, and SigAPI AutoCraft opened the front of feature selection, which Statistical Ranking takes up again. In 2025, Tune3 automated the hyperparameter search and received an honorable mention at WRSeg. In 2026, the When Balancing Harms study, done with MalDataGen, showed that balancing the classes helps on seven datasets and harms on four; MH-AutoML was compared with seven tools on nine datasets; and Malware DataLab integrated generation, interface and execution into a teaching platform. Detail: the evaluation of GUI4MalSynGen had only 10 answers, mostly positive; the 20% of SigAPI AutoCraft are the maximum gain over the original method, and the journal version, in JBCS in 2026, reports 5% to 15% in MCC; MH-AutoML is the third fastest of eight, but ranks seventh in MCC; in Malware DataLab, 84.6% completed all the tasks, and the NPS, which measures the willingness to recommend, was about 81. Angelo Nogueira is a co-author of the seven, without being the lead author.
+Además de los nueve trabajos de la línea de tiempo, siete trabajos se ocupan del uso, del costo y de los datos. En 2024, GUI4MalSynGen y Cloud AutoDroid le quitaron al usuario el peso de la línea de comandos y del hardware, y SigAPI AutoCraft abrió el frente de selección de características, que Statistical Ranking retoma. En 2025, Tune3 automatizó la búsqueda de hiperparámetros y recibió una mención honorífica en el WRSeg. En 2026, el estudio When Balancing Harms, hecho con MalDataGen, mostró que balancear las clases ayuda en siete datasets y perjudica en cuatro; MH-AutoML fue comparada con siete herramientas en nueve datasets; y Malware DataLab integró generación, interfaz y ejecución en una plataforma de enseñanza. Detalle: la evaluación de GUI4MalSynGen tuvo solo 10 respuestas, en general positivas; el 20% de SigAPI AutoCraft es la ganancia máxima sobre el método original, y la versión en revista, en JBCS en 2026, informa de 5% a 15% en el MCC; MH-AutoML es la tercera más rápida entre ocho, pero queda en séptimo lugar en MCC; en Malware DataLab, el 84,6% completó todas las tareas, y el NPS, que mide la disposición a recomendar, fue de cerca de 81. Angelo Nogueira es coautor de los siete, sin ser el autor principal.
+
+# ---------- 49. evolução do protocolo ----------
+
+@evolucao.indice
+Apoio: a evolução do protocolo
+Support: the evolution of the protocol
+Apoyo: la evolución del protocolo
+@evolucao.titulo
+Como o protocolo evoluiu entre os artigos
+How the protocol evolved across the papers
+Cómo evolucionó el protocolo entre los artículos
+@evolucao.c1
+Aspecto
+Aspect
+Aspecto
+@evolucao.c2
+Artigo 1
+Article 1
+Artículo 1
+@evolucao.c3
+Artigo 2
+Article 2
+Artículo 2
+@evolucao.c4
+Artigo 3
+Article 3
+Artículo 3
+@evolucao.c5
+Artigo 4
+Article 4
+Artículo 4
+@evolucao.1.1
+Geradores
+Generators
+Generadores
+@evolucao.1.2 = cGAN
+@evolucao.1.3
+cGAN e CTGAN
+cGAN and CTGAN
+cGAN y CTGAN
+@evolucao.1.4 = 10
+@evolucao.1.5 = 6
+@evolucao.2.1 = Datasets
+@evolucao.2.2 = 4
+@evolucao.2.3 = 6
+@evolucao.2.4 = 1
+@evolucao.2.5
+8, em 2 versões
+8, in 2 versions
+8, en 2 versiones
+@evolucao.3.1
+Utilidade
+Utility
+Utilidad
+@evolucao.3.2
+treino real e sintético
+real and synthetic training
+entrenamiento real y sintético
+@evolucao.3.3
+TS–TR e TR–TS
+TS–TR and TR–TS
+TS–TR y TR–TS
+@evolucao.3.4
+TS–TR e TR–TS
+TS–TR and TR–TS
+TS–TR y TR–TS
+@evolucao.3.5
+TS–TR, TR–TS e TR–TR
+TS–TR, TR–TS and TR–TR
+TS–TR, TR–TS y TR–TR
+@evolucao.4.1
+Classificadores
+Classifiers
+Clasificadores
+@evolucao.4.2 = 4
+@evolucao.4.3 = 4
+@evolucao.4.4 = 7
+@evolucao.4.5 = 7
+@evolucao.5.1
+Fidelidade
+Fidelity
+Fidelidad
+@evolucao.5.2
+cosseno e erro quadrático
+cosine and squared error
+coseno y error cuadrático
+@evolucao.5.3
+as mesmas e a euclidiana
+the same and the Euclidean
+las mismas y la euclidiana
+@evolucao.5.4
+distâncias médias
+mean distances
+distancias medias
+@evolucao.5.5
+MMD, prevalência e âncora real–real
+MMD, prevalence and real–real anchor
+MMD, prevalencia y ancla real–real
+@evolucao.6.1
+Estatística
+Statistics
+Estadística
+@evolucao.6.2 = Mann-Whitney
+@evolucao.6.3 = Wilcoxon
+@evolucao.6.4
+não há teste
+no test
+no hay prueba
+@evolucao.6.5
+Friedman, Nemenyi e Wilcoxon
+Friedman, Nemenyi and Wilcoxon
+Friedman, Nemenyi y Wilcoxon
+@evolucao.7.1
+Custo
+Cost
+Costo
+@evolucao.7.2
+não medido
+not measured
+no medido
+@evolucao.7.3
+CPU e memória
+CPU and memory
+CPU y memoria
+@evolucao.7.4
+não medido
+not measured
+no medido
+@evolucao.7.5
+tempo de treino
+training time
+tiempo de entrenamiento
+@evolucao.nota
+Esta tabela mostra a evolução do protocolo nos quatro artigos. O que muda no Artigo 4: a referência real de mesmo tamanho, as medidas entre distribuições, os testes entre famílias de datasets e a repetição do treino com sementes diferentes para a WGAN-GP. O Artigo 1 já usava dados reais e sintéticos no treino, mas não em duas direções; a direção TR–TS nasceu na ferramenta MalSynGen.
+This table shows the evolution of the protocol across the four papers. What changes in Article 4: the real reference of the same size, the measures between distributions, the tests across dataset families and the repetition of training with different seeds for WGAN-GP. Article 1 already used real and synthetic data in training, but not in two directions; the TR–TS direction was born in the MalSynGen tool.
+Esta tabla muestra la evolución del protocolo en los cuatro artículos. Lo que cambia en el Artículo 4: la referencia real del mismo tamaño, las medidas entre distribuciones, las pruebas entre familias de datasets y la repetición del entrenamiento con semillas diferentes para la WGAN-GP. El Artículo 1 ya usaba datos reales y sintéticos en el entrenamiento, pero no en dos direcciones; la dirección TR–TS nació en la herramienta MalSynGen.
+
+# ---------- 50 e 51. F1 por dataset ----------
+
+@f1completos.indice
+Apoio: F1 nas versões completas
+Support: F1 on the full versions
+Apoyo: F1 en las versiones completas
+@f1completos.titulo
+F1 por dataset, versões completas (TS–TR)
+F1 per dataset, full versions (TS–TR)
+F1 por dataset, versiones completas (TS–TR)
+@f1completos.nota
+Tabela completa do F1 em TS–TR nas versões completas. O TVAE tem o maior valor, ou empata, em sete dos oito datasets; no DefenseDroid PRS, vence o VAE. Copula e CTGAN falham sobretudo no Adroit e no AndroCrawl, os dois datasets mais desbalanceados.
+Complete table of F1 in TS–TR on the full versions. TVAE has the highest value, or ties, on seven of the eight datasets; on DefenseDroid PRS, the VAE wins. Copula and CTGAN fail above all on Adroit and AndroCrawl, the two most imbalanced datasets.
+Tabla completa del F1 en TS–TR en las versiones completas. El TVAE tiene el mayor valor, o empata, en siete de los ocho datasets; en DefenseDroid PRS, vence el VAE. Copula y CTGAN fallan sobre todo en Adroit y AndroCrawl, los dos datasets más desbalanceados.
+@f1reduzidos.indice
+Apoio: F1 nas versões reduzidas
+Support: F1 on the reduced versions
+Apoyo: F1 en las versiones reducidas
+@f1reduzidos.titulo
+F1 por dataset, versões reduzidas (TS–TR)
+F1 per dataset, reduced versions (TS–TR)
+F1 por dataset, versiones reducidas (TS–TR)
+@f1reduzidos.nota
+Tabela completa do F1 em TS–TR nas versões reduzidas. O TVAE lidera em cinco datasets e a WGAN-GP em três: Adroit, KronoDroid Emulator e KronoDroid Real Device. Destaque para a queda do VAE no AndroCrawl, 52,2%, e para a recuperação da CTGAN no mesmo dataset, 89,6%.
+Complete table of F1 in TS–TR on the reduced versions. TVAE leads on five datasets and WGAN-GP on three: Adroit, KronoDroid Emulator and KronoDroid Real Device. Note the drop of the VAE on AndroCrawl, 52.2%, and the recovery of CTGAN on the same dataset, 89.6%.
+Tabla completa del F1 en TS–TR en las versiones reducidas. El TVAE lidera en cinco datasets y la WGAN-GP en tres: Adroit, KronoDroid Emulator y KronoDroid Real Device. Se destacan la caída del VAE en AndroCrawl, 52,2%, y la recuperación de la CTGAN en el mismo dataset, 89,6%.
+@tabela.dataset = Dataset
+@tabela.media
+Média
+Mean
+Media
+@tabela.fonte
+F1 (%) com Random Forest, média das 5 dobras. Em azul, o melhor gerador de cada linha.
+F1 (%) with Random Forest, mean of the 5 folds. In blue, the best generator of each row.
+F1 (%) con Random Forest, media de los 5 folds. En azul, el mejor generador de cada fila.
+
+# ---------- 52. acurácia balanceada e MCC ----------
+
+@metricas.indice
+Apoio: acurácia balanceada e MCC
+Support: balanced accuracy and MCC
+Apoyo: exactitud balanceada y MCC
+@metricas.titulo
+Acurácia balanceada e MCC contam a mesma história
+Balanced accuracy and MCC tell the same story
+Exactitud balanceada y MCC cuentan la misma historia
+@metricas.c1
+TS–TR, média dos datasets
+TS–TR, mean of the datasets
+TS–TR, media de los datasets
+@metricas.c2
+BA, completos
+BA, full
+BA, completos
+@metricas.c3
+MCC, completos
+MCC, full
+MCC, completos
+@metricas.c4
+BA, reduzidos
+BA, reduced
+BA, reducidos
+@metricas.c5
+MCC, reduzidos
+MCC, reduced
+MCC, reducidos
+@metricas.fonte
+BA: acurácia balanceada. MCC: coeficiente de correlação de Matthews.
+BA: balanced accuracy. MCC: Matthews correlation coefficient.
+BA: exactitud balanceada. MCC: coeficiente de correlación de Matthews.
+@metricas.nota
+Acurácia balanceada e MCC são mais adequados quando há desbalanceamento. A ordem geral se mantém: nos completos, o TVAE lidera, seguido pelo VAE, enquanto a WGAN-GP e o LDM trocam de posição conforme a métrica, por diferenças pequenas; nos reduzidos, TVAE e WGAN-GP praticamente empatam. O MCC deixa mais visível a distância até os dados reais. A maquete mostra primeiro os completos e depois os reduzidos, com um par de colunas por gerador.
+Balanced accuracy and MCC are more suitable when there is imbalance. The general order holds: on the full versions, TVAE leads, followed by the VAE, while WGAN-GP and the LDM swap positions depending on the metric, by small differences; on the reduced ones, TVAE and WGAN-GP are practically tied. MCC makes the distance to the real data more visible. The model shows first the full versions and then the reduced ones, with one pair of columns per generator.
+La exactitud balanceada y el MCC son más adecuados cuando hay desbalance. El orden general se mantiene: en los completos, el TVAE lidera, seguido por el VAE, mientras que la WGAN-GP y el LDM cambian de posición según la métrica, por diferencias pequeñas; en los reducidos, TVAE y WGAN-GP prácticamente empatan. El MCC hace más visible la distancia hasta los datos reales. La maqueta muestra primero los completos y después los reducidos, con un par de columnas por generador.
+
+# ---------- 53. configuração e custo ----------
+
+@custo.indice
+Apoio: configuração e custo
+Support: configuration and cost
+Apoyo: configuración y costo
+@custo.titulo
+Uma configuração por gerador, e o custo de cada um
+One configuration per generator, and the cost of each
+Una configuración por generador, y el costo de cada uno
+@custo.1.t = WGAN-GP
+@custo.1.p
+Camadas 256 e 512; crítico 256 e 128; latente 64.
+Layers 256 and 512; critic 256 and 128; latent 64.
+Capas 256 y 512; crítico 256 y 128; latente 64.
+@custo.1.q
+*Treino:* 1.250 épocas, lote 128. *20,5 min* por dobra nos completos e *21,3 min* nos reduzidos.
+*Training:* 1,250 epochs, batch 128. *20.5 min* per fold on the full versions and *21.3 min* on the reduced ones.
+*Entrenamiento:* 1.250 épocas, lote 128. *20,5 min* por fold en los completos y *21,3 min* en los reducidos.
+@custo.2.t = VAE
+@custo.2.p
+Camadas 128 e 64; latente 64.
+Layers 128 and 64; latent 64.
+Capas 128 y 64; latente 64.
+@custo.2.q
+*Treino:* até 2.500 épocas, lote 32. *6,3 min* por dobra nos completos e *4,6 min* nos reduzidos.
+*Training:* up to 2,500 epochs, batch 32. *6.3 min* per fold on the full versions and *4.6 min* on the reduced ones.
+*Entrenamiento:* hasta 2.500 épocas, lote 32. *6,3 min* por fold en los completos y *4,6 min* en los reducidos.
+@custo.3.t = LDM
+@custo.3.p
+U-Net densa com atenção cruzada; latente 32.
+Dense U-Net with cross-attention; latent 32.
+U-Net densa con atención cruzada; latente 32.
+@custo.3.q
+*Treino:* 1.000 passos de difusão. *54,2 min* por dobra nos completos e *79,7 min* nos reduzidos.
+*Training:* 1,000 diffusion steps. *54.2 min* per fold on the full versions and *79.7 min* on the reduced ones.
+*Entrenamiento:* 1.000 pasos de difusión. *54,2 min* por fold en los completos y *79,7 min* en los reducidos.
+@custo.fecho
+*Gerar mil amostras* leva de 90 a 135 segundos no LDM e menos de 1 segundo na WGAN-GP e no VAE.
+*Generating a thousand samples* takes 90 to 135 seconds with the LDM and less than 1 second with WGAN-GP and the VAE.
+*Generar mil muestras* tarda de 90 a 135 segundos en el LDM y menos de 1 segundo en la WGAN-GP y en el VAE.
+@custo.nota
+Cada gerador usa os mesmos hiperparâmetros em todos os datasets, de 12 a 6.002 características. A WGAN-GP usa ainda dropout de 0,1 no gerador e 0,4 no crítico, penalidade de gradiente com peso 10 e cinco passos do crítico por passo do gerador. O VAE para mais cedo se não melhorar em 100 épocas. O LDM é de longe o mais caro: além do treino, leva de 90 a 135 segundos para gerar mil amostras, contra menos de um segundo dos outros dois. Os hiperparâmetros foram definidos de forma empírica, sem um conjunto de validação separado, o que fica registrado como limitação. Na maquete, em cada par, a coluna mais clara é a dos completos, e a outra, a dos reduzidos.
+Each generator uses the same hyperparameters on all the datasets, from 12 to 6,002 features. WGAN-GP also uses a dropout of 0.1 in the generator and 0.4 in the critic, a gradient penalty with weight 10 and five critic steps per generator step. The VAE stops earlier if it does not improve in 100 epochs. The LDM is by far the most expensive: besides training, it takes 90 to 135 seconds to generate a thousand samples, against less than one second for the other two. The hyperparameters were defined empirically, without a separate validation set, which is recorded as a limitation. In the model, in each pair, the lighter column is for the full versions, and the other, for the reduced ones.
+Cada generador usa los mismos hiperparámetros en todos los datasets, de 12 a 6.002 características. La WGAN-GP usa además dropout de 0,1 en el generador y 0,4 en el crítico, penalización de gradiente con peso 10 y cinco pasos del crítico por paso del generador. El VAE se detiene antes si no mejora en 100 épocas. El LDM es de lejos el más caro: además del entrenamiento, tarda de 90 a 135 segundos en generar mil muestras, contra menos de un segundo de los otros dos. Los hiperparámetros fueron definidos de forma empírica, sin un conjunto de validación separado, lo que queda registrado como limitación. En la maqueta, en cada par, la columna más clara es la de los completos, y la otra, la de los reducidos.
+
+@3d.minutos
+Minutos de treino por dobra
+Training minutes per fold
+Minutos de entrenamiento por fold
+@3d.menosDeUm
+menos de 1 s
+less than 1 s
+menos de 1 s
+@3d.noventaA135
+90 a 135 s
+90 to 135 s
+90 a 135 s
+@3d.milAmostras
+Mil amostras geradas
+A thousand generated samples
+Mil muestras generadas

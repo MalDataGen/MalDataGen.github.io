@@ -1,0 +1,626 @@
+# Slides 7 a 15: um por trabalho, todos com o mesmo roteiro de quatro passos.
+
+@trabalho.1.t
+Problema
+Problem
+Problema
+@trabalho.2.t
+Solução
+Solution
+Solución
+@trabalho.3.t
+Resultado
+Result
+Resultado
+@trabalho.4.t
+Contribuição
+Contribution
+Contribución
+
+# ---------- 7. DroidAugmentor ----------
+
+@droidaugmentor.indice
+2023: DroidAugmentor
+2023: DroidAugmentor
+2023: DroidAugmentor
+@droidaugmentor.chamada
+SBSeg 2023 · Salão de Ferramentas
+SBSeg 2023 · Tools Session
+SBSeg 2023 · Salón de Herramientas
+@droidaugmentor.titulo
+DroidAugmentor: a ideia de gerar malware por classe
+DroidAugmentor: the idea of generating malware by class
+DroidAugmentor: la idea de generar malware por clase
+@droidaugmentor.1.v
+≈ 200 dias
+≈ 200 days
+≈ 200 días
+@droidaugmentor.1.p
+para rotular 50 mil aplicativos no plano gratuito do VirusTotal, e os geradores da época eram de uso geral.
+to label 50 thousand apps on the free VirusTotal plan, and the generators of the time were general-purpose.
+para etiquetar 50 mil aplicaciones en el plan gratuito de VirusTotal, y los generadores de la época eran de uso general.
+@droidaugmentor.1.q
+*Por que importa:* sem dados rotulados e atuais, o detector não reconhece o malware novo.
+*Why it matters:* without up-to-date labeled data, the detector does not recognize new malware.
+*Por qué importa:* sin datos etiquetados y actuales, el detector no reconoce el malware nuevo.
+@droidaugmentor.2.v = 1 cGAN
+@droidaugmentor.2.p
+especializada em malware Android: gera amostras já rotuladas, benignas ou maliciosas.
+specialized in Android malware: it generates samples that are already labeled, benign or malicious.
+especializada en malware Android: genera muestras ya etiquetadas, benignas o maliciosas.
+@droidaugmentor.3.v = 1 dataset
+@droidaugmentor.3.p
+12.126 amostras sintéticas para o Drebin-215, avaliadas por similaridade e por utilidade.
+12,126 synthetic samples for Drebin-215, evaluated by similarity and by utility.
+12.126 muestras sintéticas para Drebin-215, evaluadas por similitud y por utilidad.
+@droidaugmentor.4.v
+Gerar por classe
+Generate by class
+Generar por clase
+@droidaugmentor.4.p
+e medir similaridade e utilidade. Já usava a MMD, a medida que o benchmark confirma.
+and measure similarity and utility. It already used MMD, the measure that the benchmark confirms.
+y medir similitud y utilidad. Ya usaba la MMD, la medida que el benchmark confirma.
+@droidaugmentor.nota
+Tudo começa com um problema prático: rotular 50 mil aplicativos no plano gratuito do VirusTotal leva cerca de 200 dias, e as ferramentas de geração tabular da época, como a CTGAN, eram de uso geral. A DroidAugmentor foi a primeira ferramenta do grupo a treinar uma cGAN especializada em malware Android, capaz de gerar amostras já rotuladas. Foi avaliada em um único dataset, o Drebin-215, com 12.126 amostras sintéticas; na cena, cada cubo vale cem delas. É anterior ao mestrado: Angelo contribuiu com o código, mas não está entre os autores do artigo (Casola, Paim, Mansilha e Kreutz). MMD é a discrepância média máxima, que compara distribuições; ela volta no fim da apresentação. O que ficou em aberto: um único dataset não prova que a abordagem funciona.
+It all starts with a practical problem: labeling 50 thousand apps on the free VirusTotal plan takes about 200 days, and the tabular generation tools of the time, such as CTGAN, were general-purpose. DroidAugmentor was the group's first tool to train a cGAN specialized in Android malware, able to generate samples that are already labeled. It was evaluated on a single dataset, Drebin-215, with 12,126 synthetic samples; in the scene, each cube stands for one hundred of them. It predates the master's program: Angelo contributed to the code but is not among the authors of the paper (Casola, Paim, Mansilha and Kreutz). MMD is the maximum mean discrepancy, which compares distributions; it comes back at the end of the presentation. What was left open: a single dataset does not prove that the approach works.
+Todo empieza con un problema práctico: etiquetar 50 mil aplicaciones en el plan gratuito de VirusTotal lleva cerca de 200 días, y las herramientas de generación tabular de la época, como CTGAN, eran de uso general. DroidAugmentor fue la primera herramienta del grupo en entrenar una cGAN especializada en malware Android, capaz de generar muestras ya etiquetadas. Se evaluó en un único dataset, Drebin-215, con 12.126 muestras sintéticas; en la escena, cada cubo vale cien de ellas. Es anterior a la maestría: Angelo contribuyó con el código, pero no está entre los autores del artículo (Casola, Paim, Mansilha y Kreutz). MMD es la discrepancia media máxima, que compara distribuciones; vuelve al final de la presentación. Lo que quedó abierto: un único dataset no prueba que el enfoque funcione.
+
+@3d.amostras12126
+12.126 amostras sintéticas
+12,126 synthetic samples
+12.126 muestras sintéticas
+
+# ---------- 8. cGAN tabular ----------
+
+@cgan.indice
+2024: cGAN tabular (Artigo 1)
+2024: Tabular cGAN (Article 1)
+2024: cGAN tabular (Artículo 1)
+@cgan.chamada
+Artigo 1 · SBSeg 2024 · Menção Honrosa
+Article 1 · SBSeg 2024 · Honorable Mention
+Artículo 1 · SBSeg 2024 · Mención Honorífica
+@cgan.titulo
+cGAN para dados tabulares: a prova de viabilidade
+cGAN for tabular data: the proof of feasibility
+cGAN para datos tabulares: la prueba de viabilidad
+@cgan.1.v = 1 dataset
+@cgan.1.p
+era tudo o que a DroidAugmentor havia testado, e as GANs nasceram para imagens, não para tabelas.
+was all that DroidAugmentor had tested, and GANs were born for images, not for tables.
+era todo lo que DroidAugmentor había probado, y las GAN nacieron para imágenes, no para tablas.
+@cgan.1.q
+*Por que importa:* sem prova de viabilidade, nada garante que o dado sintético ensine algo ao detector.
+*Why it matters:* without proof of feasibility, nothing guarantees that synthetic data teach the detector anything.
+*Por qué importa:* sin prueba de viabilidad, nada garantiza que el dato sintético le enseñe algo al detector.
+@cgan.2.v = 4 datasets
+@cgan.2.p
+cGAN própria para tabelas, com validação cruzada, 4 classificadores e teste estatístico.
+A cGAN built for tables, with cross-validation, 4 classifiers and a statistical test.
+cGAN propia para tablas, con validación cruzada, 4 clasificadores y prueba estadística.
+@cgan.3.v = p > 0,05
+@cgan.3.p
+em média, nos 4 datasets: sem diferença significativa entre treinar com dados reais e com sintéticos.
+on average, on the 4 datasets: no significant difference between training on real and on synthetic data.
+en promedio, en los 4 datasets: sin diferencia significativa entre entrenar con datos reales y con sintéticos.
+@cgan.4.v
+Viabilidade
+Feasibility
+Viabilidad
+@cgan.4.p
+e o esqueleto do protocolo: validação cruzada, utilidade medida por classificadores e teste estatístico.
+and the skeleton of the protocol: cross-validation, utility measured by classifiers and a statistical test.
+y el esqueleto del protocolo: validación cruzada, utilidad medida por clasificadores y prueba estadística.
+@cgan.nota
+Este é o primeiro artigo da dissertação. O problema: a DroidAugmentor havia sido testada em um único dataset, e as GANs foram criadas para imagens. A solução foi uma cGAN própria para dados tabulares, avaliada no KronoDroid, no Adroit, no Drebin e no Android Permissions, com quatro classificadores e o teste de Mann-Whitney. A média dos valores de p ficou acima de 0,05 em todos: não foi possível rejeitar a hipótese de que treinar com dados sintéticos equivale a treinar com reais. Isso não prova equivalência, mas estabelece a viabilidade. O artigo recebeu menção honrosa na trilha principal do SBSeg 2024. O que ficou em aberto: a avaliação ainda era feita em uma só direção.
+This is the first paper of the thesis. The problem: DroidAugmentor had been tested on a single dataset, and GANs were created for images. The solution was a cGAN built for tabular data, evaluated on KronoDroid, Adroit, Drebin and Android Permissions, with four classifiers and the Mann-Whitney test. The average of the p-values was above 0.05 on all of them: it was not possible to reject the hypothesis that training on synthetic data is equivalent to training on real data. This does not prove equivalence, but it establishes feasibility. The paper received an honorable mention in the main track of SBSeg 2024. What was left open: the evaluation was still done in one direction only.
+Este es el primer artículo de la tesis. El problema: DroidAugmentor se había probado en un único dataset, y las GAN se crearon para imágenes. La solución fue una cGAN propia para datos tabulares, evaluada en KronoDroid, Adroit, Drebin y Android Permissions, con cuatro clasificadores y la prueba de Mann-Whitney. El promedio de los valores de p quedó por encima de 0,05 en todos: no fue posible rechazar la hipótesis de que entrenar con datos sintéticos equivale a entrenar con reales. Eso no prueba equivalencia, pero establece la viabilidad. El artículo recibió mención honorífica en la sesión principal del SBSeg 2024. Lo que quedó abierto: la evaluación todavía se hacía en una sola dirección.
+
+@3d.imagens
+Imagens
+Images
+Imágenes
+@3d.tabelas
+Tabelas
+Tables
+Tablas
+
+# ---------- 9. MalSynGen ----------
+
+@malsyngen.indice
+2024: MalSynGen
+2024: MalSynGen
+2024: MalSynGen
+@malsyngen.chamada
+SBSeg 2024 · Salão de Ferramentas · Artefato de Destaque
+SBSeg 2024 · Tools Session · Distinguished Artifact
+SBSeg 2024 · Salón de Herramientas · Artefacto Destacado
+@malsyngen.titulo
+MalSynGen: avaliar os dados nas duas direções
+MalSynGen: evaluating the data in both directions
+MalSynGen: evaluar los datos en las dos direcciones
+@malsyngen.1.v
+0 de 9
+0 of 9
+0 de 9
+@malsyngen.1.p
+soluções analisadas faziam validação cruzada dos dados gerados, e a maioria media só a utilidade.
+solutions analyzed cross-validated the generated data, and most measured only utility.
+soluciones analizadas hacían validación cruzada de los datos generados, y la mayoría medía solo la utilidad.
+@malsyngen.1.q
+*Por que importa:* uma só direção não revela se a amostra gerada é plausível.
+*Why it matters:* a single direction does not reveal whether the generated sample is plausible.
+*Por qué importa:* una sola dirección no revela si la muestra generada es plausible.
+@malsyngen.2.v
+2 direções
+2 directions
+2 direcciones
+@malsyngen.2.p
+*TS–TR:* treina no sintético e testa no real. *TR–TS:* o inverso. Tudo em uma ferramenta pública.
+*TS–TR:* trains on synthetic and tests on real. *TR–TS:* the reverse. All in a public tool.
+*TS–TR:* entrena en lo sintético y prueba en lo real. *TR–TS:* lo inverso. Todo en una herramienta pública.
+@malsyngen.3.v
+12 de 12
+12 of 12
+12 de 12
+@malsyngen.3.p
+combinações de classificador e dataset sem diferença significativa entre as direções, na média das métricas.
+classifier and dataset combinations with no significant difference between directions, on the average of the metrics.
+combinaciones de clasificador y dataset sin diferencia significativa entre las direcciones, en el promedio de las métricas.
+@malsyngen.4.v
+As duas medidas
+The two measures
+Las dos medidas
+@malsyngen.4.p
+centrais do benchmark: a utilidade, medida em TS–TR, e a plausibilidade, medida em TR–TS.
+at the center of the benchmark: utility, measured in TS–TR, and plausibility, measured in TR–TS.
+centrales del benchmark: la utilidad, medida en TS–TR, y la plausibilidad, medida en TR–TS.
+@malsyngen.nota
+A cGAN do Artigo 1 virou uma ferramenta pública, a MalSynGen. Nenhuma das nove soluções analisadas no artigo usava validação cruzada para avaliar os dados gerados, e a maioria media apenas a utilidade. A MalSynGen passou a validar nas duas direções, conforme Esteban e colegas (2017): treinar com sintéticos e testar com reais, TS–TR, e treinar com reais e testar com sintéticos, TR–TS. O teste de Wilcoxon comparou as duas direções em seis classificadores e duas variantes do KronoDroid: nas 12 combinações, o valor de p para a média das métricas ficou acima de 0,05. Detalhe: no Random Forest, a precisão e a revocação, vistas isoladamente, diferiram, com p de 0,002 a 0,008. Recebeu a distinção de artefato destacado no SBSeg 2024. O artigo já trazia o roteiro da pesquisa, em quatro itens: novas métricas e classificadores, mais datasets, comparação com ferramentas similares e outros métodos de geração. Os três primeiros levaram ao Artigo 2; o quarto, ao Artigo 3. O que ficou em aberto: o ajuste da cGAN ainda era manual e caro.
+The cGAN of Article 1 became a public tool, MalSynGen. None of the nine solutions analyzed in the paper used cross-validation to evaluate the generated data, and most measured only utility. MalSynGen began to validate in both directions, following Esteban and colleagues (2017): training on synthetic and testing on real data, TS–TR, and training on real and testing on synthetic data, TR–TS. The Wilcoxon test compared the two directions on six classifiers and two variants of KronoDroid: in the 12 combinations, the p-value for the average of the metrics was above 0.05. Detail: in Random Forest, precision and recall, seen separately, did differ, with p from 0.002 to 0.008. It was named a distinguished artifact at SBSeg 2024. The paper already contained the research roadmap, in four items: new metrics and classifiers, more datasets, comparison with similar tools and other generation methods. The first three led to Article 2; the fourth, to Article 3. What was left open: tuning the cGAN was still manual and expensive.
+La cGAN del Artículo 1 se convirtió en una herramienta pública, MalSynGen. Ninguna de las nueve soluciones analizadas en el artículo usaba validación cruzada para evaluar los datos generados, y la mayoría medía solo la utilidad. MalSynGen pasó a validar en las dos direcciones, según Esteban y colegas (2017): entrenar con sintéticos y probar con reales, TS–TR, y entrenar con reales y probar con sintéticos, TR–TS. La prueba de Wilcoxon comparó las dos direcciones en seis clasificadores y dos variantes de KronoDroid: en las 12 combinaciones, el valor de p para el promedio de las métricas quedó por encima de 0,05. Detalle: en Random Forest, la precisión y la exhaustividad, vistas por separado, sí difirieron, con p de 0,002 a 0,008. Recibió la distinción de artefacto destacado en el SBSeg 2024. El artículo ya traía la hoja de ruta de la investigación, en cuatro puntos: nuevas métricas y clasificadores, más datasets, comparación con herramientas similares y otros métodos de generación. Los tres primeros llevaron al Artículo 2; el cuarto, al Artículo 3. Lo que quedó abierto: el ajuste de la cGAN todavía era manual y caro.
+
+@3d.validacaoCruzada
+Validação cruzada dos dados gerados
+Cross-validation of the generated data
+Validación cruzada de los datos generados
+@3d.treino
+Treino
+Training
+Entrenamiento
+@3d.teste
+Teste
+Test
+Prueba
+@3d.seisClassificadores
+6 classificadores
+6 classifiers
+6 clasificadores
+@3d.duasVariantes
+2 variantes do KronoDroid
+2 KronoDroid variants
+2 variantes de KronoDroid
+
+# ---------- 10. hiperparâmetros ----------
+
+@hiperparametros.indice
+2024: Hiperparâmetros
+2024: Hyperparameters
+2024: Hiperparámetros
+@hiperparametros.chamada
+WRSeg 2024 · Melhor Artigo
+WRSeg 2024 · Best Paper
+WRSeg 2024 · Mejor Artículo
+@hiperparametros.titulo
+Hiperparâmetros: quanto o ajuste pesa e quanto custa
+Hyperparameters: how much tuning matters and costs
+Hiperparámetros: cuánto pesa y cuánto cuesta el ajuste
+@hiperparametros.1.v
+≈ 4 horas
+≈ 4 hours
+≈ 4 horas
+@hiperparametros.1.p
+em uma só execução de exemplo, e o ajuste era refeito à mão a cada dataset.
+in a single example run, and tuning was redone by hand for each dataset.
+en una sola ejecución de ejemplo, y el ajuste se rehacía a mano para cada dataset.
+@hiperparametros.1.q
+*Por que importa:* GANs são muito sensíveis, e um ajuste ruim parece defeito do modelo.
+*Why it matters:* GANs are very sensitive, and poor tuning looks like a flaw of the model.
+*Por qué importa:* las GAN son muy sensibles, y un mal ajuste parece un defecto del modelo.
+@hiperparametros.2.v = 10 datasets
+@hiperparametros.2.p
+em um estudo sistemático de dropout, camadas e épocas, que mediu também CPU e memória.
+in a systematic study of dropout, layers and epochs, which also measured CPU and memory.
+en un estudio sistemático de dropout, capas y épocas, que midió también CPU y memoria.
+@hiperparametros.3.v = 0,29 → 0,82
+@hiperparametros.3.p
+de F1 no Adroit: a mesma cGAN, com outra configuração.
+F1 on Adroit: the same cGAN, with another configuration.
+de F1 en Adroit: la misma cGAN, con otra configuración.
+@hiperparametros.4.v
+O custo
+The cost
+El costo
+@hiperparametros.4.p
+entra na avaliação, e cada gerador usa uma única configuração declarada, igual em todos os datasets.
+becomes part of the evaluation, and each generator uses a single declared configuration, the same on every dataset.
+entra en la evaluación, y cada generador usa una única configuración declarada, igual en todos los datasets.
+@hiperparametros.nota
+O Artigo 1 mostrou que cada dataset exigia um ajuste próprio, feito à mão. Este estudo, com a DroidAugmentor, mediu o efeito de dropout, camadas e épocas em dez datasets. O artigo cita um exemplo em que uma execução levou cerca de 4 horas, usando 69,5% da CPU. No Adroit, a pior e a melhor configuração separam um F1 de 0,29 de um de 0,82. A lição para o benchmark: o ajuste pode ser confundido com o modelo; por isso, cada gerador usa uma única configuração, declarada no artigo, em todos os datasets, e o tempo de treino é medido. Recebeu o prêmio de melhor artigo do WRSeg 2024. O que ficou em aberto: o protocolo ainda tinha uma base estreita de testes.
+Article 1 showed that each dataset required its own tuning, done by hand. This study, with DroidAugmentor, measured the effect of dropout, layers and epochs on ten datasets. The paper cites an example in which one run took about 4 hours, using 69.5% of the CPU. On Adroit, the worst and the best configuration separate an F1 of 0.29 from one of 0.82. The lesson for the benchmark: tuning can be mistaken for the model; that is why each generator uses a single configuration, declared in the paper, on every dataset, and training time is measured. It received the best paper award at WRSeg 2024. What was left open: the protocol still had a narrow test base.
+El Artículo 1 mostró que cada dataset exigía un ajuste propio, hecho a mano. Este estudio, con DroidAugmentor, midió el efecto de dropout, capas y épocas en diez datasets. El artículo cita un ejemplo en el que una ejecución llevó cerca de 4 horas, usando el 69,5% de la CPU. En Adroit, la peor y la mejor configuración separan un F1 de 0,29 de uno de 0,82. La lección para el benchmark: el ajuste puede confundirse con el modelo; por eso, cada generador usa una única configuración, declarada en el artículo, en todos los datasets, y se mide el tiempo de entrenamiento. Recibió el premio al mejor artículo del WRSeg 2024. Lo que quedó abierto: el protocolo todavía tenía una base estrecha de pruebas.
+
+@3d.dropout = Dropout
+@3d.camadas
+Camadas
+Layers
+Capas
+@3d.epocas
+Épocas
+Epochs
+Épocas
+@3d.dezDatasets = 10 datasets
+@3d.piorAjuste
+Pior ajuste
+Worst tuning
+Peor ajuste
+@3d.melhorAjuste
+Melhor ajuste
+Best tuning
+Mejor ajuste
+
+# ---------- 11. metodologia ----------
+
+@metodologia.indice
+2025: Metodologia (Artigo 2)
+2025: Methodology (Article 2)
+2025: Metodología (Artículo 2)
+@metodologia.chamada
+Artigo 2 · JBCS · elaborado em 2025, publicado em 2026
+Article 2 · JBCS · prepared in 2025, published in 2026
+Artículo 2 · JBCS · elaborado en 2025, publicado en 2026
+@metodologia.titulo
+MalSynGen vira metodologia: de um a seis datasets
+MalSynGen becomes a methodology: from one to six datasets
+MalSynGen se vuelve metodología: de uno a seis datasets
+@metodologia.1.v
+2 variantes
+2 variants
+2 variantes
+@metodologia.1.p
+de um só dataset, o KronoDroid, eram toda a base de teste do protocolo de duas direções.
+of a single dataset, KronoDroid, were the whole test base of the two-direction protocol.
+de un solo dataset, KronoDroid, eran toda la base de prueba del protocolo de dos direcciones.
+@metodologia.1.q
+*Por que importa:* com base tão estreita, não se pode afirmar que o método funciona em geral.
+*Why it matters:* with such a narrow base, one cannot claim that the method works in general.
+*Por qué importa:* con una base tan estrecha, no se puede afirmar que el método funciona en general.
+@metodologia.2.v = 6 datasets
+@metodologia.2.p
+em uma metodologia documentada: fidelidade, utilidade e custo, com a CTGAN como comparação em dois deles.
+in a documented methodology: fidelity, utility and cost, with CTGAN as a comparison on two of them.
+en una metodología documentada: fidelidad, utilidad y costo, con CTGAN como comparación en dos de ellos.
+@metodologia.3.v
+5 de 6
+5 of 6
+5 de 6
+@metodologia.3.p
+datasets com métricas de 0,75 a 0,98. No sexto, até 0,61: falha do gerador ou dos dados?
+datasets with metrics from 0.75 to 0.98. On the sixth, up to 0.61: a failure of the generator or of the data?
+datasets con métricas de 0,75 a 0,98. En el sexto, hasta 0,61: ¿falla del generador o de los datos?
+@metodologia.4.v
+O método
+The method
+El método
+@metodologia.4.p
+validado em periódico, e uma lacuna: separar gerador ruim de dataset difícil exige uma referência real (TR–TR).
+validated in a journal, and a gap: telling a bad generator from a hard dataset requires a real reference (TR–TR).
+validado en revista, y una laguna: separar un generador malo de un dataset difícil exige una referencia real (TR–TR).
+@metodologia.nota
+O segundo artigo da dissertação foi elaborado em 2025 e publicado em 2026 no Journal of the Brazilian Computer Society. O protocolo de duas direções havia sido testado só em duas variantes do KronoDroid. O artigo o transformou em metodologia documentada, com fidelidade, utilidade e custo, em seis datasets, e o comparou com a CTGAN: são os três primeiros itens do roteiro deixado pela MalSynGen. Em cinco deles, as métricas ficaram entre 0,75 e 0,98. No sexto, o Android Permissions, ficaram entre 0,55 e 0,61. A queda foi atribuída aos próprios dados, com base em experimentos anteriores, mas o protocolo ainda não incluía a referência que comprova isso: treinar e testar com dados reais, o TR–TR. O benchmark fez esse teste e confirmou que esse dataset mal pode ser aprendido até com dados reais, motivo da sua exclusão. Detalhe: os datasets deste artigo já vinham reduzidos, com até 200 características; o benchmark usa também as versões completas, com até 6.002. O que ficou em aberto: até aqui, uma única família de geradores.
+The second paper of the thesis was prepared in 2025 and published in 2026 in the Journal of the Brazilian Computer Society. The two-direction protocol had been tested only on two variants of KronoDroid. The paper turned it into a documented methodology, with fidelity, utility and cost, on six datasets, and compared it with CTGAN: these are the first three items of the roadmap left by MalSynGen. On five of them, the metrics were between 0.75 and 0.98. On the sixth, Android Permissions, they were between 0.55 and 0.61. The drop was attributed to the data themselves, based on previous experiments, but the protocol did not yet include the reference that proves it: training and testing on real data, TR–TR. The benchmark ran that test and confirmed that this dataset can barely be learned even with real data, which is why it was excluded. Detail: the datasets of this paper were already reduced, with up to 200 features; the benchmark also uses the full versions, with up to 6,002. What was left open: so far, a single family of generators.
+El segundo artículo de la tesis se elaboró en 2025 y se publicó en 2026 en el Journal of the Brazilian Computer Society. El protocolo de dos direcciones se había probado solo en dos variantes de KronoDroid. El artículo lo convirtió en una metodología documentada, con fidelidad, utilidad y costo, en seis datasets, y lo comparó con CTGAN: son los tres primeros puntos de la hoja de ruta que dejó MalSynGen. En cinco de ellos, las métricas quedaron entre 0,75 y 0,98. En el sexto, Android Permissions, quedaron entre 0,55 y 0,61. La caída se atribuyó a los propios datos, con base en experimentos anteriores, pero el protocolo todavía no incluía la referencia que lo comprueba: entrenar y probar con datos reales, el TR–TR. El benchmark hizo esa prueba y confirmó que ese dataset apenas puede aprenderse incluso con datos reales, motivo de su exclusión. Detalle: los datasets de este artículo ya venían reducidos, con hasta 200 características; el benchmark usa también las versiones completas, con hasta 6.002. Lo que quedó abierto: hasta aquí, una única familia de generadores.
+
+@3d.protocolo
+Protocolo
+Protocol
+Protocolo
+@3d.fidelidade
+Fidelidade
+Fidelity
+Fidelidad
+@3d.utilidade
+Utilidade
+Utility
+Utilidad
+@3d.custo
+Custo
+Cost
+Costo
+@3d.cincoDatasets = 5 datasets
+@3d.permissoes = Android Permissions
+
+# ---------- 12. MalDataGen ----------
+
+@plataforma.indice
+2025: MalDataGen (Artigo 3)
+2025: MalDataGen (Article 3)
+2025: MalDataGen (Artículo 3)
+@plataforma.chamada
+Artigo 3 · SBSeg 2025 · Melhor Ferramenta
+Article 3 · SBSeg 2025 · Best Tool
+Artículo 3 · SBSeg 2025 · Mejor Herramienta
+@plataforma.titulo
+MalDataGen: a mesma régua para todos os geradores
+MalDataGen: the same yardstick for every generator
+MalDataGen: la misma vara para todos los generadores
+@plataforma.1.v
+1 família
+1 family
+1 familia
+@plataforma.1.p
+de geradores: a MalSynGen só tinha a cGAN, e as bibliotecas existentes eram pouco flexíveis.
+of generators: MalSynGen only had the cGAN, and the existing libraries were not very flexible.
+de generadores: MalSynGen solo tenía la cGAN, y las bibliotecas existentes eran poco flexibles.
+@plataforma.1.q
+*Por que importa:* sem protocolo comum, a diferença pode vir da ferramenta, e não do gerador.
+*Why it matters:* without a common protocol, the difference may come from the tool, not from the generator.
+*Por qué importa:* sin un protocolo común, la diferencia puede venir de la herramienta, y no del generador.
+@plataforma.2.v
+10 geradores
+10 generators
+10 generadores
+@plataforma.2.p
+7 próprios e 3 do SDV, com 7 classificadores e as duas direções, em um framework aberto.
+7 of our own and 3 from SDV, with 7 classifiers and both directions, in an open framework.
+7 propios y 3 del SDV, con 7 clasificadores y las dos direcciones, en un framework abierto.
+@plataforma.3.v
+Empate
+A tie
+Empate
+@plataforma.3.p
+no AndroCrawl: o TVAE, do SDV, igualou a WGAN-GP, o melhor gerador próprio.
+on AndroCrawl: TVAE, from SDV, matched WGAN-GP, the best of our own generators.
+en AndroCrawl: el TVAE, del SDV, igualó a la WGAN-GP, el mejor generador propio.
+@plataforma.4.v
+A plataforma
+The platform
+La plataforma
+@plataforma.4.p
+comum aos 6 geradores, e uma conclusão a testar: o mais próximo dos dados reais é mesmo o mais útil?
+shared by the 6 generators, and a conclusion to be tested: is the closest to the real data really the most useful?
+común a los 6 generadores, y una conclusión por probar: ¿el más cercano a los datos reales es de verdad el más útil?
+@plataforma.nota
+No terceiro artigo da dissertação, a autoria principal é de Kayuã Paim, e Angelo é o segundo autor. Uma única cGAN não diz qual família de modelos funciona melhor, e as bibliotecas existentes, como Gretel, YData e SDV, ofereciam pouca flexibilidade e poucos algoritmos. O MalDataGen reúne sete geradores próprios e três do SDV sob o mesmo protocolo e cumpre o quarto item do roteiro da MalSynGen. No benchmark, é ele que garante aos seis geradores os mesmos dados, as mesmas dobras e os mesmos classificadores. Na avaliação, feita em um dataset, o AndroCrawl, o TVAE do SDV igualou a WGAN-GP, o melhor gerador próprio. O artigo também concluiu que os modelos mais próximos dos dados reais eram os mais úteis, mas com um dataset e sem teste estatístico: é essa conclusão que o benchmark revisa. Detalhe: a Tabela 2 do artigo já trazia um sinal contrário, porque a distância euclidiana do TVAE, 4,29, é maior que a de seis dos sete geradores próprios. Recebeu o prêmio de melhor ferramenta do SBSeg 2025. O que ficou em aberto: será que mais próximo é mesmo mais útil?
+In the third paper of the thesis, the lead author is Kayuã Paim, and Angelo is the second author. A single cGAN does not tell which model family works best, and the existing libraries, such as Gretel, YData and SDV, offered little flexibility and few algorithms. MalDataGen brings together seven generators of our own and three from SDV under the same protocol, and fulfills the fourth item of the MalSynGen roadmap. In the benchmark, it is what guarantees the six generators the same data, the same folds and the same classifiers. In the evaluation, done on one dataset, AndroCrawl, TVAE from SDV matched WGAN-GP, the best of our own generators. The paper also concluded that the models closest to the real data were the most useful, but with one dataset and no statistical test: this is the conclusion that the benchmark revisits. Detail: Table 2 of the paper already carried a sign to the contrary, because the Euclidean distance of TVAE, 4.29, is larger than that of six of the seven generators of our own. It received the best tool award at SBSeg 2025. What was left open: is closer really more useful?
+En el tercer artículo de la tesis, la autoría principal es de Kayuã Paim, y Angelo firma en segundo lugar. Una única cGAN no dice qué familia de modelos funciona mejor, y las bibliotecas existentes, como Gretel, YData y SDV, ofrecían poca flexibilidad y pocos algoritmos. MalDataGen reúne siete generadores propios y tres del SDV bajo el mismo protocolo y cumple el cuarto punto de la hoja de ruta de MalSynGen. En el benchmark, es lo que garantiza a los seis generadores los mismos datos, los mismos folds y los mismos clasificadores. En la evaluación, hecha en un dataset, AndroCrawl, el TVAE del SDV igualó a la WGAN-GP, el mejor generador propio. El artículo también concluyó que los modelos más cercanos a los datos reales eran los más útiles, pero con un dataset y sin prueba estadística: esa es la conclusión que el benchmark revisa. Detalle: la Tabla 2 del artículo ya traía una señal contraria, porque la distancia euclidiana del TVAE, 4,29, es mayor que la de seis de los siete generadores propios. Recibió el premio a la mejor herramienta del SBSeg 2025. Lo que quedó abierto: ¿más cercano es de verdad más útil?
+
+@3d.seteProprios
+7 próprios
+7 of our own
+7 propios
+@3d.tresSdv
+3 do SDV
+3 from SDV
+3 del SDV
+@3d.seteClassificadores
+7 classificadores
+7 classifiers
+7 clasificadores
+
+# ---------- 13. super-métrica ----------
+
+@supermetrica.indice
+2025: Super-métrica
+2025: Super-metric
+2025: Supermétrica
+@supermetrica.chamada = SBSeg 2025 · ERRC 2025
+@supermetrica.titulo
+Super-métrica: a fidelidade aponta o melhor gerador?
+Super-metric: does fidelity point to the best generator?
+Supermétrica: ¿la fidelidad señala el mejor generador?
+@supermetrica.1.v
+65 métricas
+65 metrics
+65 métricas
+@supermetrica.1.p
+de fidelidade encontradas na literatura, usadas sem padrão e sem consenso.
+of fidelity found in the literature, used without a standard and without consensus.
+de fidelidad encontradas en la literatura, usadas sin estándar y sin consenso.
+@supermetrica.1.q
+*Por que importa:* se a métrica engana, escolhe-se o gerador errado e treina-se um detector pior.
+*Why it matters:* if the metric misleads, the wrong generator is chosen and a worse detector is trained.
+*Por qué importa:* si la métrica engaña, se elige el generador equivocado y se entrena un detector peor.
+@supermetrica.2.v
+8 em 1
+8 in 1
+8 en 1
+@supermetrica.2.p
+oito métricas, de quatro dimensões, combinadas com pesos ajustados à utilidade.
+eight metrics, from four dimensions, combined with weights fitted to utility.
+ocho métricas, de cuatro dimensiones, combinadas con pesos ajustados a la utilidad.
+@supermetrica.3.v = 3×
+@supermetrica.3.p
+mais estável que a similaridade de cosseno. Já uma métrica isolada ora acompanha a utilidade, ora a contraria.
+more stable than cosine similarity. A metric on its own sometimes follows utility and sometimes contradicts it.
+más estable que la similitud del coseno. En cambio, una métrica aislada a veces acompaña la utilidad y a veces la contradice.
+@supermetrica.4.v
+A dúvida da RQ3
+The doubt of RQ3
+La duda de la RQ3
+@supermetrica.4.p
+a fidelidade aponta o gerador mais útil? O benchmark responde com demonstração e com dados.
+does fidelity point to the most useful generator? The benchmark answers with a proof and with data.
+¿la fidelidad señala el generador más útil? El benchmark responde con demostración y con datos.
+@supermetrica.nota
+A autoria principal deste trabalho é de Anna Luiza Gomes da Silva, e Angelo é o segundo autor. A revisão da literatura encontrou 65 métricas de fidelidade, usadas sem padrão. A super-métrica combina oito delas, de quatro dimensões, com pesos ajustados à utilidade, e variou três vezes menos que a similaridade de cosseno entre quatro datasets: desvio padrão de 0,026 contra 0,083. Um segundo estudo, no ERRC 2025, integrou a super-métrica ao MalDataGen, com dez geradores e cinco datasets, e mostrou que a correlação das métricas isoladas com a utilidade alterna entre positiva e negativa conforme o gerador. Foi a primeira evidência contra a ideia de que mais próximo é mais útil. O que ficou em aberto: e se o dataset tiver muito menos colunas?
+The lead author of this work is Anna Luiza Gomes da Silva, and Angelo is the second author. The literature review found 65 fidelity metrics, used without a standard. The super-metric combines eight of them, from four dimensions, with weights fitted to utility, and varied three times less than cosine similarity across four datasets: a standard deviation of 0.026 against 0.083. A second study, at ERRC 2025, integrated the super-metric into MalDataGen, with ten generators and five datasets, and showed that the correlation of the individual metrics with utility alternates between positive and negative depending on the generator. It was the first evidence against the idea that closer is more useful. What was left open: what if the dataset has far fewer columns?
+La autoría principal de este trabajo es de Anna Luiza Gomes da Silva, y Angelo firma en segundo lugar. La revisión de la literatura encontró 65 métricas de fidelidad, usadas sin estándar. La supermétrica combina ocho de ellas, de cuatro dimensiones, con pesos ajustados a la utilidad, y varió tres veces menos que la similitud del coseno entre cuatro datasets: desviación estándar de 0,026 contra 0,083. Un segundo estudio, en el ERRC 2025, integró la supermétrica a MalDataGen, con diez generadores y cinco datasets, y mostró que la correlación de las métricas aisladas con la utilidad alterna entre positiva y negativa según el generador. Fue la primera evidencia contra la idea de que más cercano es más útil. Lo que quedó abierto: ¿y si el dataset tiene muchas menos columnas?
+
+@3d.sesentaCinco
+65 métricas de fidelidade
+65 fidelity metrics
+65 métricas de fidelidad
+@3d.superMetrica
+Super-métrica: 0,026
+Super-metric: 0.026
+Supermétrica: 0,026
+@3d.cosseno
+Similaridade de cosseno: 0,083
+Cosine similarity: 0.083
+Similitud del coseno: 0,083
+@3d.desvioQuatro
+Desvio padrão entre quatro datasets
+Standard deviation across four datasets
+Desviación estándar entre cuatro datasets
+
+# ---------- 14. Statistical Ranking ----------
+
+@ranking.indice
+2026: Statistical Ranking
+2026: Statistical Ranking
+2026: Statistical Ranking
+@ranking.chamada
+SBSeg 2026 · seleção de características
+SBSeg 2026 · feature selection
+SBSeg 2026 · selección de características
+@ranking.titulo
+Statistical Ranking: o que muda com menos colunas
+Statistical Ranking: what changes with fewer columns
+Statistical Ranking: qué cambia con menos columnas
+@ranking.1.v
+Até 5×
+Up to 5×
+Hasta 5×
+@ranking.1.p
+mais tempo de treino por causa de milhares de características pouco informativas.
+more training time because of thousands of features that carry little information.
+más tiempo de entrenamiento por culpa de miles de características poco informativas.
+@ranking.1.q
+*Por que importa:* a seleção é prática comum, e o melhor gerador pode mudar depois dela.
+*Why it matters:* selection is common practice, and the best generator may change after it.
+*Por qué importa:* la selección es una práctica común, y el mejor generador puede cambiar después de ella.
+@ranking.2.v
+2 de 3 votos
+2 of 3 votes
+2 de 3 votos
+@ranking.2.p
+fica a característica que ao menos dois critérios escolhem: χ², informação mútua e Random Forest.
+a feature stays when at least two criteria choose it: χ², mutual information and Random Forest.
+queda la característica que al menos dos criterios eligen: χ², información mutua y Random Forest.
+@ranking.3.v = ≥ 89,8%
+@ranking.3.p
+das características removidas em 11 datasets, com queda mediana de 0,04 na revocação.
+of the features removed on 11 datasets, with a median drop of 0.04 in recall.
+de las características eliminadas en 11 datasets, con una caída mediana de 0,04 en la exhaustividad.
+@ranking.4.v
+3 de 8
+3 of 8
+3 de 8
+@ranking.4.p
+versões reduzidas vêm daqui. Com elas, o benchmark chega a 16 cenários e mostra que a ordem dos geradores muda (RQ2).
+reduced versions come from here. With them, the benchmark reaches 16 scenarios and shows that the order of the generators changes (RQ2).
+versiones reducidas vienen de aquí. Con ellas, el benchmark llega a 16 escenarios y muestra que el orden de los generadores cambia (RQ2).
+@ranking.nota
+A autoria principal também é de Anna Luiza Gomes da Silva, e Angelo é o terceiro autor. Este trabalho vem de uma frente paralela do grupo, a da seleção de características, aberta em 2024 pela SigAPI AutoCraft, e converge para o benchmark. O excesso de características pode multiplicar por cinco o tempo de treino: três dos onze datasets do artigo passam de seis mil, e o MH100K tem 24.833. O Statistical Ranking mantém uma característica só quando ao menos dois de três critérios a colocam entre as melhores: qui-quadrado, informação mútua e Random Forest. Remove de 89,8% a 99,6% das características em onze datasets, com queda mediana de 0,04 na revocação. Três das oito versões reduzidas do benchmark vêm dele: AndroCrawl e as duas variantes do KronoDroid; as demais usam RFE, em quatro, e SemiDroid, em uma. Com todas as peças prontas, falta reuni-las.
+The lead author is also Anna Luiza Gomes da Silva, and Angelo is the third author. This work comes from a parallel front of the group, feature selection, opened in 2024 by SigAPI AutoCraft, and it converges to the benchmark. An excess of features can multiply training time by five: three of the eleven datasets in the paper exceed six thousand, and MH100K has 24,833. Statistical Ranking keeps a feature only when at least two of three criteria place it among the best: chi-square, mutual information and Random Forest. It removes from 89.8% to 99.6% of the features on eleven datasets, with a median drop of 0.04 in recall. Three of the eight reduced versions of the benchmark come from it: AndroCrawl and the two variants of KronoDroid; the others use RFE, in four, and SemiDroid, in one. With all the pieces ready, what remains is to bring them together.
+La autoría principal también es de Anna Luiza Gomes da Silva, y Angelo firma en tercer lugar. Este trabajo viene de un frente paralelo del grupo, el de la selección de características, abierto en 2024 por SigAPI AutoCraft, y converge hacia el benchmark. El exceso de características puede multiplicar por cinco el tiempo de entrenamiento: tres de los once datasets del artículo pasan de seis mil, y MH100K tiene 24.833. Statistical Ranking mantiene una característica solo cuando al menos dos de tres criterios la ubican entre las mejores: chi-cuadrado, información mutua y Random Forest. Elimina del 89,8% al 99,6% de las características en once datasets, con una caída mediana de 0,04 en la exhaustividad. Tres de las ocho versiones reducidas del benchmark vienen de él: AndroCrawl y las dos variantes de KronoDroid; las demás usan RFE, en cuatro, y SemiDroid, en una. Con todas las piezas listas, falta reunirlas.
+
+@3d.menosColunas
+Só as características informativas
+Only the informative features
+Solo las características informativas
+@3d.maisColunas
+Todas as características: até 5×
+All the features: up to 5×
+Todas las características: hasta 5×
+@3d.qui = χ²
+@3d.informacao
+Informação|mútua
+Mutual|information
+Información|mutua
+@3d.floresta = Random|Forest
+@3d.umaEmDez
+Fica cerca de 1 em cada 10 características
+About 1 in every 10 features stays
+Queda cerca de 1 de cada 10 características
+
+# ---------- 15. benchmark ----------
+
+@benchmark.indice
+2026: Benchmark (Artigo 4)
+2026: Benchmark (Article 4)
+2026: Benchmark (Artículo 4)
+@benchmark.chamada
+Artigo 4 · este trabalho
+Article 4 · this work
+Artículo 4 · este trabajo
+@benchmark.titulo
+Benchmark: o resultado que reúne os oito trabalhos
+Benchmark: the result that brings the eight works together
+Benchmark: el resultado que reúne los ocho trabajos
+@benchmark.1.v
+Qual escolher?
+Which one?
+¿Cuál elegir?
+@benchmark.1.p
+Não se sabia qual gerador produz os dados mais úteis, nem se a fidelidade o identifica.
+It was not known which generator produces the most useful data, nor whether fidelity identifies it.
+No se sabía qué generador produce los datos más útiles, ni si la fidelidad lo identifica.
+@benchmark.1.q
+*Por que importa:* escolher pela aparência dos dados pode render um detector pior.
+*Why it matters:* choosing by the look of the data can yield a worse detector.
+*Por qué importa:* elegir por la apariencia de los datos puede dar un detector peor.
+@benchmark.2.v = 6 × 8 × 2
+@benchmark.2.p
+6 geradores, 8 datasets e 2 versões, contra uma referência real de mesmo tamanho (TR–TR).
+6 generators, 8 datasets and 2 versions, against a real reference of the same size (TR–TR).
+6 generadores, 8 datasets y 2 versiones, contra una referencia real del mismo tamaño (TR–TR).
+@benchmark.3.v = ≈ 97%
+@benchmark.3.p
+do F1 com dados reais, no melhor gerador. Em 14 de 16 cenários, a MMD o aponta; a distância euclidiana, em nenhum.
+of the F1 with real data, for the best generator. In 14 of 16 scenarios, MMD points to it; the Euclidean distance, in none.
+del F1 con datos reales, en el mejor generador. En 14 de 16 escenarios, la MMD lo señala; la distancia euclidiana, en ninguno.
+@benchmark.4.t
+Recebeu
+Received
+Recibió
+@benchmark.4.v
+Uma peça de cada
+One piece of each
+Una pieza de cada uno
+@benchmark.4.p
+Ideia, viabilidade, duas direções, custo, método, plataforma, dúvida sobre a fidelidade e versões reduzidas.
+Idea, feasibility, two directions, cost, method, platform, doubt about fidelity and reduced versions.
+Idea, viabilidad, dos direcciones, costo, método, plataforma, duda sobre la fidelidad y versiones reducidas.
+@benchmark.nota
+O quarto artigo é o resultado final e o foco desta apresentação. Ele surge das perguntas que os anteriores não podiam responder: o Artigo 3 concluiu que proximidade e utilidade andam juntas, a super-métrica mostrou que essa relação muda de sinal, o Artigo 2 atribuiu uma falha aos dados sem a referência que o provaria, e a seleção de características criou um novo regime. Todas exigiam o mesmo: uma referência real de mesmo tamanho, vários datasets e testes entre eles. O melhor gerador chega a cerca de 97% do F1 obtido com dados reais: 96,7% nos completos e 97,7% nos reduzidos, com o TVAE.
+The fourth paper is the final result and the focus of this presentation. It arises from the questions that the previous ones could not answer: Article 3 concluded that closeness and utility go together, the super-metric showed that this relation changes sign, Article 2 attributed a failure to the data without the reference that would prove it, and feature selection created a new regime. They all required the same thing: a real reference of the same size, several datasets and tests across them. The best generator reaches about 97% of the F1 obtained with real data: 96.7% on the full versions and 97.7% on the reduced ones, with TVAE.
+El cuarto artículo es el resultado final y el foco de esta presentación. Surge de las preguntas que los anteriores no podían responder: el Artículo 3 concluyó que cercanía y utilidad van juntas, la supermétrica mostró que esa relación cambia de signo, el Artículo 2 atribuyó una falla a los datos sin la referencia que lo probaría, y la selección de características creó un nuevo régimen. Todas exigían lo mismo: una referencia real del mismo tamaño, varios datasets y pruebas entre ellos. El mejor generador llega a cerca del 97% del F1 obtenido con datos reales: 96,7% en los completos y 97,7% en los reducidos, con el TVAE.
+
+@3d.seisGeradores
+6 geradores
+6 generators
+6 generadores
+@3d.oitoDatasets = 8 datasets
+@3d.duasVersoes
+2 versões
+2 versions
+2 versiones
+@3d.melhorGerador
+Melhor gerador
+Best generator
+Mejor generador
+@3d.cemReal
+100%: dados reais
+100%: real data
+100%: datos reales
+@3d.faixaAlta
+0,75 a 0,98
+0.75 to 0.98
+0,75 a 0,98
+@3d.faixaBaixa
+0,55 a 0,61
+0.55 to 0.61
+0,55 a 0,61

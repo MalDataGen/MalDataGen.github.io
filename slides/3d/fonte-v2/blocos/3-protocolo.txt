@@ -1,0 +1,429 @@
+# Slides 16 a 19: síntese da linha do tempo, peças do protocolo e reconhecimento.
+
+# ---------- 16. síntese ----------
+
+@resumo.indice
+Síntese: nove problemas e soluções
+Summary: nine problems and solutions
+Síntesis: nueve problemas y soluciones
+@resumo.chamada
+Síntese da linha do tempo
+Timeline summary
+Síntesis de la línea de tiempo
+@resumo.titulo
+Nove problemas, nove soluções, nove resultados
+Nine problems, nine solutions, nine results
+Nueve problemas, nueve soluciones, nueve resultados
+@resumo.c1
+Ano
+Year
+Año
+@resumo.c2
+Trabalho
+Work
+Trabajo
+@resumo.c3
+Problema
+Problem
+Problema
+@resumo.c4
+Solução
+Solution
+Solución
+@resumo.c5
+Resultado
+Result
+Resultado
+@resumo.1.1 = 2023
+@resumo.1.2 = DroidAugmentor
+@resumo.1.3
+≈ 200 dias para rotular
+≈ 200 days to label
+≈ 200 días de etiquetado
+@resumo.1.4
+geração por classe
+generation by class
+generación por clase
+@resumo.1.5
+12.126 amostras
+12,126 samples
+12.126 muestras
+@resumo.2.1 = 2024
+@resumo.2.2
+cGAN tabular
+Tabular cGAN
+cGAN tabular
+@resumo.2.3
+só 1 dataset testado
+only 1 dataset tested
+solo 1 dataset probado
+@resumo.2.4
+cGAN em 4 datasets
+cGAN on 4 datasets
+cGAN en 4 datasets
+@resumo.2.5
+p > 0,05, em média
+p > 0.05, on average
+p > 0,05, en promedio
+@resumo.3.1 = 2024
+@resumo.3.2 = MalSynGen
+@resumo.3.3
+uma só direção
+only one direction
+una sola dirección
+@resumo.3.4
+duas direções
+two directions
+dos direcciones
+@resumo.3.5
+12 de 12 sem diferença
+12 of 12, no difference
+12 de 12 sin diferencia
+@resumo.4.1 = 2024
+@resumo.4.2
+Hiperparâmetros
+Hyperparameters
+Hiperparámetros
+@resumo.4.3
+ajuste manual e caro
+manual, costly tuning
+ajuste manual y caro
+@resumo.4.4
+estudo em 10 datasets
+study on 10 datasets
+estudio en 10 datasets
+@resumo.4.5
+F1 de 0,29 a 0,82
+F1 from 0.29 to 0.82
+F1 de 0,29 a 0,82
+@resumo.5.1 = 2025
+@resumo.5.2
+Metodologia
+Methodology
+Metodología
+@resumo.5.3
+base de teste estreita
+narrow test base
+base de prueba estrecha
+@resumo.5.4
+6 datasets, com custo
+6 datasets, with cost
+6 datasets, con costo
+@resumo.5.5
+≥ 0,75 em 5 de 6
+≥ 0.75 on 5 of 6
+≥ 0,75 en 5 de 6
+@resumo.6.1 = 2025
+@resumo.6.2 = MalDataGen
+@resumo.6.3
+uma só família
+only one family
+una sola familia
+@resumo.6.4
+10 geradores, 1 régua
+10 generators, 1 yardstick
+10 generadores, 1 vara
+@resumo.6.5
+TVAE = WGAN-GP
+TVAE = WGAN-GP
+TVAE = WGAN-GP
+@resumo.7.1 = 2025
+@resumo.7.2
+Super-métrica
+Super-metric
+Supermétrica
+@resumo.7.3
+65 métricas sem padrão
+65 metrics, no standard
+65 métricas sin estándar
+@resumo.7.4
+8 métricas em uma
+8 metrics in one
+8 métricas en una
+@resumo.7.5
+3× mais estável
+3× more stable
+3× más estable
+@resumo.8.1 = 2026
+@resumo.8.2 = Statistical Ranking
+@resumo.8.3
+milhares de colunas
+thousands of columns
+miles de columnas
+@resumo.8.4
+voto de 3 critérios
+vote of 3 criteria
+voto de 3 criterios
+@resumo.8.5
+≥ 89,8% removidas
+≥ 89.8% removed
+≥ 89,8% eliminadas
+@resumo.9.1 = 2026
+@resumo.9.2 = Benchmark
+@resumo.9.3
+qual gerador escolher?
+which generator?
+¿qué generador elegir?
+@resumo.9.4
+16 cenários, com TR–TR
+16 scenarios, with TR–TR
+16 escenarios, con TR–TR
+@resumo.9.5
+MMD acerta 14 de 16
+MMD right in 14 of 16
+MMD acierta 14 de 16
+@resumo.fonte
+Em azul, os quatro artigos da dissertação.
+In blue, the four papers of the thesis.
+En azul, los cuatro artículos de la tesis.
+@resumo.nota
+Este slide resume a linha do tempo em uma página. Cada linha se lê da esquerda para a direita: o problema que existia, a solução proposta e o resultado. A coluna de problemas também se lê de cima para baixo: quase todos nascem do limite de um trabalho anterior. Em azul estão os quatro artigos da dissertação. Este é o melhor ponto de partida para voltar a algum dos trabalhos.
+This slide sums up the timeline on one page. Each row reads from left to right: the problem that existed, the proposed solution and the result. The problem column also reads from top to bottom: almost all of them arise from the limit of a previous work. In blue are the four papers of the thesis. This is the best starting point for going back to any of the works.
+Esta diapositiva resume la línea de tiempo en una página. Cada fila se lee de izquierda a derecha: el problema que existía, la solución propuesta y el resultado. La columna de problemas también se lee de arriba abajo: casi todos nacen del límite de un trabajo anterior. En azul están los cuatro artículos de la tesis. Este es el mejor punto de partida para volver a alguno de los trabajos.
+
+# ---------- 17. peças do protocolo ----------
+
+@pecas.indice
+O que cada trabalho levou ao benchmark
+What each work brought to the benchmark
+Qué aportó cada trabajo al benchmark
+@pecas.chamada
+O que cada trabalho levou ao benchmark
+What each work brought to the benchmark
+Qué aportó cada trabajo al benchmark
+@pecas.titulo
+Cada trabalho acrescentou uma peça ao protocolo final
+Each work added a piece to the final protocol
+Cada trabajo agregó una pieza al protocolo final
+@pecas.1.id = 2023
+@pecas.1.t
+1 peça
+1 piece
+1 pieza
+@pecas.1.p
+*DroidAugmentor:* geração por classe
+*DroidAugmentor:* generation by class
+*DroidAugmentor:* generación por clase
+@pecas.2.id = 2024
+@pecas.2.t
+3 peças
+3 pieces
+3 piezas
+@pecas.2.p
+*cGAN tabular:* validação cruzada e teste estatístico
+*Tabular cGAN:* cross-validation and statistical test
+*cGAN tabular:* validación cruzada y prueba estadística
+@pecas.2.q
+*MalSynGen:* duas direções, TS–TR e TR–TS
+*MalSynGen:* two directions, TS–TR and TR–TS
+*MalSynGen:* dos direcciones, TS–TR y TR–TS
+@pecas.2.s
+*Hiperparâmetros:* custo medido e configuração declarada
+*Hyperparameters:* measured cost and declared configuration
+*Hiperparámetros:* costo medido y configuración declarada
+@pecas.3.id = 2025
+@pecas.3.t
+3 peças
+3 pieces
+3 piezas
+@pecas.3.p
+*Metodologia:* vários datasets; falta a referência real
+*Methodology:* several datasets; the real reference is missing
+*Metodología:* varios datasets; falta la referencia real
+@pecas.3.q
+*MalDataGen:* seis geradores na mesma plataforma
+*MalDataGen:* six generators on the same platform
+*MalDataGen:* seis generadores en la misma plataforma
+@pecas.3.s
+*Super-métrica:* fidelidade posta à prova
+*Super-metric:* fidelity put to the test
+*Supermétrica:* fidelidad puesta a prueba
+@pecas.4.id = 2026
+@pecas.4.t
+2 peças
+2 pieces
+2 piezas
+@pecas.4.p
+*Statistical Ranking:* versões reduzidas dos datasets
+*Statistical Ranking:* reduced versions of the datasets
+*Statistical Ranking:* versiones reducidas de los datasets
+@pecas.4.q
+*Benchmark:* TR–TR, testes entre famílias, MMD avaliada
+*Benchmark:* TR–TR, tests across families, MMD evaluated
+*Benchmark:* TR–TR, pruebas entre familias, MMD evaluada
+@pecas.nota
+O protocolo final não surgiu de uma vez: cada peça entra no ano em que o trabalho foi feito, e todas convergem para o benchmark. A geração por classe vem da DroidAugmentor; a validação cruzada e o teste estatístico, do Artigo 1; as duas direções, da MalSynGen; o custo, do estudo de hiperparâmetros; a base com vários datasets e a falta de uma referência real, do Artigo 2; a plataforma, do MalDataGen; a dúvida sobre a fidelidade, da super-métrica; e as versões reduzidas, do Statistical Ranking. O benchmark acrescenta a referência real, os testes entre famílias de datasets e a evidência de que a MMD, já usada pela DroidAugmentor, orienta a escolha.
+The final protocol did not appear all at once: each piece enters in the year the work was done, and all of them converge to the benchmark. Generation by class comes from DroidAugmentor; cross-validation and the statistical test, from Article 1; the two directions, from MalSynGen; the cost, from the hyperparameter study; the base with several datasets and the lack of a real reference, from Article 2; the platform, from MalDataGen; the doubt about fidelity, from the super-metric; and the reduced versions, from Statistical Ranking. The benchmark adds the real reference, the tests across dataset families and the evidence that MMD, already used by DroidAugmentor, guides the choice.
+El protocolo final no surgió de una vez: cada pieza entra en el año en que se hizo el trabajo, y todas convergen hacia el benchmark. La generación por clase viene de DroidAugmentor; la validación cruzada y la prueba estadística, del Artículo 1; las dos direcciones, de MalSynGen; el costo, del estudio de hiperparámetros; la base con varios datasets y la falta de una referencia real, del Artículo 2; la plataforma, de MalDataGen; la duda sobre la fidelidad, de la supermétrica; y las versiones reducidas, de Statistical Ranking. El benchmark agrega la referencia real, las pruebas entre familias de datasets y la evidencia de que la MMD, ya usada por DroidAugmentor, orienta la elección.
+
+# ---------- 18. sem qualquer um deles ----------
+
+@falta.indice
+E se um deles faltasse?
+What if one of them were missing?
+¿Y si faltara uno de ellos?
+@falta.chamada
+Por que cada trabalho qualifica o resultado final
+Why each work strengthens the final result
+Por qué cada trabajo fortalece el resultado final
+@falta.titulo
+Sem qualquer um deles, o benchmark seria mais fraco
+Without any one of them, the benchmark would be weaker
+Sin cualquiera de ellos, el benchmark sería más débil
+@falta.sem
+Sem ele
+Without it
+Sin él
+@falta.com
+Com ele, no benchmark
+With it, in the benchmark
+Con él, en el benchmark
+@falta.1.p
+dados sintéticos sem rótulo controlado
+synthetic data with no control over the label
+datos sintéticos sin etiqueta controlada
+@falta.1.q
+malware e benignos já rotulados nos 16 cenários
+malware and benign samples already labeled in the 16 scenarios
+malware y benignas ya etiquetados en los 16 escenarios
+@falta.2.p
+diferenças entre geradores sem teste
+differences between generators left untested
+diferencias entre generadores sin prueba
+@falta.2.q
+diferenças testadas entre 7 famílias de datasets
+differences tested across 7 dataset families
+diferencias probadas entre 7 familias de datasets
+@falta.3.p
+só a utilidade seria medida
+only utility would be measured
+solo se mediría la utilidad
+@falta.3.q
+o LDM se revela plausível, mas pouco diverso (H4)
+LDM turns out plausible, but not very diverse (H4)
+el LDM se revela plausible, pero poco diverso (H4)
+@falta.4.p
+ajuste ruim passaria por modelo ruim
+poor tuning would pass for a poor model
+un mal ajuste pasaría por un mal modelo
+@falta.4.q
+uma configuração por gerador; o LDM é o mais caro
+one configuration per generator; LDM is the most expensive
+una configuración por generador; el LDM es el más caro
+@falta.5.p
+quedas de F1 sem explicação
+drops in F1 with no explanation
+caídas de F1 sin explicación
+@falta.5.q
+o TR–TR separa o gerador ruim do dataset difícil
+TR–TR tells the bad generator from the hard dataset
+el TR–TR separa el generador malo del dataset difícil
+@falta.6.p
+a diferença poderia vir da ferramenta
+the difference could come from the tool
+la diferencia podría venir de la herramienta
+@falta.6.q
+6 geradores com os mesmos dados e dobras
+6 generators with the same data and folds
+6 generadores con los mismos datos y folds
+@falta.7.p
+a distância média seria o critério
+the mean distance would be the criterion
+la distancia media sería el criterio
+@falta.7.q
+a distância falha; a MMD acerta 14 de 16 (H3)
+the distance fails; MMD is right in 14 of 16 (H3)
+la distancia falla; la MMD acierta 14 de 16 (H3)
+@falta.8.p
+faltariam 3 das 8 versões reduzidas
+3 of the 8 reduced versions would be missing
+faltarían 3 de las 8 versiones reducidas
+@falta.8.q
+a WGAN-GP ganha em 7 de 7 famílias (H2)
+WGAN-GP gains in 7 of 7 families (H2)
+la WGAN-GP gana en 7 de 7 familias (H2)
+@falta.nota
+Esta é a prova contrária: sai um trabalho de cada vez, e a pergunta é o que se perderia. Sem a DroidAugmentor, não haveria geração por classe; sem o Artigo 1, não haveria teste estatístico; sem a MalSynGen, não se saberia que o LDM gera amostras plausíveis, mas pouco diversas; sem o estudo de hiperparâmetros, o ajuste se confundiria com o modelo; sem o Artigo 2, uma queda de F1 ficaria sem explicação; sem o MalDataGen, a diferença poderia vir da ferramenta; sem a super-métrica, a distância média seguiria como critério; e, sem o Statistical Ranking, faltariam três das oito versões reduzidas. As siglas H2, H3 e H4 são as hipóteses do benchmark, apresentadas a seguir.
+This is the proof by contradiction: one work is removed at a time, and the question is what would be lost. Without DroidAugmentor, there would be no generation by class; without Article 1, no statistical test; without MalSynGen, no one would know that LDM generates plausible but not very diverse samples; without the hyperparameter study, tuning would be mistaken for the model; without Article 2, a drop in F1 would remain unexplained; without MalDataGen, the difference could come from the tool; without the super-metric, the mean distance would remain the criterion; and without Statistical Ranking, three of the eight reduced versions would be missing. The labels H2, H3 and H4 are the hypotheses of the benchmark, presented next.
+Esta es la prueba por el contrario: se quita un trabajo a la vez, y la pregunta es qué se perdería. Sin DroidAugmentor, no habría generación por clase; sin el Artículo 1, no habría prueba estadística; sin MalSynGen, no se sabría que el LDM genera muestras plausibles, pero poco diversas; sin el estudio de hiperparámetros, el ajuste se confundiría con el modelo; sin el Artículo 2, una caída de F1 quedaría sin explicación; sin MalDataGen, la diferencia podría venir de la herramienta; sin la supermétrica, la distancia media seguiría como criterio; y, sin Statistical Ranking, faltarían tres de las ocho versiones reducidas. Las siglas H2, H3 y H4 son las hipótesis del benchmark, presentadas a continuación.
+
+# ---------- 19. produção e reconhecimento ----------
+
+@producao.indice
+Produção e premiações
+Output and awards
+Producción y premios
+@producao.chamada
+Validação pela comunidade
+Validation by the community
+Validación por la comunidad
+@producao.titulo
+Produção e reconhecimento da linha de pesquisa
+Output and recognition of the research line
+Producción y reconocimiento de la línea de investigación
+@producao.1.n = 20
+@producao.1.p
+publicações
+publications
+publicaciones
+@producao.2.n = 6
+@producao.2.p
+premiações
+awards
+premios
+@producao.3.n = 24
+@producao.3.p
+repositórios públicos
+public repositories
+repositorios públicos
+@producao.4.n = 729
+@producao.4.p = commits
+@premios.1.t
+Menção Honrosa
+Honorable Mention
+Mención Honorífica
+@premios.1.p
+cGAN tabular (Artigo 1) · SBSeg, trilha principal
+Tabular cGAN (Article 1) · SBSeg, main track
+cGAN tabular (Artículo 1) · SBSeg, sesión principal
+@premios.2.t
+Artefato de Destaque
+Distinguished Artifact
+Artefacto Destacado
+@premios.2.p
+MalSynGen · SBSeg, Salão de Ferramentas
+MalSynGen · SBSeg, Tools Session
+MalSynGen · SBSeg, Salón de Herramientas
+@premios.3.t
+Melhor Artigo
+Best Paper
+Mejor Artículo
+@premios.3.p
+Hiperparâmetros da DroidAugmentor · WRSeg
+DroidAugmentor hyperparameters · WRSeg
+Hiperparámetros de DroidAugmentor · WRSeg
+@premios.4.t
+Revisor de Destaque
+Distinguished Reviewer
+Revisor Destacado
+@premios.4.p
+Atuação como revisor · SBSeg, Comitê de Artefatos
+Work as a reviewer · SBSeg, Artifact Committee
+Actuación como revisor · SBSeg, Comité de Artefactos
+@premios.5.t
+Melhor Ferramenta
+Best Tool
+Mejor Herramienta
+@premios.5.p
+MalDataGen (Artigo 3) · SBSeg, Salão de Ferramentas
+MalDataGen (Article 3) · SBSeg, Tools Session
+MalDataGen (Artículo 3) · SBSeg, Salón de Herramientas
+@premios.6.t
+Menção Honrosa
+Honorable Mention
+Mención Honorífica
+@premios.6.p = Tune3 · WRSeg
+@producao.nota
+A linha do tempo também foi avaliada pela comunidade. São 20 publicações, 24 repositórios públicos e 729 commits, segundo maldatagen.github.io, e 6 premiações. Quatro delas são de trabalhos já apresentados aqui: a cGAN tabular, a MalSynGen, o estudo de hiperparâmetros e o MalDataGen. A quinta é da Tune3, que automatiza a busca de hiperparâmetros, e a sexta reconhece a atuação como revisor de artefatos. A Tune3 e os outros seis trabalhos complementares estão em um slide de apoio. Na cena, 729 commits formam um cubo de 9 × 9 × 9; nas premiações, ouro para melhor artigo e melhor ferramenta, prata para menção honrosa e azul para destaque.
+The timeline was also evaluated by the community. There are 20 publications, 24 public repositories and 729 commits, according to maldatagen.github.io, and 6 awards. Four of them are for works already presented here: the tabular cGAN, MalSynGen, the hyperparameter study and MalDataGen. The fifth is for Tune3, which automates hyperparameter search, and the sixth recognizes the work as an artifact reviewer. Tune3 and the other six complementary works are on a support slide. In the scene, 729 commits form a 9 × 9 × 9 cube; in the awards, gold for best paper and best tool, silver for honorable mention and blue for distinction.
+La línea de tiempo también fue evaluada por la comunidad. Son 20 publicaciones, 24 repositorios públicos y 729 commits, según maldatagen.github.io, y 6 premios. Cuatro de ellos son de trabajos ya presentados aquí: la cGAN tabular, MalSynGen, el estudio de hiperparámetros y MalDataGen. El quinto es de Tune3, que automatiza la búsqueda de hiperparámetros, y el sexto reconoce la actuación como revisor de artefactos. Tune3 y los otros seis trabajos complementarios están en una diapositiva de apoyo. En la escena, 729 commits forman un cubo de 9 × 9 × 9; en los premios, oro para mejor artículo y mejor herramienta, plata para mención honorífica y azul para destacado.

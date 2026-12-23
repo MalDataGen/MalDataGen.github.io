@@ -1,0 +1,365 @@
+# Slides 1 a 6: capa, problema, dados, pergunta, questões e linha do tempo.
+
+# ---------- nomes dos nove trabalhos (faixa do topo e peças) ----------
+
+@nome.droidaugmentor = DroidAugmentor
+@nome.cgan
+cGAN tabular
+Tabular cGAN
+cGAN tabular
+@nome.malsyngen = MalSynGen
+@nome.hiperparametros
+Hiperparâmetros
+Hyperparameters
+Hiperparámetros
+@nome.metodologia
+Metodologia
+Methodology
+Metodología
+@nome.plataforma = MalDataGen
+@nome.supermetrica
+Super-métrica
+Super-metric
+Supermétrica
+@nome.ranking = Statistical Ranking
+@nome.benchmark = Benchmark
+
+# ---------- 1. capa ----------
+
+@capa.indice
+Capa
+Cover
+Portada
+@capa.titulo
+Dados sintéticos|tabulares para|detecção de|malware Android
+Tabular synthetic|data for Android|malware detection
+Datos sintéticos|tabulares para|detectar malware|Android
+@capa.sub
+Da cGAN ao benchmark de modelos generativos profundos
+From the cGAN to the benchmark of deep generative models
+De la cGAN al benchmark de modelos generativos profundos
+@capa.orientador
+Orientador: Prof. Dr. Diego Kreutz
+Advisor: Prof. Dr. Diego Kreutz
+Director: Prof. Dr. Diego Kreutz
+@capa.coorientador
+Coorientador: Prof. Dr. Rodrigo Brandão Mansilha
+Co-advisor: Prof. Dr. Rodrigo Brandão Mansilha
+Codirector: Prof. Dr. Rodrigo Brandão Mansilha
+@capa.local
+Defesa de Mestrado · PPGES · UNIPAMPA · 2026
+Master's Thesis Defense · PPGES · UNIPAMPA · 2026
+Defensa de Maestría · PPGES · UNIPAMPA · 2026
+@capa.nota
+A dissertação trata de dados sintéticos tabulares para detecção de malware Android. O título resume o percurso: ele começa com uma cGAN, uma rede adversária generativa condicional, e chega a um benchmark de modelos generativos profundos. Primeiro vem esse percurso, trabalho por trabalho; depois, o resultado final, o benchmark. Na cena, uma tabela de dados reais (escura) atravessa o gerador e monta a sintética (azul); as duas são recortes dos mapas do slide 37.
+The thesis is about tabular synthetic data for Android malware detection. The title sums up the path: it starts with a cGAN, a conditional generative adversarial network, and arrives at a benchmark of deep generative models. First comes that path, work by work; then the final result, the benchmark. In the scene, a table of real data (dark) goes through the generator and builds the synthetic one (blue); both are excerpts of the maps on slide 37.
+La tesis trata de datos sintéticos tabulares para detectar malware Android. El título resume el recorrido: empieza con una cGAN, una red generativa adversaria condicional, y llega a un benchmark de modelos generativos profundos. Primero viene ese recorrido, trabajo por trabajo; después, el resultado final, el benchmark. En la escena, una tabla de datos reales (oscura) atraviesa el generador y arma la sintética (azul); las dos son recortes de los mapas de la diapositiva 37.
+
+@3d.real
+Dados reais
+Real data
+Datos reales
+@3d.sintetico
+Dados sintéticos
+Synthetic data
+Datos sintéticos
+
+# ---------- 2. o problema ----------
+
+@problema.indice
+O problema dos dados
+The data problem
+El problema de los datos
+@problema.chamada
+O problema
+The problem
+El problema
+@problema.titulo
+Um detector só é tão bom quanto seus dados
+A detector is only as good as its data
+Un detector es tan bueno como sus datos
+@problema.1.t
+≈ 200 dias
+≈ 200 days
+≈ 200 días
+@problema.1.p
+para rotular 50 mil aplicativos no plano gratuito do VirusTotal.
+to label 50 thousand apps on the free VirusTotal plan.
+para etiquetar 50 mil aplicaciones en el plan gratuito de VirusTotal.
+@problema.2.t
+8,5 para 1
+8.5 to 1
+8,5 a 1
+@problema.2.p
+benignos para cada malware no AndroCrawl: falta justamente a classe que interessa.
+benign apps for each malware sample in AndroCrawl: the class that matters is the one that is missing.
+benignas por cada malware en AndroCrawl: falta justamente la clase que interesa.
+@problema.3.t
+Envelhecem
+They age
+Envejecen
+@problema.3.p
+O malware evolui, e os datasets ficam desatualizados rapidamente.
+Malware evolves, and datasets quickly become outdated.
+El malware evoluciona y los datasets quedan desactualizados rápidamente.
+@problema.4.t
+70 a 80%
+70 to 80%
+70 a 80%
+@problema.4.p
+dos projetos de IA fracassam; poucos dados e dados ruins estão entre as dez causas principais (AI & Data Today, 2023).
+of AI projects fail; too little data and bad data are among the top ten causes (AI & Data Today, 2023).
+de los proyectos de IA fracasan; pocos datos y datos malos están entre las diez causas principales (AI & Data Today, 2023).
+@problema.fecho
+*Saída investigada:* gerar dados sintéticos com modelos generativos profundos.
+*The way out studied here:* generating synthetic data with deep generative models.
+*Salida investigada:* generar datos sintéticos con modelos generativos profundos.
+@problema.nota
+Detectores de malware baseados em aprendizado de máquina dependem dos dados de treino, e há quatro dificuldades. Rotular é caro: no plano gratuito do VirusTotal, 50 mil aplicativos levam cerca de 200 dias, segundo o artigo do WRSeg 2024. Os dados são desbalanceados: no AndroCrawl há 8,5 aplicativos benignos para cada malware. Eles envelhecem, porque o malware evolui. E o problema é geral: de 70 a 80% dos projetos de inteligência artificial fracassam, e a quantidade e a qualidade dos dados aparecem entre as dez causas principais (AI & Data Today, 2023). Detalhe: 200 dias equivalem a 250 aplicativos por dia; hoje, a documentação oficial informa 500 requisições por dia no plano gratuito.
+Malware detectors based on machine learning depend on their training data, and there are four difficulties. Labeling is expensive: on the free VirusTotal plan, 50 thousand apps take about 200 days, according to the WRSeg 2024 paper. The data are imbalanced: AndroCrawl has 8.5 benign apps for each malware sample. They age, because malware evolves. And the problem is general: 70 to 80% of artificial intelligence projects fail, and the quantity and quality of data are among the top ten causes (AI & Data Today, 2023). Detail: 200 days correspond to 250 apps per day; today, the official documentation states 500 requests per day on the free plan.
+Los detectores de malware basados en aprendizaje automático dependen de los datos de entrenamiento, y hay cuatro dificultades. Etiquetar es caro: en el plan gratuito de VirusTotal, 50 mil aplicaciones llevan cerca de 200 días, según el artículo del WRSeg 2024. Los datos están desbalanceados: en AndroCrawl hay 8,5 aplicaciones benignas por cada malware. Envejecen, porque el malware evoluciona. Y el problema es general: del 70 al 80% de los proyectos de inteligencia artificial fracasan, y la cantidad y la calidad de los datos aparecen entre las diez causas principales (AI & Data Today, 2023). Detalle: 200 días equivalen a 250 aplicaciones por día; hoy, la documentación oficial informa 500 solicitudes por día en el plan gratuito.
+
+@3d.benignos
+Benignos
+Benign
+Benignas
+@3d.malware = Malware
+@3d.dataset = Dataset
+@3d.maisSinteticos
+Malware sintético
+Synthetic malware
+Malware sintético
+
+# ---------- 3. dados de malware ----------
+
+@dados.indice
+Dados de malware não são imagens
+Malware data are not images
+Los datos de malware no son imágenes
+@dados.chamada
+Por que é difícil gerar esses dados
+Why these data are hard to generate
+Por qué es difícil generar estos datos
+@dados.titulo
+Dados de malware não se parecem com imagens
+Malware data do not look like images
+Los datos de malware no se parecen a imágenes
+@dados.1.n
+0 ou 1
+0 or 1
+0 o 1
+@dados.1.p
+Cada coluna diz se o aplicativo tem ou não uma característica, como uma permissão.
+Each column says whether or not the app has a feature, such as a permission.
+Cada columna dice si la aplicación tiene o no una característica, como un permiso.
+@dados.2.n
+141 a 6.002
+141 to 6,002
+141 a 6.002
+@dados.2.p
+características por dataset, nas versões completas.
+features per dataset, in the full versions.
+características por dataset, en las versiones completas.
+@dados.3.n = 0,77%
+@dados.3.p
+dos valores são iguais a 1 no dataset mais esparso: quase tudo é zero.
+of the values equal 1 in the sparsest dataset: almost everything is zero.
+de los valores son iguales a 1 en el dataset más disperso: casi todo es cero.
+@dados.fecho
+*Risco:* um gerador que ignora as características raras já parece próximo do real.
+*Risk:* a generator that ignores rare features already looks close to the real data.
+*Riesgo:* un generador que ignora las características raras ya parece cercano a lo real.
+@dados.nota
+Modelos generativos ficaram conhecidos por produzir imagens. Os dados de malware Android são outra coisa: uma tabela em que cada linha é um aplicativo e cada coluna diz se ele tem ou não uma característica, como uma permissão ou uma chamada de API. São muitas colunas, de 141 a 6.002 nas versões completas, e quase tudo é zero. A grade mostra a proporção do dataset mais esparso, o DefenseDroid PRS: apenas 0,77% dos valores são 1, ou seja, 1 em cada 130. Esta imagem explica o principal resultado do benchmark: um gerador que simplesmente ignora as características raras parece muito próximo dos dados reais.
+Generative models became known for producing images. Android malware data are something else: a table in which each row is an app and each column says whether or not it has a feature, such as a permission or an API call. There are many columns, from 141 to 6,002 in the full versions, and almost everything is zero. The grid shows the proportion of the sparsest dataset, DefenseDroid PRS: only 0.77% of the values are 1, that is, 1 in every 130. This picture explains the main result of the benchmark: a generator that simply ignores rare features looks very close to the real data.
+Los modelos generativos se hicieron conocidos por producir imágenes. Los datos de malware Android son otra cosa: una tabla en la que cada fila es una aplicación y cada columna dice si tiene o no una característica, como un permiso o una llamada a la API. Son muchas columnas, de 141 a 6.002 en las versiones completas, y casi todo es cero. La cuadrícula muestra la proporción del dataset más disperso, DefenseDroid PRS: solo el 0,77% de los valores son 1, es decir, 1 de cada 130. Esta imagen explica el principal resultado del benchmark: un generador que simplemente ignora las características raras parece muy cercano a los datos reales.
+
+@3d.aplicativos
+Aplicativos
+Apps
+Aplicaciones
+@3d.caracteristicas
+Características
+Features
+Características
+@3d.umEm130
+No DefenseDroid PRS, 1 em cada 130 valores é 1
+In DefenseDroid PRS, 1 in every 130 values is 1
+En DefenseDroid PRS, 1 de cada 130 valores es 1
+@3d.ignora
+Gerador que ignora a rara
+Generator that ignores the rare one
+Generador que ignora la rara
+
+# ---------- 4. a pergunta ----------
+
+@pergunta.indice
+A pergunta da pesquisa
+The research question
+La pregunta de la investigación
+@pergunta.chamada
+A pergunta que move a pesquisa
+The question behind the research
+La pregunta que mueve la investigación
+@pergunta.titulo
+Um detector treinado|com dados sintéticos|funciona como um|treinado com|dados reais?
+Does a detector|trained on synthetic|data work like one|trained on real data?
+¿Un detector entrenado|con datos sintéticos|funciona como uno|entrenado con|datos reales?
+@pergunta.p
+Se funciona, os dados sintéticos aliviam a falta de dados. Se não funciona, produzem um detector que só parece bom.
+If it does, synthetic data relieve the shortage of data. If it does not, they produce a detector that only looks good.
+Si funciona, los datos sintéticos alivian la falta de datos. Si no funciona, producen un detector que solo parece bueno.
+@pergunta.nota
+Esta é a pergunta de fundo. Se a resposta for sim, os dados sintéticos aliviam a escassez, o custo de rotulação e o desbalanceamento. Se for não, eles são perigosos, porque produzem um detector que parece bom e falha com aplicativos reais. Toda a pesquisa é construída para responder a essa pergunta com cada vez mais rigor.
+This is the underlying question. If the answer is yes, synthetic data relieve scarcity, labeling cost and imbalance. If it is no, they are dangerous, because they produce a detector that looks good and fails on real apps. The whole research is built to answer this question with increasing rigor.
+Esta es la pregunta de fondo. Si la respuesta es sí, los datos sintéticos alivian la escasez, el costo de etiquetado y el desbalance. Si es no, son peligrosos, porque producen un detector que parece bueno y falla con aplicaciones reales. Toda la investigación está construida para responder a esa pregunta con cada vez más rigor.
+
+@3d.treinoSintetico
+Treinado com sintéticos
+Trained on synthetic data
+Entrenado con sintéticos
+@3d.treinoReal
+Treinado com reais
+Trained on real data
+Entrenado con reales
+
+# ---------- 5. questões de pesquisa ----------
+
+@questoes.indice
+Quatro questões, quatro artigos
+Four questions, four papers
+Cuatro preguntas, cuatro artículos
+@questoes.chamada
+Questões de pesquisa da dissertação
+Research questions of the thesis
+Preguntas de investigación de la tesis
+@questoes.titulo
+Quatro questões, um artigo para cada resposta
+Four questions, one paper for each answer
+Cuatro preguntas, un artículo para cada respuesta
+@questoes.1.id = 1
+@questoes.1.t
+Viabilidade
+Feasibility
+Viabilidad
+@questoes.1.p
+É viável usar uma cGAN para ampliar datasets tabulares de malware Android com dados fiéis e úteis, e o que limita isso?
+Is it feasible to use a cGAN to expand tabular Android malware datasets with faithful and useful data, and what limits it?
+¿Es viable usar una cGAN para ampliar datasets tabulares de malware Android con datos fieles y útiles, y qué lo limita?
+@questoes.1.q
+*Artigo 1* · SBSeg 2024
+*Article 1* · SBSeg 2024
+*Artículo 1* · SBSeg 2024
+@questoes.2.id = 2
+@questoes.2.t
+Generalização
+Generalization
+Generalización
+@questoes.2.p
+A metodologia de geração e avaliação funciona em outros datasets, e a que custo computacional?
+Does the generation and evaluation methodology work on other datasets, and at what computational cost?
+¿La metodología de generación y evaluación funciona en otros datasets, y con qué costo computacional?
+@questoes.2.q
+*Artigo 2* · JBCS 2026
+*Article 2* · JBCS 2026
+*Artículo 2* · JBCS 2026
+@questoes.3.id = 3
+@questoes.3.t = Framework
+@questoes.3.p
+Como comparar famílias de geradores sob o mesmo protocolo, em um framework aberto e reproduzível?
+How can generator families be compared under the same protocol, in an open and reproducible framework?
+¿Cómo comparar familias de generadores bajo el mismo protocolo, en un framework abierto y reproducible?
+@questoes.3.q
+*Artigo 3* · SBSeg 2025
+*Article 3* · SBSeg 2025
+*Artículo 3* · SBSeg 2025
+@questoes.4.id = 4
+@questoes.4.t = Benchmark
+@questoes.4.p
+Qual gerador produz os dados mais úteis para a detecção, e as medidas de fidelidade conseguem identificá-lo?
+Which generator produces the most useful data for detection, and can fidelity measures identify it?
+¿Qué generador produce los datos más útiles para la detección, y las medidas de fidelidad logran identificarlo?
+@questoes.4.q
+*Artigo 4* · este trabalho
+*Article 4* · this work
+*Artículo 4* · este trabajo
+@questoes.nota
+A dissertação é um compilado de quatro artigos, e cada um responde a uma questão. A primeira é a viabilidade: usar uma rede adversária generativa condicional para ampliar datasets tabulares com dados fiéis e úteis. A segunda é a generalização para outros datasets, com o custo computacional. A terceira é o framework: aberto, modular, reproduzível e capaz de comparar famílias de modelos sob o mesmo protocolo. A quarta é o benchmark: qual gerador é mais útil para a detecção, e se as medidas de fidelidade conseguem identificá-lo. Os números de 1 a 4 são os mesmos da linha do tempo, a seguir.
+The thesis is a compilation of four papers, and each one answers a question. The first is feasibility: using a conditional generative adversarial network to expand tabular datasets with faithful and useful data. The second is generalization to other datasets, with the computational cost. The third is the framework: open, modular, reproducible and able to compare model families under the same protocol. The fourth is the benchmark: which generator is most useful for detection, and whether fidelity measures can identify it. The numbers from 1 to 4 are the same as in the timeline that follows.
+La tesis es un compendio de cuatro artículos, y cada uno responde a una pregunta. La primera es la viabilidad: usar una red generativa adversaria condicional para ampliar datasets tabulares con datos fieles y útiles. La segunda es la generalización a otros datasets, con el costo computacional. La tercera es el framework: abierto, modular, reproducible y capaz de comparar familias de modelos bajo el mismo protocolo. La cuarta es el benchmark: qué generador es más útil para la detección, y si las medidas de fidelidad logran identificarlo. Los números del 1 al 4 son los mismos de la línea de tiempo, a continuación.
+
+# ---------- 6. linha do tempo ----------
+
+@linha.indice
+Linha do tempo: nove trabalhos
+Timeline: nine works
+Línea de tiempo: nueve trabajos
+@linha.chamada
+Linha do tempo da pesquisa
+Research timeline
+Línea de tiempo de la investigación
+@linha.titulo
+Cada trabalho parte do que ficou em aberto antes dele
+Each work starts from what the previous one left open
+Cada trabajo parte de lo que quedó abierto antes de él
+@linha.1.id = 2023
+@linha.1.t
+Dá para gerar malware sintético?
+Can synthetic malware be generated?
+¿Se puede generar malware sintético?
+@linha.1.p
+*DroidAugmentor:* a ideia de gerar malware por classe
+*DroidAugmentor:* the idea of generating malware by class
+*DroidAugmentor:* la idea de generar malware por clase
+@linha.2.id = 2024
+@linha.2.t
+Funciona, e a que custo?
+Does it work, and at what cost?
+¿Funciona, y a qué costo?
+@linha.2.p
+*cGAN tabular:* a viabilidade, em quatro datasets
+*Tabular cGAN:* feasibility, on four datasets
+*cGAN tabular:* la viabilidad, en cuatro datasets
+@linha.2.q
+*MalSynGen:* a avaliação nas duas direções
+*MalSynGen:* evaluation in both directions
+*MalSynGen:* la evaluación en las dos direcciones
+@linha.2.s
+*Hiperparâmetros:* o peso e o custo do ajuste
+*Hyperparameters:* the weight and cost of tuning
+*Hiperparámetros:* el peso y el costo del ajuste
+@linha.3.id = 2025
+@linha.3.t
+Vale para outros dados e modelos?
+Does it hold for other data and models?
+¿Vale para otros datos y modelos?
+@linha.3.p
+*Metodologia:* a MalSynGen em seis datasets
+*Methodology:* MalSynGen on six datasets
+*Metodología:* MalSynGen en seis datasets
+@linha.3.q
+*MalDataGen:* a mesma régua para dez geradores
+*MalDataGen:* the same yardstick for ten generators
+*MalDataGen:* la misma vara para diez generadores
+@linha.3.s
+*Super-métrica:* a dúvida sobre a fidelidade
+*Super-metric:* the doubt about fidelity
+*Supermétrica:* la duda sobre la fidelidad
+@linha.4.id = 2026
+@linha.4.t
+Como reconhecer o melhor gerador?
+How to recognize the best generator?
+¿Cómo reconocer el mejor generador?
+@linha.4.p
+*Statistical Ranking:* as versões com menos colunas
+*Statistical Ranking:* the versions with fewer columns
+*Statistical Ranking:* las versiones con menos columnas
+@linha.4.q
+*Benchmark:* qual gerador é mais útil, e como saber
+*Benchmark:* which generator is most useful, and how to know
+*Benchmark:* qué generador es más útil, y cómo saberlo
+@linha.nota
+Esta é a espinha da dissertação: a limitação de um trabalho é, quase sempre, o ponto de partida do seguinte. A exceção é o Statistical Ranking, que vem de uma frente paralela, a da seleção de características. A cada ano, a pergunta fica mais difícil: primeiro, se dá para gerar malware sintético; depois, se funciona de verdade, e a que custo; em seguida, se vale para outros datasets e outras famílias de modelos; por fim, como reconhecer o melhor gerador. As peças em azul cheio, numeradas de 1 a 4, são os artigos da dissertação; as claras são os trabalhos de apoio. O Artigo 2 foi elaborado em 2025 e publicado em 2026; na lógica da pesquisa, ele vem antes do MalDataGen. Outros sete trabalhos da mesma linha estão em um slide de apoio.
+This is the backbone of the thesis: the limitation of one work is almost always the starting point of the next. The exception is Statistical Ranking, which comes from a parallel front, feature selection. Every year the question gets harder: first, whether synthetic malware can be generated; then, whether it really works, and at what cost; next, whether it holds for other datasets and other model families; finally, how to recognize the best generator. The pieces in solid blue, numbered from 1 to 4, are the papers of the thesis; the light ones are the supporting works. Article 2 was prepared in 2025 and published in 2026; in the logic of the research, it comes before MalDataGen. Seven other works of the same line are on a support slide.
+Esta es la columna vertebral de la tesis: la limitación de un trabajo es, casi siempre, el punto de partida del siguiente. La excepción es Statistical Ranking, que viene de un frente paralelo, el de la selección de características. Cada año la pregunta se vuelve más difícil: primero, si se puede generar malware sintético; después, si funciona de verdad, y a qué costo; luego, si vale para otros datasets y otras familias de modelos; por último, cómo reconocer el mejor generador. Las piezas en azul pleno, numeradas del 1 al 4, son los artículos de la tesis; las claras son los trabajos de apoyo. El Artículo 2 se elaboró en 2025 y se publicó en 2026; en la lógica de la investigación, viene antes de MalDataGen. Otros siete trabajos de la misma línea están en una diapositiva de apoyo.
+

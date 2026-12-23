@@ -1,0 +1,1517 @@
+/* Palco lógico de 1920 × 1080, escalado para caber na tela; no celular em pé, 1000 de largura.
+   Texto de conteúdo com 36px ou mais, o que equivale a 18pt em um slide 16:9.
+   Cor com significado: azul-petróleo = destaque, dado sintético e WGAN-GP; tinta = dado real.
+   Fontes embutidas: Inter e Space Grotesk, sob a SIL Open Font License 1.1. */
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("terceiros/SpaceGrotesk.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: block;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url("terceiros/Inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: block;
+}
+
+:root {
+  --bg: #fff;
+  --ink: #1f2328;
+  --mute: #56616b;
+  --rule: #d5dadf;
+  --blue: #00739a;
+  --red: #c0322b;
+  --green: #3f7a2a;
+  --amber: #8f5200;
+  --wgan: #00739a;
+  --vae: #5fa046;
+  --ldm: #b0356b;
+  --tvae: #b96a00;
+  --outros: #9aa3ab;
+  --sans: "Inter", system-ui, sans-serif;
+  --disp: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Sem isto, no celular, deslizar para o lado também aciona o "voltar" do navegador. */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overscroll-behavior: none;
+  touch-action: pan-y pinch-zoom;
+}
+
+body {
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font: 36px/1.3 var(--sans);
+}
+
+body.ocioso {
+  cursor: none;
+}
+
+a {
+  color: var(--blue);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 4px solid var(--blue);
+  outline-offset: 4px;
+}
+
+/* Nome que não se divide entre duas linhas. */
+.junto {
+  white-space: nowrap;
+}
+
+/* Texto só para leitor de tela. */
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.so-retrato {
+  display: none;
+}
+
+/* ---------- palco e cena 3D ---------- */
+
+.cena3d {
+  position: fixed;
+  display: block;
+  transition: opacity 0.9s ease;
+}
+
+.cena3d.apagada {
+  opacity: 0;
+}
+
+.veu {
+  position: fixed;
+  background: linear-gradient(90deg, #fff calc(var(--borda, 50%) - 6%), rgb(255 255 255 / 0.9) calc(var(--borda, 50%) - 1.5%), rgb(255 255 255 / 0) calc(var(--borda, 50%) + 1.5%));
+  pointer-events: none;
+}
+
+.veu--baixo {
+  background: linear-gradient(180deg, #fff calc(var(--borda, 50%) - 4%), rgb(255 255 255 / 0) calc(var(--borda, 50%) + 1%));
+}
+
+.palco {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  padding: 76px 110px 90px;
+  text-wrap: pretty;
+  visibility: hidden;
+}
+
+.slide.ativo {
+  visibility: visible;
+}
+
+/* Durante a medição do texto, tudo assume na hora a posição final. */
+.medindo * {
+  transition: none !important;
+}
+
+/* ---------- entrada escalonada dos elementos ---------- */
+
+.r {
+  opacity: 0;
+}
+
+.ativo .r {
+  animation: surgir 0.9s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 150ms);
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.linha-revela {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+}
+
+.linha-revela > span {
+  display: block;
+  transform: translateY(115%);
+}
+
+.ativo .linha-revela > span {
+  animation: subir 1.2s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 130ms + 100ms);
+}
+
+@keyframes subir {
+  to {
+    transform: none;
+  }
+}
+
+/* ---------- cabeçalho: faixa dos nove trabalhos, chamada e título ---------- */
+
+.cabeca {
+  max-width: 1700px;
+}
+
+.chamada {
+  margin: 0 0 10px;
+  color: var(--blue);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.titulo {
+  max-width: 1700px;
+  margin: 0;
+  font: 700 62px/1.08 var(--disp);
+  letter-spacing: -0.02em;
+}
+
+.trilha {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  margin: 0 0 26px;
+  padding: 0;
+  color: var(--mute);
+  font: 600 26px/1 var(--sans);
+  list-style: none;
+}
+
+.trilha__ano {
+  margin: 0 16px 0 44px;
+}
+
+.trilha__ano:first-child {
+  margin-left: 0;
+}
+
+.trilha__marco {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--outros);
+  border-radius: 50%;
+}
+
+.trilha__marco--artigo {
+  width: 40px;
+  height: 40px;
+}
+
+.trilha__marco + .trilha__marco {
+  margin-left: 34px;
+}
+
+.trilha__marco + .trilha__marco::before {
+  position: absolute;
+  top: calc(50% - 1.5px);
+  right: calc(100% + 3px);
+  width: 34px;
+  height: 3px;
+  background: var(--rule);
+  content: "";
+}
+
+.trilha__marco--feito {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.trilha__marco--feito::before {
+  background: var(--blue) !important;
+}
+
+.trilha__marco--atual {
+  background: var(--blue);
+  box-shadow: 0 0 0 7px rgb(0 115 154 / 0.16);
+  color: #fff;
+}
+
+/* ---------- tipografia ---------- */
+
+.manchete {
+  max-width: 1040px;
+  margin: 0;
+  font: 700 84px/1.03 var(--disp);
+  letter-spacing: -0.025em;
+}
+
+.manchete--capa {
+  font-size: 92px;
+}
+
+.manchete--media {
+  font-size: 76px;
+}
+
+.manchete--fim {
+  font-size: 150px;
+}
+
+.sub {
+  max-width: 800px;
+  margin: 26px 0 0;
+  color: var(--mute);
+  line-height: 1.3;
+}
+
+.sub--larga {
+  max-width: 1700px;
+}
+
+.texto {
+  max-width: 800px;
+  margin: 34px 0 0;
+  font-size: 40px;
+  line-height: 1.3;
+}
+
+.texto--largo {
+  max-width: 1700px;
+}
+
+/* Frase que fecha o slide, separada por um filete. */
+.fecho {
+  max-width: 800px;
+  margin: 36px 0 0;
+  padding-top: 24px;
+  border-top: 2px solid var(--rule);
+  font-size: 38px;
+  line-height: 1.28;
+}
+
+.fecho--largo {
+  max-width: 1700px;
+}
+
+/* Depois de uma lista, que já termina em um filete. */
+.fecho--itens {
+  margin-top: 26px;
+  padding-top: 0;
+  border: 0;
+}
+
+.destaque {
+  color: var(--blue);
+}
+
+:is(.texto, .sub, .fecho, .lista, .item__p, .pares, .destaque-passo) .destaque {
+  font-weight: 700;
+}
+
+.destaque--red {
+  color: var(--red);
+}
+
+/* ---------- rodapé ---------- */
+
+.fonte {
+  position: absolute;
+  bottom: 98px;
+  left: 110px;
+  max-width: 820px;
+  margin: 0;
+  color: var(--mute);
+  font-size: 28px;
+  line-height: 1.35;
+}
+
+.fonte--larga {
+  max-width: 1700px;
+}
+
+.marca {
+  position: absolute;
+  bottom: 32px;
+  left: 110px;
+  margin: 0;
+  color: var(--mute);
+  font: 500 22px var(--sans);
+}
+
+.numero {
+  position: absolute;
+  right: 60px;
+  bottom: 28px;
+  margin: 0;
+  color: var(--mute);
+  font: 500 26px var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- capa e encerramento ---------- */
+
+.autoria {
+  display: grid;
+  gap: 4px;
+  margin: 40px 0 0;
+  line-height: 1.25;
+}
+
+.autoria strong {
+  font: 700 46px/1.25 var(--disp);
+}
+
+.autoria span {
+  color: var(--mute);
+}
+
+.logos {
+  position: absolute;
+  bottom: 84px;
+  left: 110px;
+  display: flex;
+  gap: 48px;
+  align-items: center;
+  margin: 0;
+}
+
+.logos img {
+  width: auto;
+  height: 92px;
+}
+
+.logos .logo--baixa {
+  height: 56px;
+}
+
+.contatos {
+  display: flex;
+  gap: 44px;
+  align-items: center;
+  margin: 48px 0 0;
+}
+
+.contatos img {
+  width: 230px;
+  height: 230px;
+}
+
+.contatos p {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.45;
+}
+
+.contatos a {
+  text-decoration: none;
+}
+
+/* ---------- itens que abrem um a um ---------- */
+
+.itens {
+  max-width: 800px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  border-top: 2px solid var(--rule);
+}
+
+.item:last-child {
+  border-bottom: 2px solid var(--rule);
+}
+
+.item__topo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  align-items: baseline;
+  margin: 0;
+  padding: 16px 0;
+  color: var(--mute);
+  font: 600 40px/1.18 var(--disp);
+  transition: color 0.5s;
+}
+
+.item__id {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.item__v {
+  color: var(--ink);
+  font-weight: 700;
+  transition: color 0.5s;
+}
+
+/* O próprio número é o título do item. */
+.itens--fatos .item__topo {
+  color: var(--ink);
+  font-size: 58px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.itens--fatos .item.aberto .item__topo {
+  color: var(--blue);
+}
+
+/* Ano à esquerda e pergunta à direita. */
+.itens--anos .item__topo {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  font-size: 37px;
+}
+
+/* Rótulo à esquerda e valor à direita, alinhados entre os itens. */
+.itens--valor .item__topo {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+}
+
+.itens--valor .item__t {
+  font: 500 36px/1.2 var(--sans);
+}
+
+/* O veredito em uma linha própria, abaixo do nome da hipótese. */
+.itens--veredictos .item__status {
+  flex-basis: 100%;
+  margin-left: 0;
+}
+
+/* A cor de cada gerador, a mesma das maquetes, antes do nome. */
+.itens--familias .item__t::before {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  margin-right: 18px;
+  background: var(--familia);
+  border-radius: 50%;
+  content: "";
+}
+
+.itens--familias .item:nth-child(1) {
+  --familia: var(--wgan);
+}
+
+.itens--familias .item:nth-child(2) {
+  --familia: var(--vae);
+}
+
+.itens--familias .item:nth-child(3) {
+  --familia: var(--ldm);
+}
+
+.item__status {
+  margin-left: auto;
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.item.aberto .item__topo {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.item.aberto .item__v {
+  color: var(--blue);
+}
+
+.status--sim,
+.item.aberto .status--sim {
+  color: var(--blue);
+}
+
+.status--parte,
+.item.aberto .status--parte {
+  color: var(--amber);
+}
+
+.item__corpo {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.7s var(--ease-out),
+    opacity 0.5s,
+    visibility 0.7s;
+}
+
+.item.aberto .item__corpo {
+  grid-template-rows: 1fr;
+  visibility: inherit;
+  opacity: 1;
+}
+
+.item__dentro {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.item__n {
+  margin: 0 0 6px;
+  color: var(--blue);
+  font: 700 88px/1.05 var(--disp);
+  letter-spacing: -0.03em;
+}
+
+.item__p {
+  margin: 0;
+  padding-bottom: 20px;
+  line-height: 1.3;
+}
+
+/* ---------- números ---------- */
+
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 40px;
+  max-width: 800px;
+  margin: 38px 0 0;
+}
+
+.numeros dt {
+  color: var(--ink);
+  font: 700 92px/1 var(--disp);
+  letter-spacing: -0.03em;
+}
+
+.numeros dd {
+  margin: 8px 0 0;
+  line-height: 1.24;
+}
+
+.numeros .principal {
+  color: var(--blue);
+}
+
+/* Nome, valor e amostra de cor lado a lado, acima de um gráfico de largura inteira. */
+.numeros--linha {
+  grid-template-columns: repeat(var(--colunas, 5), auto);
+  gap: 0 58px;
+  justify-content: start;
+  max-width: none;
+  margin-top: 28px;
+}
+
+.numeros--linha dt {
+  font-size: 66px;
+}
+
+.numeros--linha dd {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+/* Um número por linha, com a explicação ao lado. */
+.numeros--lista {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.numeros--lista > div {
+  display: grid;
+  grid-template-columns: var(--valor, 300px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  padding: 18px 0;
+  border-top: 2px solid var(--rule);
+}
+
+.numeros--lista > div:last-child {
+  border-bottom: 2px solid var(--rule);
+}
+
+.numeros--lista dt {
+  font-size: 60px;
+  transition: color 0.5s;
+}
+
+.numeros--lista .aberto dt {
+  color: var(--blue);
+}
+
+.numeros--lista dd {
+  margin: 0;
+}
+
+.numeros--grandes {
+  --valor: 230px;
+}
+
+.numeros--curtos {
+  --valor: 130px;
+}
+
+.numeros--grandes dt {
+  font-size: 96px;
+}
+
+.numeros--grandes dd {
+  font-size: 46px;
+}
+
+/* Amostra de cor: faz as vezes de legenda ao lado do nome do gerador. */
+.cor {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+}
+
+.cor--wgan {
+  background: var(--wgan);
+}
+
+.cor--vae {
+  background: var(--vae);
+}
+
+.cor--ldm {
+  background: var(--ldm);
+}
+
+.cor--tvae {
+  background: var(--tvae);
+}
+
+.cor--outros {
+  background: var(--outros);
+}
+
+.cor--ref {
+  background: var(--ink);
+}
+
+/* ---------- listas ---------- */
+
+.lista {
+  max-width: 800px;
+  margin: 38px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista li {
+  position: relative;
+  margin: 0 0 24px;
+  padding-left: 42px;
+  font-size: 38px;
+  line-height: 1.28;
+}
+
+.lista li::before {
+  position: absolute;
+  top: 0.45em;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  background: var(--blue);
+  border-radius: 50%;
+  content: "";
+}
+
+/* Título e explicação empilhados. */
+.pares {
+  max-width: 800px;
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pares li {
+  margin: 0;
+  padding: 18px 0;
+  border-top: 2px solid var(--rule);
+  line-height: 1.28;
+}
+
+/* Depois do título de um grupo, o filete do título já separa a lista. */
+.grupo + .pares {
+  margin-top: 10px;
+}
+
+.grupo + .pares li:first-child {
+  border-top: 0;
+}
+
+.pares b {
+  display: block;
+  margin-bottom: 4px;
+  font: 700 42px/1.2 var(--disp);
+}
+
+/* Nome à esquerda e frase à direita. */
+.pares--lado li {
+  display: grid;
+  grid-template-columns: var(--valor, 300px) minmax(0, 1fr);
+  gap: 28px;
+}
+
+.pares--lado b {
+  margin: 0;
+  color: var(--blue);
+}
+
+.pares--grandes li {
+  padding: 26px 0;
+  font-size: 40px;
+}
+
+/* Gerador: amostra de cor, nome e descrição. */
+.geradores {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px 26px;
+  align-items: baseline;
+  max-width: 800px;
+  margin: 26px 0 0;
+}
+
+.geradores > div {
+  display: contents;
+}
+
+.geradores dt {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  font: 700 40px/1.2 var(--disp);
+}
+
+.geradores dd {
+  margin: 0;
+  line-height: 1.26;
+}
+
+.grupo {
+  max-width: 800px;
+  margin: 32px 0 0;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--rule);
+  color: var(--mute);
+  font-weight: 600;
+}
+
+.grupo b {
+  color: var(--blue);
+  font: 700 56px/1 var(--disp);
+}
+
+/* ---------- sem ele, com ele ---------- */
+
+.contraste {
+  max-width: 800px;
+  margin: 34px 0 0;
+  padding: 30px 0 0;
+  border-top: 2px solid var(--rule);
+}
+
+.contraste__nome {
+  margin: 0 0 34px;
+  font: 700 64px/1.1 var(--disp);
+  letter-spacing: -0.02em;
+}
+
+.contraste__rotulo {
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.contraste__rotulo--sem {
+  color: var(--red);
+}
+
+.contraste__rotulo--com {
+  color: var(--blue);
+}
+
+.contraste__texto {
+  margin: 0 0 38px;
+  font-size: 46px;
+  line-height: 1.24;
+}
+
+/* ---------- veredicto ---------- */
+
+.veredicto {
+  max-width: 800px;
+  margin: 34px 0 0;
+  line-height: 1.28;
+}
+
+.veredicto strong {
+  display: block;
+  color: var(--blue);
+  font: 700 44px/1.2 var(--disp);
+}
+
+.veredicto--parte strong {
+  color: var(--amber);
+}
+
+/* ---------- tabelas ---------- */
+
+.tabela {
+  margin: 30px 0 0;
+  border-collapse: collapse;
+  font-size: 36px;
+  line-height: 1.22;
+}
+
+.tabela :is(th, td) {
+  padding: 9px 0 9px 26px;
+  border-bottom: 2px solid var(--rule);
+  font-weight: 400;
+  text-align: right;
+  vertical-align: middle;
+  transition:
+    color 0.6s,
+    opacity 0.6s;
+}
+
+.tabela :is(th, td):first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+.tabela thead th {
+  color: var(--mute);
+  font: 600 30px/1.2 var(--sans);
+}
+
+/* Algarismos tabulares só nas colunas de números: na Inter, eles também alargam o hífen. */
+.tabela td {
+  font-variant-numeric: tabular-nums;
+}
+
+.tabela tbody th {
+  font-weight: 600;
+}
+
+.tabela--datasets {
+  width: 1096px;
+}
+
+.tabela--datasets :is(th, td) {
+  padding-left: 20px;
+  white-space: nowrap;
+}
+
+.tabela :is(td.aberto, td.melhor, tr.aberto > *) {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.tabela--f1 {
+  width: 1700px;
+}
+
+.tabela__media :is(th, td) {
+  border-bottom: 0;
+  font-weight: 700;
+}
+
+.tabela--textos {
+  width: 1700px;
+}
+
+.tabela--textos :is(th, td) {
+  text-align: left;
+}
+
+.tabela--textos td {
+  font-variant-numeric: normal;
+}
+
+.tabela--textos .num {
+  text-align: right;
+}
+
+.tabela--textos .forte th {
+  color: var(--blue);
+}
+
+/* Nove linhas: cada célula em uma linha só. */
+.tabela--resumo :is(th, td) {
+  white-space: nowrap;
+}
+
+/* Cinco colunas de texto, cada célula em uma linha também em espanhol, a língua mais longa. */
+.tabela--compacta :is(th, td) {
+  padding-left: 18px;
+  letter-spacing: -0.012em;
+}
+
+.tabela--estreita {
+  width: 800px;
+}
+
+.tabela--metricas {
+  width: 920px;
+  table-layout: fixed;
+}
+
+.tabela--metricas th:first-child {
+  width: 250px;
+}
+
+.tabela--metricas thead th {
+  vertical-align: bottom;
+}
+
+/* Ao lado da tabela, o número do passo em destaque. */
+.destaque-passo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  max-width: 1130px;
+  margin: 26px 0 0;
+  line-height: 1.25;
+}
+
+.destaque-passo--frase {
+  display: block;
+}
+
+.destaque-passo--larga {
+  max-width: 1700px;
+}
+
+.destaque-passo--curta {
+  max-width: 800px;
+}
+
+.destaque-passo strong {
+  color: var(--blue);
+  font: 700 88px/1 var(--disp);
+  letter-spacing: -0.03em;
+}
+
+.destaque-passo--curta strong {
+  font-size: 60px;
+}
+
+/* ---------- camadas de apoio ---------- */
+
+.controles {
+  position: fixed;
+  right: 50%;
+  bottom: 10px;
+  z-index: 3;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  transform: translateX(50%);
+  transition: opacity 0.4s;
+}
+
+.controles button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ink);
+  font: 600 14px var(--sans);
+  cursor: pointer;
+}
+
+.controles button:hover {
+  background: #e8f1f5;
+  color: var(--blue);
+}
+
+.controles button:disabled {
+  background: transparent;
+  color: var(--rule);
+  cursor: default;
+}
+
+.controles [aria-pressed="true"][data-idioma] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.controles svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+body.ocioso .controles:not(:focus-within) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.notas {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 4;
+  display: none;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 32px;
+  padding: 22px 32px;
+  background: rgb(24 29 34 / 0.95);
+  color: #f3f5f7;
+  font: 400 20px/1.5 var(--sans);
+}
+
+.notas.aberta {
+  display: grid;
+}
+
+.notas p {
+  max-width: 95ch;
+  margin: 0;
+}
+
+.notas .notas__meta {
+  color: #b3bcc4;
+  font: 500 18px var(--sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ajuda {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 4;
+  display: none;
+  grid-template-columns: auto auto;
+  gap: 6px 22px;
+  margin: 0;
+  padding: 20px 24px;
+  background: rgb(24 29 34 / 0.95);
+  color: #f3f5f7;
+  font: 500 18px var(--sans);
+}
+
+.ajuda.aberta {
+  display: grid;
+}
+
+.ajuda dt {
+  font-weight: 700;
+}
+
+.ajuda dd {
+  margin: 0;
+  color: #b3bcc4;
+}
+
+.indice {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow-y: auto;
+  padding: 5vmin 5vw;
+  background: rgb(255 255 255 / 0.98);
+}
+
+.indice ol {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0;
+  columns: 3 340px;
+  column-gap: 40px;
+  list-style: none;
+  counter-reset: slide;
+}
+
+.indice li {
+  break-inside: avoid;
+  counter-increment: slide;
+}
+
+.indice button {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  width: 100%;
+  padding: 8px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  font: 500 18px/1.3 var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+
+.indice button::before {
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+  content: counter(slide);
+}
+
+.indice button:hover,
+.indice .atual {
+  color: var(--blue);
+}
+
+.indice .atual {
+  font-weight: 700;
+}
+
+.cortina {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  display: none;
+  background: #000;
+}
+
+.cortina.fechada {
+  display: block;
+}
+
+.carregando {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  display: grid;
+  gap: 16px;
+  place-content: center;
+  background: var(--bg);
+  color: var(--mute);
+  font: 600 22px var(--sans);
+  transition:
+    opacity 0.6s ease,
+    visibility 0s 0.6s;
+}
+
+.carregando.pronto {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.carregando.pronto span {
+  animation: none;
+}
+
+.carregando p {
+  margin: 0;
+  text-align: center;
+}
+
+.carregando__barra {
+  width: min(320px, 70vw);
+  height: 8px;
+  overflow: hidden;
+  background: var(--rule);
+}
+
+.carregando__barra span {
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: var(--blue);
+  animation: correr 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes correr {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(250%);
+  }
+}
+
+/* ---------- celular em pé: texto em cima, cena embaixo ---------- */
+
+.retrato .slide {
+  padding: 60px 56px 0;
+}
+
+.retrato .titulo {
+  font-size: 60px;
+}
+
+.retrato .manchete {
+  font-size: 74px;
+}
+
+.retrato .manchete--fim {
+  font-size: 150px;
+}
+
+.retrato :is(.cabeca, .titulo, .manchete, .sub, .texto, .fecho, .itens, .numeros, .lista, .pares, .geradores, .veredicto, .destaque-passo) {
+  max-width: 888px;
+}
+
+.retrato .trilha {
+  font-size: 24px;
+}
+
+.retrato .trilha__ano {
+  margin: 0 10px 0 24px;
+}
+
+.retrato .trilha__ano:first-child {
+  margin-left: 0;
+}
+
+.retrato .trilha__marco + .trilha__marco {
+  margin-left: 22px;
+}
+
+.retrato .trilha__marco + .trilha__marco::before {
+  width: 22px;
+}
+
+.retrato .fonte {
+  position: static;
+  margin-top: 24px;
+}
+
+.retrato .marca {
+  left: 56px;
+}
+
+.retrato .logos {
+  position: static;
+  gap: 36px;
+  margin-top: 34px;
+}
+
+.retrato .logos img {
+  height: 78px;
+}
+
+.retrato .logos .logo--baixa {
+  height: 46px;
+}
+
+.retrato .numeros--linha {
+  grid-template-columns: repeat(3, auto);
+  gap: 18px 56px;
+}
+
+.retrato .numeros--linha dt {
+  font-size: 58px;
+}
+
+/* No celular em pé, cada linha da tabela vira um bloco: o nome em cima e as células embaixo,
+   cada uma com o nome da sua coluna. A letra não encolhe. */
+.retrato .tabela {
+  width: 888px;
+}
+
+.retrato :is(.tabela--estreita, .tabela--metricas) {
+  width: 888px;
+}
+
+/* Tabelas de texto: o nome e o ano dividem a primeira linha, e as outras colunas ficam embaixo,
+   sob um cabeçalho que vale para todas as linhas. */
+.retrato .tabela--linhas,
+.retrato .tabela--linhas :is(thead, tbody, th, td) {
+  display: block;
+}
+
+.retrato .tabela--linhas tr {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px 20px;
+  padding: 9px 0;
+  border-bottom: 2px solid var(--rule);
+}
+
+.retrato .tabela--linhas :is(th, td) {
+  padding: 0;
+  border: 0;
+  text-align: left;
+  white-space: normal;
+}
+
+.retrato .tabela--linhas :is(tbody th, .ano) {
+  grid-row: 1;
+}
+
+.retrato .tabela--linhas tbody th {
+  grid-column: 1 / 3;
+}
+
+.retrato .tabela--linhas .ano {
+  grid-column: 3;
+  color: var(--mute);
+  text-align: right;
+}
+
+.retrato .tabela--linhas thead :is(.ano, .nome),
+.retrato :is(.tabela--papel, .tabela--evolucao) thead {
+  display: none;
+}
+
+.retrato .tabela--papel td:last-child {
+  grid-column: 1 / -1;
+}
+
+/* Quatro artigos, dois a dois, cada um com o seu rótulo antes do valor. */
+.retrato .tabela--evolucao tr {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.retrato .tabela--evolucao tbody th {
+  grid-column: 1 / -1;
+}
+
+.retrato .tabela--evolucao .so-retrato {
+  display: inline;
+  margin-right: 12px;
+  color: var(--mute);
+  font-size: 0.75em;
+}
+
+.retrato .tabela--f1,
+.retrato .tabela--f1 :is(thead, tbody, th, td),
+.retrato .tabela--datasets,
+.retrato .tabela--datasets :is(thead, tbody, th, td) {
+  display: block;
+}
+
+.retrato :is(.tabela--f1, .tabela--datasets) tr {
+  display: grid;
+  grid-template-columns: repeat(var(--colunas, 7), minmax(0, 1fr));
+  padding: 10px 0;
+  border-bottom: 2px solid var(--rule);
+}
+
+.retrato .tabela--datasets {
+  --colunas: 5;
+}
+
+.retrato :is(.tabela--f1, .tabela--datasets) :is(th, td) {
+  padding: 0;
+  border: 0;
+}
+
+.retrato :is(.tabela--f1, .tabela--datasets) td:nth-child(2),
+.retrato :is(.tabela--f1, .tabela--datasets) thead th:nth-child(2) {
+  text-align: left;
+}
+
+.retrato :is(.tabela--f1, .tabela--datasets) tbody th {
+  grid-column: 1 / -1;
+}
+
+.retrato :is(.tabela--f1, .tabela--datasets) thead th:first-child {
+  display: none;
+}
+
+.retrato :is(.tabela--f1, .tabela--datasets) thead th {
+  font-size: 26px;
+}
+
+.retrato .tabela--metricas :is(th, td):not(:first-child) {
+  padding-left: 14px;
+}
+
+/* No tablet em pé, a letra das tabelas fica do tamanho que ela tem no tablet deitado. */
+.tablet .tabela {
+  margin-top: 22px;
+  font-size: 28px;
+}
+
+.tablet .tabela thead th {
+  font-size: 22px;
+}
+
+.retrato .controles {
+  bottom: 6px;
+}
+
+/* No celular, a barra de controles ocupa a linha da marca e do número; elas dão lugar a ela. */
+.retrato :is(.marca, .numero) {
+  transition: opacity 0.4s;
+}
+
+.retrato:not(.ocioso) :is(.marca, .numero) {
+  opacity: 0;
+}
+
+.retrato .controles button {
+  width: 34px;
+  height: 34px;
+}
+
+/* ---------- sem WebGL e movimento reduzido ---------- */
+
+.sem3d .cena3d,
+.sem3d .veu {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ativo .r,
+  .ativo .linha-revela > span {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .cena3d,
+  .item__corpo,
+  .item__topo,
+  .item__v {
+    transition: none;
+  }
+}
