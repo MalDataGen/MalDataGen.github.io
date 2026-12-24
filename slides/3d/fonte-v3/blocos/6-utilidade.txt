@@ -1,0 +1,421 @@
+# Slides 30 a 35: RQ1 e RQ2, a utilidade dos dados gerados.
+
+# ---------- 30. F1 nos completos ----------
+
+@completos.indice
+F1 nos datasets completos
+F1 on the full datasets
+F1 en los datasets completos
+@completos.chamada
+RQ1 · Qual gerador produz os dados mais úteis?
+RQ1 · Which generator produces the most useful data?
+RQ1 · ¿Qué generador produce los datos más útiles?
+@completos.titulo
+Nos completos, os três geradores não se distinguem
+On the full versions, the three generators do not differ
+En los completos, los tres generadores no se distinguen
+@completos.1.n
+85,9%
+85.9%
+85,9%
+@completos.2.n
+86,9%
+86.9%
+86,9%
+@completos.3.n
+85,1%
+85.1%
+85,1%
+@completos.4.n
+92,5%
+92.5%
+92,5%
+@f1.real
+Dados reais (TR–TR)
+Real data (TR–TR)
+Datos reales (TR–TR)
+@completos.a
+F1 (%) em TS–TR, com Random Forest. Os números são a média dos oito datasets.
+F1 (%) in TS–TR, with Random Forest. The numbers are the mean of the eight datasets.
+F1 (%) en TS–TR, con Random Forest. Los números son la media de los ocho datasets.
+@completos.b.n
+p = 0,74
+p = 0.74
+p = 0,74
+@completos.b.p
+Sem diferença significativa entre os três, no teste de Friedman com 6 famílias. O primeiro lugar muda de um dataset para outro.
+No significant difference among the three, in the Friedman test with 6 families. The first place changes from one dataset to another.
+Sin diferencia significativa entre los tres, en la prueba de Friedman con 6 familias. El primer lugar cambia de un dataset a otro.
+@completos.nota
+Cada grupo de colunas é um dataset; a placa escura é o TR–TR, o resultado com dados reais. Closeness, Degree e PRS são do DefenseDroid; Emulator e Real Device, do KronoDroid. Na média, o VAE chega a 86,9%, a WGAN-GP a 85,9% e o LDM a 85,1%, contra 92,5% com dados reais: de 92% a 94% da referência. O teste de Friedman, com seis famílias, dá p igual a 0,74: não há diferença significativa entre os três, o que não prova que sejam equivalentes. Os troféus marcam o primeiro lugar entre os três em cada dataset: a WGAN-GP em quatro, o VAE em dois e o LDM em dois. Detalhe: há oscilações. O LDM varia muito no AndroCrawl, com desvio padrão de 8,3 pontos, e a WGAN-GP, no KronoDroid Real Device e no DefenseDroid PRS; a origem disso aparece no slide 32.
+Each group of columns is a dataset; the dark plate is TR–TR, the result with real data. Closeness, Degree and PRS are from DefenseDroid; Emulator and Real Device, from KronoDroid. On average, the VAE reaches 86.9%, WGAN-GP 85.9% and the LDM 85.1%, against 92.5% with real data: from 92% to 94% of the reference. The Friedman test, with six families, gives p equal to 0.74: there is no significant difference among the three, which does not prove that they are equivalent. The trophies mark the first place among the three in each dataset: WGAN-GP in four, the VAE in two and the LDM in two. Detail: there are oscillations. The LDM varies a lot on AndroCrawl, with a standard deviation of 8.3 points, and WGAN-GP on KronoDroid Real Device and DefenseDroid PRS; the origin of this appears on slide 32.
+Cada grupo de columnas es un dataset; la placa oscura es el TR–TR, el resultado con datos reales. Closeness, Degree y PRS son de DefenseDroid; Emulator y Real Device, de KronoDroid. En promedio, el VAE llega a 86,9%, la WGAN-GP a 85,9% y el LDM a 85,1%, contra 92,5% con datos reales: de 92% a 94% de la referencia. La prueba de Friedman, con seis familias, da p igual a 0,74: no hay diferencia significativa entre los tres, lo que no prueba que sean equivalentes. Los trofeos marcan el primer lugar entre los tres en cada dataset: la WGAN-GP en cuatro, el VAE en dos y el LDM en dos. Detalle: hay oscilaciones. El LDM varía mucho en AndroCrawl, con una desviación estándar de 8,3 puntos, y la WGAN-GP, en KronoDroid Real Device y en DefenseDroid PRS; el origen de esto aparece en la diapositiva 32.
+
+# ---------- 31. F1 nos reduzidos ----------
+
+@reduzidos.indice
+F1 nos datasets reduzidos
+F1 on the reduced datasets
+F1 en los datasets reducidos
+@reduzidos.chamada
+RQ1 · Qual gerador produz os dados mais úteis?
+RQ1 · Which generator produces the most useful data?
+RQ1 · ¿Qué generador produce los datos más útiles?
+@reduzidos.titulo
+Nos reduzidos, a WGAN-GP lidera entre os três
+On the reduced versions, WGAN-GP leads among the three
+En los reducidos, la WGAN-GP lidera entre los tres
+@reduzidos.1.n
+89,4%
+89.4%
+89,4%
+@reduzidos.2.n
+82,2%
+82.2%
+82,2%
+@reduzidos.3.n
+84,9%
+84.9%
+84,9%
+@reduzidos.4.n
+91,9%
+91.9%
+91,9%
+@reduzidos.a
+Os mesmos oito datasets, na mesma escala, só com as características selecionadas.
+The same eight datasets, on the same scale, with only the selected features.
+Los mismos ocho datasets, en la misma escala, solo con las características seleccionadas.
+@reduzidos.b.n
+7 de 8
+7 of 8
+7 de 8
+@reduzidos.b.p
+datasets em que a WGAN-GP fica em primeiro, mas sem significância no teste com 6 famílias (p = 0,14).
+datasets in which WGAN-GP comes first, but without significance in the test with 6 families (p = 0.14).
+datasets en los que la WGAN-GP queda primera, pero sin significancia en la prueba con 6 familias (p = 0,14).
+@reduzidos.nota
+Na mesma escala, os datasets reduzidos por seleção de características. A WGAN-GP sobe para 89,4% em média, o equivalente a 97,2% do resultado com dados reais, e fica em primeiro entre os três em sete dos oito datasets, ou cinco das seis famílias. A exceção é o PRS, em que vence o VAE. O caso do VAE no AndroCrawl chama atenção: o F1 cai para 52,2%, com apenas 12 características e 8,5 benignos por malware. Um cuidado com a significância: com oito datasets, p igual a 0,038; com seis famílias independentes, o teste mais correto, p igual a 0,14.
+On the same scale, the datasets reduced by feature selection. WGAN-GP rises to 89.4% on average, equivalent to 97.2% of the result with real data, and comes first among the three in seven of the eight datasets, or five of the six families. The exception is PRS, where the VAE wins. The case of the VAE on AndroCrawl stands out: F1 falls to 52.2%, with only 12 features and 8.5 benign apps per malware. A caution about significance: with eight datasets, p equal to 0.038; with six independent families, the more correct test, p equal to 0.14.
+En la misma escala, los datasets reducidos por selección de características. La WGAN-GP sube a 89,4% en promedio, el equivalente a 97,2% del resultado con datos reales, y queda primera entre los tres en siete de los ocho datasets, o cinco de las seis familias. La excepción es PRS, donde vence el VAE. El caso del VAE en AndroCrawl llama la atención: el F1 cae a 52,2%, con apenas 12 características y 8,5 benignas por malware. Un cuidado con la significancia: con ocho datasets, p igual a 0,038; con seis familias independientes, la prueba más correcta, p igual a 0,14.
+
+# ---------- 32. instabilidade da WGAN-GP ----------
+
+@treino.indice
+A instabilidade da WGAN-GP
+The instability of WGAN-GP
+La inestabilidad de la WGAN-GP
+@treino.chamada
+RQ1 · Qual gerador produz os dados mais úteis?
+RQ1 · Which generator produces the most useful data?
+RQ1 · ¿Qué generador produce los datos más útiles?
+@treino.titulo
+A instabilidade da WGAN-GP vem do treino
+The instability of WGAN-GP comes from training
+La inestabilidad de la WGAN-GP viene del entrenamiento
+@treino.sub
+O mesmo gerador, treinado 4 vezes em cada uma das 5 dobras das versões completas
+The same generator, trained 4 times on each of the 5 folds of the full versions
+El mismo generador, entrenado 4 veces en cada uno de los 5 folds de las versiones completas
+@treino.1.t = KronoDroid Real Device
+@treino.1.p
+Com 286 características, o F1 vai de *41,7% a 89,8%*. Com 29, fica entre 93,7% e 94,2%.
+With 286 features, F1 goes from *41.7% to 89.8%*. With 29, it stays between 93.7% and 94.2%.
+Con 286 características, el F1 va de *41,7% a 89,8%*. Con 29, queda entre 93,7% y 94,2%.
+@treino.2.t = KronoDroid Emulator
+@treino.2.p
+Com 276 características, vai de *75,4% a 87,7%*. Com 25, fica entre 89,7% e 90,5%.
+With 276 features, it goes from *75.4% to 87.7%*. With 25, it stays between 89.7% and 90.5%.
+Con 276 características, va de *75,4% a 87,7%*. Con 25, queda entre 89,7% y 90,5%.
+@treino.3.t
+De onde vem a oscilação
+Where the oscillation comes from
+De dónde viene la oscilación
+@treino.3.p
+No Real Device, o desvio padrão é de *12,55 pontos* por causa do treino e de *0,00* por causa da divisão dos dados.
+On Real Device, the standard deviation is *12.55 points* because of training and *0.00* because of the data split.
+En Real Device, la desviación estándar es de *12,55 puntos* por el entrenamiento y de *0,00* por la división de los datos.
+@treino.nota
+Para entender a oscilação da WGAN-GP, o treino foi repetido quatro vezes em cada uma das cinco dobras: vinte treinos por dataset. No KronoDroid Real Device completo, o mesmo gerador, com os mesmos dados, foi de 41,7% a 89,8% de F1. A análise de variância separa as fontes: o desvio padrão atribuído ao treino é de 12,55 pontos; o atribuído à divisão dos dados é zero. No Emulator, o desvio do treino é de 3,85. Nas versões reduzidas, com 29 e 25 características, a faixa quase desaparece; ali houve uma execução por dobra, ou seja, cinco treinos. Na cena, cada coluna vai do menor ao maior F1, em uma escala de 40 a 100. A consequência prática: um único treino da WGAN-GP em alta dimensão não é confiável, e o ideal é repetir com várias sementes.
+To understand the oscillation of WGAN-GP, training was repeated four times on each of the five folds: twenty trainings per dataset. On the full KronoDroid Real Device, the same generator, with the same data, went from 41.7% to 89.8% F1. The analysis of variance separates the sources: the standard deviation attributed to training is 12.55 points; the one attributed to the data split is zero. On Emulator, the training deviation is 3.85. On the reduced versions, with 29 and 25 features, the range almost disappears; there, one run was made per fold, that is, five trainings. In the scene, each column goes from the lowest to the highest F1, on a scale from 40 to 100. The practical consequence: a single training of WGAN-GP in high dimension is not reliable, and the ideal is to repeat it with several seeds.
+Para entender la oscilación de la WGAN-GP, el entrenamiento se repitió cuatro veces en cada uno de los cinco folds: veinte entrenamientos por dataset. En KronoDroid Real Device completo, el mismo generador, con los mismos datos, fue de 41,7% a 89,8% de F1. El análisis de varianza separa las fuentes: la desviación estándar atribuida al entrenamiento es de 12,55 puntos; la atribuida a la división de los datos es cero. En Emulator, la desviación del entrenamiento es de 3,85. En las versiones reducidas, con 29 y 25 características, el rango casi desaparece; allí hubo una ejecución por fold, es decir, cinco entrenamientos. En la escena, cada columna va del menor al mayor F1, en una escala de 40 a 100. La consecuencia práctica: un único entrenamiento de la WGAN-GP en alta dimensión no es confiable, y lo ideal es repetirlo con varias semillas.
+
+@3d.f286
+41,7 a 89,8
+41.7 to 89.8
+41,7 a 89,8
+@3d.f29
+93,7 a 94,2
+93.7 to 94.2
+93,7 a 94,2
+@3d.f276
+75,4 a 87,7
+75.4 to 87.7
+75,4 a 87,7
+@3d.f25
+89,7 a 90,5
+89.7 to 90.5
+89,7 a 90,5
+@3d.divisao
+Divisão dos dados
+Data split
+División de los datos
+
+# ---------- 33. TVAE ----------
+
+@sdv.indice
+O TVAE, do SDV
+TVAE, from SDV
+El TVAE, del SDV
+@sdv.chamada
+RQ1 · Qual gerador produz os dados mais úteis?
+RQ1 · Which generator produces the most useful data?
+RQ1 · ¿Qué generador produce los datos más útiles?
+@sdv.titulo
+O TVAE, do SDV, é a referência mais forte
+TVAE, from SDV, is the strongest reference
+El TVAE, del SDV, es la referencia más fuerte
+@sdv.sub
+F1 médio (%) em TS–TR, nos completos
+Mean F1 (%) in TS–TR, on the full versions
+F1 medio (%) en TS–TR, en los completos
+@sdv.1.n
+96,7%
+96.7%
+96,7%
+@sdv.1.p
+do F1 obtido com dados reais: a maior média entre os seis geradores.
+of the F1 obtained with real data: the highest mean among the six generators.
+del F1 obtenido con datos reales: la mayor media entre los seis generadores.
+@sdv.2.n
+16 de 16
+16 of 16
+16 de 16
+@sdv.2.p
+cenários em que, no TR–TS, ele perde para o melhor dos três: útil, mas menos plausível.
+scenarios in which, in TR–TS, it loses to the best of the three: useful, but less plausible.
+escenarios en los que, en TR–TS, pierde ante el mejor de los tres: útil, pero menos plausible.
+@sdv.3.n
+p = 0,31
+p = 0.31
+p = 0,31
+@sdv.3.p
+nos reduzidos, empate técnico: TVAE com 89,85% e WGAN-GP com 89,38%.
+on the reduced versions, a technical tie: TVAE with 89.85% and WGAN-GP with 89.38%.
+en los reducidos, empate técnico: TVAE con 89,85% y WGAN-GP con 89,38%.
+@sdv.nota
+Comparar só os próprios geradores seria insuficiente. Com a configuração padrão da biblioteca, o TVAE tem a maior média nos completos, 89,5%, o equivalente a 96,7% do resultado com dados reais, e é o melhor, ou empata, em sete dos oito datasets. Nos reduzidos, fica com 89,85%, sem diferença significativa para a WGAN-GP, com 89,38%: p igual a 0,31. A Copula e a CTGAN ficam muito abaixo nos completos; nos reduzidos, a CTGAN se recupera e chega a 84,2%, enquanto a Copula, com 78,4%, segue abaixo até do controle trivial do slide 54. Há um porém: na direção TR–TS, o TVAE fica abaixo do melhor dos três do framework em todos os 16 cenários. Os dados dele são úteis, mas menos plausíveis. A maquete desse passo mostra a contagem, e não a diferença em pontos. Sobre a significância: com o TVAE incluído, o teste de Friedman rejeita a igualdade, com p igual a 0,017 nos completos, mas nenhuma comparação entre dois geradores é significativa depois da correção de Holm; com seis famílias, nem poderia ser.
+Comparing only our own generators would be insufficient. With the default configuration of the library, TVAE has the highest mean on the full versions, 89.5%, equivalent to 96.7% of the result with real data, and it is the best, or ties, in seven of the eight datasets. On the reduced versions, it gets 89.85%, with no significant difference from WGAN-GP, with 89.38%: p equal to 0.31. Copula and CTGAN are far below on the full versions; on the reduced ones, CTGAN recovers and reaches 84.2%, while Copula, with 78.4%, stays below even the trivial control of slide 54. There is a caveat: in the TR–TS direction, TVAE is below the best of the three framework generators in all 16 scenarios. Its data are useful, but less plausible. The model of this step shows the count, not the difference in points. On significance: with TVAE included, the Friedman test rejects equality, with p equal to 0.017 on the full versions, but no comparison between two generators is significant after the Holm correction; with six families, it could not be.
+Comparar solo los generadores propios sería insuficiente. Con la configuración por defecto de la biblioteca, el TVAE tiene la mayor media en los completos, 89,5%, el equivalente a 96,7% del resultado con datos reales, y es el mejor, o empata, en siete de los ocho datasets. En los reducidos, queda con 89,85%, sin diferencia significativa frente a la WGAN-GP, con 89,38%: p igual a 0,31. Copula y CTGAN quedan muy por debajo en los completos; en los reducidos, CTGAN se recupera y llega a 84,2%, mientras que Copula, con 78,4%, sigue por debajo incluso del control trivial de la diapositiva 54. Hay un pero: en la dirección TR–TS, el TVAE queda por debajo del mejor de los tres del framework en los 16 escenarios. Sus datos son útiles, pero menos plausibles. La maqueta de ese paso muestra el conteo, y no la diferencia en puntos. Sobre la significancia: con el TVAE incluido, la prueba de Friedman rechaza la igualdad, con p igual a 0,017 en los completos, pero ninguna comparación entre dos generadores es significativa después de la corrección de Holm; con seis familias, ni podría serlo.
+
+@3d.melhorDosTres
+O melhor dos três, em TR–TS
+The best of the three, in TR–TS
+El mejor de los tres, en TR–TS
+@3d.tvaeAbaixo
+TVAE: abaixo em 16 de 16
+TVAE: below in 16 of 16
+TVAE: por debajo en 16 de 16
+
+# ---------- 34. H1 ----------
+
+@h1.indice
+Resposta da RQ1 e H1
+Answer to RQ1 and H1
+Respuesta de la RQ1 y H1
+@h1.chamada
+RQ1 · Resposta
+RQ1 · Answer
+RQ1 · Respuesta
+@h1.titulo
+H1: perto do real, mas ninguém o alcança
+H1: close to the real data, but no one reaches it
+H1: cerca de lo real, pero nadie lo alcanza
+@h1.sub
+Parcela do F1 obtido com dados reais
+Share of the F1 obtained with real data
+Proporción del F1 obtenido con datos reales
+@h1.c1
+Gerador
+Generator
+Generador
+@h1.c2
+Completos
+Full
+Completos
+@h1.c3
+Reduzidos
+Reduced
+Reducidos
+@h1.1.1 = TVAE
+@h1.1.2
+96,7%
+96.7%
+96,7%
+@h1.1.3
+97,7%
+97.7%
+97,7%
+@h1.2.1 = WGAN-GP
+@h1.2.2
+93,0%
+93.0%
+93,0%
+@h1.2.3
+97,2%
+97.2%
+97,2%
+@h1.3.1 = VAE
+@h1.3.2
+94,0%
+94.0%
+94,0%
+@h1.3.3
+89,4%
+89.4%
+89,4%
+@h1.4.1 = LDM
+@h1.4.2
+92,0%
+92.0%
+92,0%
+@h1.4.3
+92,4%
+92.4%
+92,4%
+@h1.a.n
+0 de 16
+0 of 16
+0 de 16
+@h1.a.p
+cenários em que um gerador alcança o F1 obtido com dados reais.
+scenarios in which a generator reaches the F1 obtained with real data.
+escenarios en los que un generador alcanza el F1 obtenido con datos reales.
+@h1.b.n
+p = 0,74
+p = 0.74
+p = 0,74
+@h1.b.p
+nos completos: os três do framework não se distinguem.
+on the full versions: the three framework generators do not differ.
+en los completos: los tres del framework no se distinguen.
+@h1.v
+H1 parcialmente apoiada
+H1 partially supported
+H1 parcialmente apoyada
+@h1.w
+O melhor se aproxima do real; os três não diferem nos completos.
+The best one approaches the real data; the three do not differ on the full versions.
+El mejor se acerca al real; los tres no difieren en los completos.
+@h1.nota
+A H1 tinha duas partes. A segunda se confirma: o melhor gerador se aproxima da referência real, com 96,7% do F1 nos completos e 97,7% nos reduzidos, mas em nenhum dos 16 cenários um gerador alcança o resultado obtido com dados reais. A primeira parte, a de que os três geradores do framework diferem entre si, não se confirma nos completos: p igual a 0,74. Nos reduzidos, só há diferença quando os oito datasets contam como independentes. Por isso, a H1 é parcialmente apoiada. Na cena, o teto de vidro é o F1 obtido com dados reais, e a altura de cada coluna é a parcela dele que o gerador alcança; em cada par, a mais clara é a dos reduzidos.
+H1 had two parts. The second one is confirmed: the best generator approaches the real reference, with 96.7% of the F1 on the full versions and 97.7% on the reduced ones, but in none of the 16 scenarios does a generator reach the result obtained with real data. The first part, that the three framework generators differ from each other, is not confirmed on the full versions: p equal to 0.74. On the reduced ones, there is a difference only when the eight datasets count as independent. For this reason, H1 is partially supported. In the scene, the glass ceiling is the F1 obtained with real data, and the height of each column is the share of it that the generator reaches; in each pair, the lighter one is for the reduced versions.
+La H1 tenía dos partes. La segunda se confirma: el mejor generador se acerca a la referencia real, con 96,7% del F1 en los completos y 97,7% en los reducidos, pero en ninguno de los 16 escenarios un generador alcanza el resultado obtenido con datos reales. La primera parte, la de que los tres generadores del framework difieren entre sí, no se confirma en los completos: p igual a 0,74. En los reducidos, solo hay diferencia cuando los ocho datasets cuentan como independientes. Por eso, la H1 es parcialmente apoyada. En la escena, el techo de vidrio es el F1 obtenido con datos reales, y la altura de cada columna es la proporción de él que alcanza el generador; en cada par, la más clara es la de los reducidos.
+
+@3d.cadaPar
+Em cada par: completos e reduzidos
+In each pair: full and reduced
+En cada par: completos y reducidos
+@3d.tetoReal
+O teto é o F1 obtido com dados reais
+The ceiling is the F1 obtained with real data
+El techo es el F1 obtenido con datos reales
+
+# ---------- 35. ganho com a seleção ----------
+
+@ganho.indice
+O ganho com a seleção
+The gain from selection
+La ganancia con la selección
+@ganho.chamada
+RQ2 · Como os dados afetam os geradores?
+RQ2 · How do the data affect the generators?
+RQ2 · ¿Cómo afectan los datos a los generadores?
+@ganho.titulo
+Menos características favorecem a WGAN-GP
+Fewer features favor WGAN-GP
+Menos características favorecen a la WGAN-GP
+@ganho.c1
+Gerador
+Generator
+Generador
+@ganho.c2
+Famílias com ganho
+Families with gain
+Familias con ganancia
+@ganho.c3
+Ganho (pontos)
+Gain (points)
+Ganancia (puntos)
+@ganho.1.1 = WGAN-GP
+@ganho.1.2
+6 de 6
+6 of 6
+6 de 6
+@ganho.1.3
++4,2
++4.2
++4,2
+@ganho.2.1 = TVAE
+@ganho.2.2
+5 de 6
+5 of 6
+5 de 6
+@ganho.2.3
++1,0
++1.0
++1,0
+@ganho.3.1 = LDM
+@ganho.3.2
+4 de 6
+4 of 6
+4 de 6
+@ganho.3.3
++0,4
++0.4
++0,4
+@ganho.4.1 = VAE
+@ganho.4.2
+2 de 6
+2 of 6
+2 de 6
+@ganho.4.3
+−4,6
+−4.6
+−4,6
+@ganho.a.n
+p = 0,031
+p = 0.031
+p = 0,031
+@ganho.a.p
+para a WGAN-GP, no teste de Wilcoxon; com a correção de Holm, 0,125.
+for WGAN-GP, in the Wilcoxon test; with Holm correction, 0.125.
+para la WGAN-GP, en la prueba de Wilcoxon; con la corrección de Holm, 0,125.
+@ganho.b.n
+3 de 8
+3 of 8
+3 de 8
+@ganho.b.p
+datasets em que muda o melhor dos três geradores.
+datasets in which the best of the three generators changes.
+datasets en los que cambia el mejor de los tres generadores.
+@ganho.v
+H2 parcialmente apoiada
+H2 partially supported
+H2 parcialmente apoyada
+@ganho.w
+O ganho da WGAN-GP aparece em todas as famílias, mas não resiste à correção de Holm nem se estende ao TVAE.
+The gain of WGAN-GP appears in every family, but it does not survive the Holm correction, nor does it extend to TVAE.
+La ganancia de la WGAN-GP aparece en todas las familias, pero no resiste la corrección de Holm ni se extiende al TVAE.
+@ganho.nota
+Cada gerador é comparado consigo mesmo: a parcela do F1 real que ele alcança na versão reduzida menos a da versão completa. Na cena, a coluna é a média, e cada conta é um dos oito datasets. A WGAN-GP ganha nas seis famílias, com média de 4,2 pontos; o VAE ganha em apenas duas e perde 4,6 pontos em média, puxado pela queda de 32,9 pontos no AndroCrawl. O teste de Wilcoxon dá p igual a 0,031, o menor valor possível com seis famílias; com a correção de Holm, 0,125. A ordem dos geradores muda: a concordância entre as duas ordens é de apenas 0,42 no tau de Kendall, e o melhor dos três muda em três dos oito datasets: Drebin-215, Emulator e Real Device. O efeito não se estende ao TVAE. Por isso, a H2 é parcialmente apoiada.
+Each generator is compared with itself: the share of the real F1 that it reaches on the reduced version minus that of the full version. In the scene, the column is the mean, and each bead is one of the eight datasets. WGAN-GP gains in all six families, with a mean of 4.2 points; the VAE gains in only two and loses 4.6 points on average, pulled by the drop of 32.9 points on AndroCrawl. The Wilcoxon test gives p equal to 0.031, the smallest possible value with six families; with Holm correction, 0.125. The order of the generators changes: the agreement between the two orders is only 0.42 in Kendall's tau, and the best of the three changes in three of the eight datasets: Drebin-215, Emulator and Real Device. The effect does not extend to TVAE. For this reason, H2 is partially supported.
+Cada generador se compara consigo mismo: la proporción del F1 real que alcanza en la versión reducida menos la de la versión completa. En la escena, la columna es la media, y cada cuenta es uno de los ocho datasets. La WGAN-GP gana en las seis familias, con una media de 4,2 puntos; el VAE gana en apenas dos y pierde 4,6 puntos en promedio, arrastrado por la caída de 32,9 puntos en AndroCrawl. La prueba de Wilcoxon da p igual a 0,031, el menor valor posible con seis familias; con la corrección de Holm, 0,125. El orden de los generadores cambia: la concordancia entre los dos órdenes es de apenas 0,42 en el tau de Kendall, y el mejor de los tres cambia en tres de los ocho datasets: Drebin-215, Emulator y Real Device. El efecto no se extiende al TVAE. Por eso, la H2 es parcialmente apoyada.
+
+@3d.legendaGanho
+Coluna: média. Contas: os 8 datasets
+Column: mean. Beads: the 8 datasets
+Columna: media. Cuentas: los 8 datasets
+@3d.reais
+Reais
+Real
+Reales

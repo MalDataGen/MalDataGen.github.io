@@ -1,0 +1,333 @@
+# Slides 42 a 46: síntese das hipóteses, respostas da dissertação, próximos passos, conclusão e encerramento.
+
+# ---------- 42. síntese ----------
+
+@sintese.indice
+Síntese: as quatro hipóteses
+Synthesis: the four hypotheses
+Síntesis: las cuatro hipótesis
+@sintese.chamada
+Síntese do benchmark
+Synthesis of the benchmark
+Síntesis del benchmark
+@sintese.titulo
+O que os resultados dizem sobre cada hipótese
+What the results say about each hypothesis
+Lo que los resultados dicen sobre cada hipótesis
+@sintese.1.id = H1
+@sintese.1.t
+Utilidade
+Utility
+Utilidad
+@sintese.1.status
+Parcialmente apoiada
+Partially supported
+Parcialmente apoyada
+@sintese.1.p
+O melhor chega a *97% do real*, sem alcançá-lo; os três não se distinguem nos completos.
+The best reaches *97% of the real one*, without matching it; the three cannot be told apart on the full versions.
+El mejor llega al *97% de lo real*, sin alcanzarlo; los tres no se distinguen en los completos.
+@sintese.2.id = H2
+@sintese.2.t
+Regime dos dados
+Data regime
+Régimen de los datos
+@sintese.2.status
+Parcialmente apoiada
+Partially supported
+Parcialmente apoyada
+@sintese.2.p
+A WGAN-GP ganha em *6 de 6* famílias, sem resistir à correção de Holm; o efeito não se estende ao TVAE.
+WGAN-GP gains in *6 of 6* families, without surviving the Holm correction; the effect does not extend to TVAE.
+La WGAN-GP gana en *6 de 6* familias, sin resistir la corrección de Holm; el efecto no se extiende al TVAE.
+@sintese.3.id = H3
+@sintese.3.t
+Fidelidade
+Fidelity
+Fidelidad
+@sintese.3.status
+Parcialmente apoiada*
+Partially supported*
+Parcialmente apoyada*
+@sintese.3.p
+Entre os três do framework, a distância média acerta o mais útil em *3 de 16* cenários; a MMD, em *14*.
+Among the three framework generators, the mean distance hits the most useful one in *3 of 16* scenarios; MMD, in *14*.
+Entre los tres del framework, la distancia media acierta el más útil en *3 de 16* escenarios; la MMD, en *14*.
+@sintese.4.id = H4
+@sintese.4.t
+Plausibilidade
+Plausibility
+Plausibilidad
+@sintese.4.status
+Parcialmente apoiada*
+Partially supported*
+Parcialmente apoyada*
+@sintese.4.p
+Quanto menos características raras, maior a diferença entre TR–TS e TS–TR: forte nos reduzidos, fraca nos completos.
+The fewer the rare features, the larger the difference between TR–TS and TS–TR: strong on the reduced versions, weak on the full ones.
+Cuantas menos características raras, mayor la diferencia entre TR–TS y TS–TR: fuerte en los reducidos, débil en los completos.
+@sintese.fonte
+* Exploratórias: formuladas depois de examinar as distâncias.
+* Exploratory: formulated after examining the distances.
+* Exploratorias: formuladas después de examinar las distancias.
+@sintese.nota
+Resumo das quatro hipóteses, uma por passo, cada qual com a evidência já vista. H1, parcialmente apoiada: o melhor gerador se aproxima do real sem alcançá-lo, mas os três do framework não se distinguem nos completos. H2, parcialmente apoiada: com menos características, a WGAN-GP ganha em todas as famílias, mas o ganho não é significativo depois da correção de Holm nem se estende ao TVAE. H3, parcialmente apoiada: entre três geradores, a distância média euclidiana acerta o mais útil em 3 de 16 cenários; a MMD, em 14, mas ela é de uma classe de medidas que a hipótese não previa. H4, parcialmente apoiada: a diferença entre as direções cresce quando faltam características raras, com força nos reduzidos e fracamente nos completos. H3 e H4 são exploratórias, formuladas depois de examinar as distâncias, e pedem confirmação em dados novos.
+Summary of the four hypotheses, one per step, each with the evidence already seen. H1, partially supported: the best generator gets close to the real data without matching them, but the three framework generators cannot be told apart on the full versions. H2, partially supported: with fewer features, WGAN-GP gains in every family, but the gain is not significant after the Holm correction, nor does it extend to TVAE. H3, partially supported: among three generators, the mean Euclidean distance hits the most useful one in 3 of 16 scenarios; MMD, in 14, but it belongs to a class of measures that the hypothesis did not foresee. H4, partially supported: the difference between the directions grows when rare features are missing, strongly on the reduced versions and weakly on the full ones. H3 and H4 are exploratory, formulated after examining the distances, and call for confirmation on new data.
+Resumen de las cuatro hipótesis, una por paso, cada una con la evidencia ya vista. H1, parcialmente apoyada: el mejor generador se acerca a lo real sin alcanzarlo, pero los tres del framework no se distinguen en los completos. H2, parcialmente apoyada: con menos características, la WGAN-GP gana en todas las familias, pero la ganancia no es significativa después de la corrección de Holm ni se extiende al TVAE. H3, parcialmente apoyada: entre tres generadores, la distancia media euclidiana acierta el más útil en 3 de 16 escenarios; la MMD, en 14, pero es de una clase de medidas que la hipótesis no preveía. H4, parcialmente apoyada: la diferencia entre las direcciones crece cuando faltan características raras, con fuerza en los reducidos y débilmente en los completos. H3 y H4 son exploratorias, formuladas después de examinar las distancias, y piden confirmación en datos nuevos.
+
+@3d.tresJuntos
+Os três não se distinguem
+The three cannot be told apart
+Los tres no se distinguen
+
+# ---------- 43. respostas às questões ----------
+
+@respostas.indice
+Respostas às quatro questões
+Answers to the four questions
+Respuestas a las cuatro preguntas
+@respostas.chamada
+Respostas às questões da dissertação
+Answers to the questions of the thesis
+Respuestas a las preguntas de la tesis
+@respostas.titulo
+O que cada artigo respondeu
+What each paper answered
+Lo que respondió cada artículo
+@respostas.1.id = 1
+@respostas.1.t
+Viabilidade
+Feasibility
+Viabilidad
+@respostas.1.v
+Resposta: sim
+Answer: yes
+Respuesta: sí
+@respostas.1.p
+Uma cGAN amplia 4 datasets sem diferença significativa entre real e sintético. *Limite:* ajuste por dataset.
+A cGAN expands 4 datasets with no significant difference between real and synthetic. *Limit:* tuning per dataset.
+Una cGAN amplía 4 datasets sin diferencia significativa entre real y sintético. *Límite:* ajuste por dataset.
+@respostas.2.id = 2
+@respostas.2.t
+Generalização
+Generalization
+Generalización
+@respostas.2.v
+Resposta: sim
+Answer: yes
+Respuesta: sí
+@respostas.2.p
+A metodologia foi verificada em 6 datasets, nas duas direções. O custo, em CPU e memória, foi medido.
+The methodology was verified on 6 datasets, in both directions. The cost, in CPU and memory, was measured.
+La metodología fue verificada en 6 datasets, en las dos direcciones. El costo, en CPU y memoria, fue medido.
+@respostas.3.id = 3
+@respostas.3.t = Framework
+@respostas.3.v
+Resposta: MalDataGen
+Answer: MalDataGen
+Respuesta: MalDataGen
+@respostas.3.p
+Um framework aberto e modular aplica o mesmo protocolo a 10 geradores, 7 próprios e 3 do SDV.
+An open and modular framework applies the same protocol to 10 generators, 7 of its own and 3 from SDV.
+Un framework abierto y modular aplica el mismo protocolo a 10 generadores, 7 propios y 3 de SDV.
+@respostas.4.id = 4
+@respostas.4.t = Benchmark
+@respostas.4.v
+Resposta: em parte
+Answer: in part
+Respuesta: en parte
+@respostas.4.p
+Nenhum gerador próprio domina, e o TVAE lidera. A MMD aponta o mais útil em 14 de 16 cenários; a distância média, não.
+No generator of the framework dominates, and TVAE leads. MMD points to the most useful one in 14 of 16 scenarios; the mean distance does not.
+Ningún generador propio domina, y el TVAE lidera. La MMD señala el más útil en 14 de 16 escenarios; la distancia media, no.
+@respostas.fecho
+Escolher geradores pela proximidade média aos dados reais é enganoso; o protocolo e as ferramentas permitem escolher *pela utilidade*.
+Choosing generators by their mean proximity to the real data is misleading; the protocol and the tools make it possible to choose *by utility*.
+Elegir generadores por la proximidad media a los datos reales es engañoso; el protocolo y las herramientas permiten elegir *por la utilidad*.
+@respostas.nota
+De volta às quatro questões da dissertação, na mesma escada do início. A primeira: sim, é viável; uma cGAN amplia quatro datasets sem diferença significativa entre real e sintético, com o limite de exigir hiperparâmetros por dataset. A segunda: sim, a metodologia se generaliza; a MalSynGen foi verificada em seis datasets, nas duas direções e com o custo medido. A terceira: o MalDataGen é a resposta, um framework aberto que aplica o mesmo protocolo a todos os geradores. A quarta: em parte; nenhum gerador próprio domina e o TVAE lidera, mas a MMD identifica o mais útil em 14 de 16 cenários, enquanto a distância média não. A tese que sustenta tudo isso: escolher geradores pela proximidade média aos dados reais é enganoso; o protocolo e as ferramentas permitem escolher pela utilidade.
+Back to the four questions of the thesis, on the same staircase as at the beginning. The first: yes, it is feasible; a cGAN expands four datasets with no significant difference between real and synthetic, with the limit of requiring hyperparameters per dataset. The second: yes, the methodology generalizes; MalSynGen was verified on six datasets, in both directions and with the cost measured. The third: MalDataGen is the answer, an open framework that applies the same protocol to all the generators. The fourth: in part; no generator of the framework dominates and TVAE leads, but MMD identifies the most useful one in 14 of 16 scenarios, while the mean distance does not. The thesis that supports all this: choosing generators by their mean proximity to the real data is misleading; the protocol and the tools make it possible to choose by utility.
+De vuelta a las cuatro preguntas de la tesis, en la misma escalera del inicio. La primera: sí, es viable; una cGAN amplía cuatro datasets sin diferencia significativa entre real y sintético, con el límite de exigir hiperparámetros por dataset. La segunda: sí, la metodología se generaliza; MalSynGen fue verificada en seis datasets, en las dos direcciones y con el costo medido. La tercera: MalDataGen es la respuesta, un framework abierto que aplica el mismo protocolo a todos los generadores. La cuarta: en parte; ningún generador propio domina y el TVAE lidera, pero la MMD identifica el más útil en 14 de 16 escenarios, mientras que la distancia media no. La tesis que sostiene todo esto: elegir generadores por la proximidad media a los datos reales es engañoso; el protocolo y las herramientas permiten elegir por la utilidad.
+
+# ---------- 44. limitações e próximos passos ----------
+
+@futuro.indice
+Limitações e próximos passos
+Limitations and next steps
+Limitaciones y próximos pasos
+@futuro.chamada
+O que ainda falta
+What is still missing
+Lo que aún falta
+@futuro.titulo
+Limitações e próximos passos
+Limitations and next steps
+Limitaciones y próximos pasos
+@futuro.1.t
+Só substituição
+Replacement only
+Solo sustitución
+@futuro.1.p
+Sem dados reais no treino. *Próximo passo:* avaliar o aumento, com real e sintético juntos.
+No real data in training. *Next step:* evaluate augmentation, with real and synthetic together.
+Sin datos reales en el entrenamiento. *Próximo paso:* evaluar el aumento, con real y sintético juntos.
+@futuro.2.t
+Uma só execução
+A single run
+Una sola ejecución
+@futuro.2.p
+É o caso da maioria das configurações. *Próximo passo:* repetir todos os geradores com várias sementes.
+It is the case of most configurations. *Next step:* repeat all the generators with several seeds.
+Es el caso de la mayoría de las configuraciones. *Próximo paso:* repetir todos los generadores con varias semillas.
+@futuro.3.t
+SDV com configuração padrão
+SDV with default settings
+SDV con configuración estándar
+@futuro.3.p
+*Próximo passo:* ajustar CTGAN e TVAE; incluir TabDDPM e outros.
+*Next step:* tune CTGAN and TVAE; include TabDDPM and others.
+*Próximo paso:* ajustar CTGAN y TVAE; incluir TabDDPM y otros.
+@futuro.4.t
+Seleção fora das dobras
+Selection outside the folds
+Selección fuera de los folds
+@futuro.4.p
+*Próximo passo:* testar a H2 com um só método de seleção de características, dentro das dobras.
+*Next step:* test H2 with a single feature selection method, inside the folds.
+*Próximo paso:* probar la H2 con un solo método de selección de características, dentro de los folds.
+@futuro.5.t
+MMD avaliada com seis geradores
+MMD evaluated with six generators
+MMD evaluada con seis generadores
+@futuro.5.p
+*Próximo passo:* validar a MMD em outros datasets e geradores.
+*Next step:* validate MMD on other datasets and generators.
+*Próximo paso:* validar la MMD en otros datasets y generadores.
+@futuro.nota
+Cada limite deste trabalho aponta um próximo passo. Só a substituição foi avaliada; falta o aumento, que mistura dados reais e sintéticos. Houve uma execução por configuração, exceto para a WGAN-GP no KronoDroid completo; falta repetir com várias sementes. As referências do SDV usam a configuração padrão, e os hiperparâmetros dos três geradores não tiveram validação separada; falta ajustar a CTGAN e o TVAE e incluir TabDDPM, TabSyn e SMOTE. As versões reduzidas usam métodos diferentes, aplicados fora das dobras; falta um desenho controlado para a H2, com um só método, dentro das dobras, retendo 5, 10 e 30% das características. E a MMD precisa ser validada em outros datasets e geradores. As maquetes deste slide são ilustrações do próximo passo, sem escala. Também falta a avaliação temporal: os datasets são antigos, e as dobras não consideram a data dos aplicativos. A privacidade não foi avaliada.
+Each limit of this work points to a next step. Only replacement was evaluated; augmentation, which mixes real and synthetic data, is missing. There was one run per configuration, except for WGAN-GP on the full KronoDroid; repeating with several seeds is missing. The SDV references use the default settings, and the hyperparameters of the three generators had no separate validation; tuning CTGAN and TVAE and including TabDDPM, TabSyn and SMOTE is missing. The reduced versions use different methods, applied outside the folds; a controlled design for H2 is missing, with a single method, inside the folds, keeping 5, 10 and 30% of the features. And MMD needs to be validated on other datasets and generators. The models on this slide are illustrations of the next step, not to scale. A temporal evaluation is also missing: the datasets are old, and the folds do not consider the date of the apps. Privacy was not evaluated.
+Cada límite de este trabajo señala un próximo paso. Solo se evaluó la sustitución; falta el aumento, que mezcla datos reales y sintéticos. Hubo una ejecución por configuración, excepto para la WGAN-GP en KronoDroid completo; falta repetir con varias semillas. Las referencias de SDV usan la configuración estándar, y los hiperparámetros de los tres generadores no tuvieron validación separada; falta ajustar la CTGAN y el TVAE e incluir TabDDPM, TabSyn y SMOTE. Las versiones reducidas usan métodos diferentes, aplicados fuera de los folds; falta un diseño controlado para la H2, con un solo método, dentro de los folds, reteniendo el 5, el 10 y el 30% de las características. Y la MMD necesita ser validada en otros datasets y generadores. Las maquetas de esta diapositiva son ilustraciones del próximo paso, sin escala. También falta la evaluación temporal: los datasets son antiguos, y los folds no consideran la fecha de las aplicaciones. La privacidad no se evaluó.
+
+@3d.juntos
+Real e sintético no treino
+Real and synthetic in training
+Real y sintético en el entrenamiento
+@3d.umaExecucao
+Uma execução
+One run
+Una ejecución
+@3d.variasSementes
+Várias sementes
+Several seeds
+Varias semillas
+@3d.ajustar
+Ajustar
+Tune
+Ajustar
+@3d.incluir
+Incluir
+Include
+Incluir
+@3d.dentroDasDobras
+Dentro das dobras
+Inside the folds
+Dentro de los folds
+@3d.foraDaDobra
+Dobra de teste
+Test fold
+Fold de prueba
+@3d.outrosDatasets
+Outros datasets
+Other datasets
+Otros datasets
+
+# ---------- 45. conclusão ----------
+
+@conclusao.indice
+Conclusão
+Conclusion
+Conclusión
+@conclusao.chamada
+Conclusão
+Conclusion
+Conclusión
+@conclusao.titulo
+Meça a utilidade; compare distribuições
+Measure utility; compare distributions
+Mida la utilidad; compare distribuciones
+@conclusao.1.t
+Como avaliar
+How to evaluate
+Cómo evaluar
+@conclusao.1.p
+Pela *utilidade*, entre um piso trivial e uma referência real de mesmo tamanho, com testes entre famílias de datasets.
+By *utility*, between a trivial floor and a real reference of the same size, with tests across dataset families.
+Por la *utilidad*, entre un piso trivial y una referencia real del mismo tamaño, con pruebas entre familias de datasets.
+@conclusao.2.t
+Qual gerador usar
+Which generator to use
+Qué generador usar
+@conclusao.2.p
+*Depende dos dados:* o TVAE tem a maior média nas duas versões; com menos características, a WGAN-GP é quem mais ganha.
+*It depends on the data:* TVAE has the highest mean on both versions; with fewer features, WGAN-GP is the one that gains the most.
+*Depende de los datos:* el TVAE tiene la mayor media en las dos versiones; con menos características, la WGAN-GP es la que más gana.
+@conclusao.3.t
+O que evitar
+What to avoid
+Qué evitar
+@conclusao.3.p
+*A distância média.* C2ST e MMD acertam 15 e 14 de 16 e orientam a escolha, mas não substituem o TS–TR.
+*The mean distance.* C2ST and MMD hit 15 and 14 of 16 and guide the choice, but do not replace TS–TR.
+*La distancia media.* El C2ST y la MMD aciertan 15 y 14 de 16 y orientan la elección, pero no sustituyen al TS–TR.
+@conclusao.fecho
+*Nove trabalhos,* de 2023 a 2026, construíram este protocolo.
+*Nine works,* from 2023 to 2026, built this protocol.
+*Nueve trabajos,* de 2023 a 2026, construyeron este protocolo.
+@conclusao.nota
+Três mensagens para levar. Primeira: avaliar dados sintéticos pela utilidade, contra uma referência real de mesmo tamanho e um piso trivial, com testes entre famílias de datasets; a cena mostra o F1 dos dados reais e do TVAE nos oito datasets completos. Segunda: não há gerador universal; o TVAE, com a configuração padrão, tem a maior média nas duas versões, sem vantagem significativa sobre cada um dos outros, e é a primeira opção a considerar; com menos características, a WGAN-GP ganha em todas as famílias. Terceira: não usar a distância média para escolher; o C2ST acerta 15 de 16 e a MMD, 14; elas orientam, mas não substituem o TS–TR. As colunas da cena são a frequência média de grupos de características nos dados reais e nos da WGAN-GP: é a comparação entre distribuições inteiras. E este protocolo não nasceu pronto: foi construído por nove trabalhos, de 2023 a 2026, da primeira cGAN ao benchmark, a última peça da torre.
+Three messages to take home. First: evaluate synthetic data by utility, against a real reference of the same size and a trivial floor, with tests across dataset families; the scene shows the F1 of the real data and of TVAE on the eight full datasets. Second: there is no universal generator; TVAE, with the default configuration, has the highest mean on both versions, with no significant advantage over each of the others, and is the first option to consider; with fewer features, WGAN-GP gains in every family. Third: do not use the mean distance to choose; C2ST hits 15 of 16 and MMD, 14; they give guidance, but do not replace TS–TR. The columns in the scene are the mean frequency of groups of features in the real data and in those of WGAN-GP: this is the comparison between entire distributions. And this protocol was not born ready: it was built by nine works, from 2023 to 2026, from the first cGAN to the benchmark, the last piece of the tower.
+Tres mensajes para llevar. Primero: evaluar datos sintéticos por la utilidad, contra una referencia real del mismo tamaño y un piso trivial, con pruebas entre familias de datasets; la escena muestra el F1 de los datos reales y del TVAE en los ocho datasets completos. Segundo: no hay generador universal; el TVAE, con la configuración por defecto, tiene la mayor media en las dos versiones, sin ventaja significativa sobre cada uno de los otros, y es la primera opción a considerar; con menos características, la WGAN-GP gana en todas las familias. Tercero: no usar la distancia media para elegir; el C2ST acierta 15 de 16 y la MMD, 14; orientan, pero no sustituyen al TS–TR. Las columnas de la escena son la frecuencia media de grupos de características en los datos reales y en los de la WGAN-GP: es la comparación entre distribuciones enteras. Y este protocolo no nació listo: fue construido por nueve trabajos, de 2023 a 2026, de la primera cGAN al benchmark, la última pieza de la torre.
+
+@3d.maiorMedia
+Maior média|nos completos
+Highest mean,|full versions
+Mayor media|en los completos
+@3d.maiorGanho
+Maior ganho|nos reduzidos
+Largest gain,|reduced versions
+Mayor ganancia|en los reducidos
+@3d.frequencias
+Frequência de cada grupo de características
+Frequency of each group of features
+Frecuencia de cada grupo de características
+
+# ---------- 46. obrigado ----------
+
+@obrigado.indice
+Obrigado
+Thank you
+Gracias
+@obrigado.chamada
+Perguntas e discussão
+Questions and discussion
+Preguntas y discusión
+@obrigado.titulo
+Obrigado
+Thank you
+Gracias
+@obrigado.coautores
+Coautores do benchmark
+Co-authors of the benchmark
+Coautores del benchmark
+@obrigado.codigo
+Código, dados e artigos
+Code, data and papers
+Código, datos y artículos
+@obrigado.qr
+QR Code de maldatagen.github.io
+QR code for maldatagen.github.io
+Código QR de maldatagen.github.io
+@obrigado.nota
+Agradecimentos ao orientador, ao coorientador, aos coautores Kayuã Paim, Dionatan Schmidt e Hendrio Bragança, ao grupo AI Horizon Labs e ao apoio da CAPES. O QR Code abre maldatagen.github.io. Para voltar a um slide durante as perguntas, digite o número dele e Enter. Os slides de apoio, a seguir, trazem o papel de cada trabalho, a evolução do protocolo, as tabelas completas de F1, acurácia balanceada e MCC, os hiperparâmetros, o custo e os controles.
+Thanks to the advisor, the co-advisor, the co-authors Kayuã Paim, Dionatan Schmidt and Hendrio Bragança, the AI Horizon Labs group and the support of CAPES. The QR code opens maldatagen.github.io. To go back to a slide during the questions, type its number and Enter. The support slides that follow bring the role in each work, the evolution of the protocol, the complete tables of F1, balanced accuracy and MCC, the hyperparameters, the cost and the controls.
+Agradecimientos al director, al codirector, a los coautores Kayuã Paim, Dionatan Schmidt y Hendrio Bragança, al grupo AI Horizon Labs y al apoyo de CAPES. El código QR abre maldatagen.github.io. Para volver a una diapositiva durante las preguntas, escriba su número y Enter. Las diapositivas de apoyo, a continuación, traen el papel en cada trabajo, la evolución del protocolo, las tablas completas de F1, exactitud balanceada y MCC, los hiperparámetros, el costo y los controles.

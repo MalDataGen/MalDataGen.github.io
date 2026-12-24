@@ -1,0 +1,457 @@
+# Slides 36 a 41: resposta à RQ2 e RQ3, a qualidade dos dados gerados.
+
+# ---------- 36. guia por regime ----------
+
+@guia.indice
+Resposta da RQ2: um guia por tipo de dado
+Answer to RQ2: a guide by type of data
+Respuesta de la RQ2: una guía por tipo de dato
+@guia.chamada
+RQ2 · Resposta
+RQ2 · Answer
+RQ2 · Respuesta
+@guia.titulo
+Não existe um gerador único para todos os dados
+There is no single generator for all data
+No existe un generador único para todos los datos
+@guia.1.t
+Milhares de características
+Thousands of features
+Miles de características
+@guia.1.p
+A WGAN-GP é a melhor dos três: cerca de *89,9%* em Closeness e Degree.
+WGAN-GP is the best of the three: about *89.9%* on Closeness and Degree.
+La WGAN-GP es la mejor de los tres: cerca de *89,9%* en Closeness y Degree.
+@guia.2.t
+Poucos valores iguais a 1
+Few values equal to 1
+Pocos valores iguales a 1
+@guia.2.p
+Os três ficam próximos: de *84,0% a 88,4%* no PRS.
+The three stay close: from *84.0% to 88.4%* on PRS.
+Los tres quedan cerca: de *84,0% a 88,4%* en PRS.
+@guia.3.t
+Desbalanceamento e poucas características
+Imbalance and few features
+Desbalance y pocas características
+@guia.3.p
+O VAE perde diversidade e colapsa: *52,2%* no AndroCrawl reduzido.
+The VAE loses diversity and collapses: *52.2%* on the reduced AndroCrawl.
+El VAE pierde diversidad y colapsa: *52,2%* en AndroCrawl reducido.
+@guia.4.t
+Seleção de características
+Feature selection
+Selección de características
+@guia.4.p
+A WGAN-GP é quem mais ganha: *6 de 6* famílias, com 4,2 pontos em média.
+WGAN-GP is the one that gains the most: *6 of 6* families, with 4.2 points on average.
+La WGAN-GP es la que más gana: *6 de 6* familias, con 4,2 puntos en promedio.
+@guia.fecho
+*Na prática:* olhe o regime dos dados antes de escolher o gerador e meça a utilidade no seu caso.
+*In practice:* look at the data regime before choosing the generator, and measure utility in your own case.
+*En la práctica:* mire el régimen de los datos antes de elegir el generador y mida la utilidad en su caso.
+@guia.nota
+Este quadro resume a resposta à RQ2 e serve de guia prático. Com milhares de características, a WGAN-GP é a melhor dos três, com cerca de 89,9% nos dois DefenseDroid maiores. Em dados muito esparsos, como o PRS, os três ficam próximos. Com desbalanceamento forte e poucas características, o VAE colapsa: no AndroCrawl reduzido, as amostras benignas geradas se resumem a 11 a 26 vetores distintos, contra 136 a 145 nos dados reais. E, depois da seleção de características, a WGAN-GP é quem mais ganha. O mecanismo proposto é exploratório: a seleção ajuda quem sofre com o treino em alta dimensão e prejudica quem perde diversidade. Em cada passo, a maquete mostra o tipo de dado à esquerda e o resultado dos três geradores à direita.
+This chart summarizes the answer to RQ2 and serves as a practical guide. With thousands of features, WGAN-GP is the best of the three, with about 89.9% on the two largest DefenseDroid versions. On very sparse data, such as PRS, the three stay close. With strong imbalance and few features, the VAE collapses: on the reduced AndroCrawl, the generated benign samples come down to 11 to 26 distinct vectors, against 136 to 145 in the real data. And, after feature selection, WGAN-GP is the one that gains the most. The proposed mechanism is exploratory: selection helps those that suffer with training in high dimension and harms those that lose diversity. In each step, the model shows the type of data on the left and the result of the three generators on the right.
+Este cuadro resume la respuesta a la RQ2 y sirve de guía práctica. Con miles de características, la WGAN-GP es la mejor de los tres, con cerca de 89,9% en los dos DefenseDroid mayores. En datos muy dispersos, como PRS, los tres quedan cerca. Con un desbalance fuerte y pocas características, el VAE colapsa: en AndroCrawl reducido, las muestras benignas generadas se reducen a entre 11 y 26 vectores distintos, contra entre 136 y 145 en los datos reales. Y, después de la selección de características, la WGAN-GP es la que más gana. El mecanismo propuesto es exploratorio: la selección ayuda a quien sufre con el entrenamiento en alta dimensión y perjudica a quien pierde diversidad. En cada paso, la maqueta muestra el tipo de dato a la izquierda y el resultado de los tres generadores a la derecha.
+
+@3d.androReduzido
+AndroCrawl reduzido
+Reduced AndroCrawl
+AndroCrawl reducido
+@3d.ganhoPontos
+Ganho, em pontos
+Gain, in points
+Ganancia, en puntos
+
+# ---------- 37. distância e diversidade ----------
+
+@distancia.indice
+Distância não mede diversidade
+Distance does not measure diversity
+La distancia no mide diversidad
+@distancia.chamada
+RQ3 · O que torna bons os dados sintéticos?
+RQ3 · What makes synthetic data good?
+RQ3 · ¿Qué hace buenos a los datos sintéticos?
+@distancia.titulo
+O mais distante cobre mais características raras
+The most distant one covers more rare features
+El más distante cubre más características raras
+@distancia.sub
+Cada linha é um malware; cada coluna, uma característica
+Each row is a malware sample; each column, a feature
+Cada fila es un malware; cada columna, una característica
+@distancia.1.t
+Dados reais
+Real data
+Datos reales
+@distancia.1.v
+20,56
+20.56
+20,56
+@distancia.1.p
+É a distância média entre as próprias amostras reais.
+It is the mean distance among the real samples themselves.
+Es la distancia media entre las propias muestras reales.
+@distancia.2.t = WGAN-GP
+@distancia.2.v
+20,64
+20.64
+20,64
+@distancia.2.p
+Quase a mesma distância, mas cobre só *55%* das raras. F1: 89,8%.
+Almost the same distance, but it covers only *55%* of the rare ones. F1: 89.8%.
+Casi la misma distancia, pero cubre solo el *55%* de las raras. F1: 89,8%.
+@distancia.3.t = VAE
+@distancia.3.v
+23,06
+23.06
+23,06
+@distancia.3.p
+O mais distante, e o que mais cobre: *77%* das raras. F1: 87,8%.
+The most distant, and the one that covers the most: *77%* of the rare ones. F1: 87.8%.
+El más distante, y el que más cubre: el *77%* de las raras. F1: 87,8%.
+@distancia.fecho
+*Só 2 pontos de F1 separam os dois:* a distância média não mede diversidade.
+*Only 2 F1 points separate the two:* the mean distance does not measure diversity.
+*Solo 2 puntos de F1 separan a los dos:* la distancia media no mide diversidad.
+@distancia.nota
+Este é o DefenseDroid Degree, na primeira dobra. Cada linha é um malware e cada coluna, uma característica; um cubo quer dizer presente. À direita da divisória estão as características raras, presentes em menos de 5% das amostras. A primeira placa são dados reais: a distância média entre eles é de 20,56. A WGAN-GP fica quase na mesma distância, 20,64, mas cobre só 55% das raras. O VAE é o mais distante, 23,06, e o que mais cobre: 77%. O LDM, que não está na cena, tem distância de 20,82, cobre 45% e chega a 88,9% de F1. Os três ficam a dois pontos de F1 entre si. Ou seja: a distância não mede diversidade nem ordena a utilidade.
+This is DefenseDroid Degree, in the first fold. Each row is a malware sample and each column, a feature; a cube means present. To the right of the divider are the rare features, present in less than 5% of the samples. The first plate is real data: the mean distance among them is 20.56. WGAN-GP stays at almost the same distance, 20.64, but covers only 55% of the rare ones. The VAE is the most distant, 23.06, and the one that covers the most: 77%. The LDM, which is not in the scene, has a distance of 20.82, covers 45% and reaches 88.9% F1. The three stay within two F1 points of each other. In other words: distance neither measures diversity nor ranks utility.
+Este es DefenseDroid Degree, en el primer fold. Cada fila es un malware y cada columna, una característica; un cubo quiere decir presente. A la derecha de la divisoria están las características raras, presentes en menos del 5% de las muestras. La primera placa son datos reales: la distancia media entre ellos es de 20,56. La WGAN-GP queda casi a la misma distancia, 20,64, pero cubre solo el 55% de las raras. El VAE es el más distante, 23,06, y el que más cubre: el 77%. El LDM, que no está en la escena, tiene una distancia de 20,82, cubre el 45% y llega a 88,9% de F1. Los tres quedan a dos puntos de F1 entre sí. Es decir: la distancia no mide diversidad ni ordena la utilidad.
+
+@3d.frequentes
+Frequentes
+Frequent
+Frecuentes
+@3d.raras
+Raras: menos de 5%
+Rare: less than 5%
+Raras: menos del 5%
+
+# ---------- 38. demonstração ----------
+
+@demonstracao.indice
+Por que a distância média engana
+Why the mean distance misleads
+Por qué la distancia media engaña
+@demonstracao.chamada
+RQ3 · A demonstração
+RQ3 · The demonstration
+RQ3 · La demostración
+@demonstracao.titulo
+Por que a distância média engana
+Why the mean distance misleads
+Por qué la distancia media engaña
+@demonstracao.1.t
+Uma característica rara
+A rare feature
+Una característica rara
+@demonstracao.1.p
+Exemplo: ela está presente em *5%* dos malwares reais.
+Example: it is present in *5%* of the real malware.
+Ejemplo: está presente en el *5%* de los malwares reales.
+@demonstracao.2.t
+Gerador fiel
+Faithful generator
+Generador fiel
+@demonstracao.2.v
+0,095
+0.095
+0,095
+@demonstracao.2.p
+Produz a característica em 5% dos casos, como nos dados reais.
+It produces the feature in 5% of the cases, as in the real data.
+Produce la característica en el 5% de los casos, como en los datos reales.
+@demonstracao.3.t
+Gerador que a ignora
+Generator that ignores it
+Generador que la ignora
+@demonstracao.3.v
+0,050
+0.050
+0,050
+@demonstracao.3.p
+Nunca a produz, e parece mais próximo.
+It never produces it, and seems closer.
+Nunca la produce, y parece más cercano.
+@demonstracao.4.t
+A conta
+The math
+La cuenta
+@demonstracao.4.p
+d = p(1 − q) + (1 − p)q, em que p é a presença no real e q, no sintético.
+d = p(1 − q) + (1 − p)q, where p is the presence in the real data and q, in the synthetic.
+d = p(1 − q) + (1 − p)q, donde p es la presencia en lo real y q, en lo sintético.
+@demonstracao.fecho
+Em dados esparsos, quem ignora o que é raro parece *quase duas vezes mais próximo* do real.
+In sparse data, whoever ignores what is rare seems *almost twice as close* to the real data.
+En datos dispersos, quien ignora lo que es raro parece *casi dos veces más cercano* a lo real.
+@demonstracao.nota
+Um exemplo com uma única característica, presente em 5% dos malwares reais: na primeira placa, 5 de 100. O gerador fiel também a produz em 5% das amostras; a distância esperada entre um par real e sintético é de 0,095. Um gerador que nunca a produz tem distância esperada de 0,050. Ele parece quase duas vezes mais próximo do real, e é pior. Na cena, o vão entre as placas está na escala dessas duas distâncias. A fórmula é simples: a chance de o real ter e o sintético não, mais a chance de o sintético ter e o real não. Quando a presença no real, p, é menor que 50%, o mínimo está em q igual a zero, isto é, em nunca produzir a característica; é para lá que a bola desce na rampa. Como os dados de malware são quase só zeros, isso vale para quase todas as colunas. Esta é a demonstração que o Artigo 4 acrescenta à dúvida levantada pela super-métrica.
+An example with a single feature, present in 5% of the real malware: on the first plate, 5 of 100. The faithful generator also produces it in 5% of the samples; the expected distance between a real and a synthetic sample is 0.095. A generator that never produces it has an expected distance of 0.050. It seems almost twice as close to the real data, and it is worse. In the scene, the gap between the plates is on the scale of these two distances. The formula is simple: the chance that the real one has it and the synthetic does not, plus the chance that the synthetic has it and the real does not. When the presence in the real data, p, is below 50%, the minimum is at q equal to zero, that is, at never producing the feature; that is where the ball rolls down the ramp. Since malware data are almost all zeros, this holds for almost all columns. This is the demonstration that Article 4 adds to the doubt raised by the super-metric.
+Un ejemplo con una única característica, presente en el 5% de los malwares reales: en la primera placa, 5 de 100. El generador fiel también la produce en el 5% de las muestras; la distancia esperada entre un par real y sintético es de 0,095. Un generador que nunca la produce tiene una distancia esperada de 0,050. Parece casi dos veces más cercano a lo real, y es peor. En la escena, el espacio entre las placas está en la escala de esas dos distancias. La fórmula es simple: la probabilidad de que el real la tenga y el sintético no, más la probabilidad de que el sintético la tenga y el real no. Cuando la presencia en lo real, p, es menor que 50%, el mínimo está en q igual a cero, es decir, en nunca producir la característica; hacia allí baja la bola por la rampa. Como los datos de malware son casi solo ceros, esto vale para casi todas las columnas. Esta es la demostración que el Artículo 4 añade a la duda planteada por la supermétrica.
+
+@3d.cemReais
+5 de 100 malwares reais
+5 of 100 real malware samples
+5 de 100 malwares reales
+@3d.fiel
+Fiel: 5 de 100
+Faithful: 5 of 100
+Fiel: 5 de 100
+@3d.ignoraRara
+Ignora: 0 de 100
+Ignores it: 0 of 100
+La ignora: 0 de 100
+@3d.nuncaProduz
+Nunca produz: 0,050
+Never produces it: 0.050
+Nunca la produce: 0,050
+@3d.fielRampa
+Fiel: 0,095
+Faithful: 0.095
+Fiel: 0,095
+@3d.sempreProduz
+Sempre produz: 0,950
+Always produces it: 0.950
+Siempre la produce: 0,950
+
+# ---------- 39. acertos das medidas ----------
+
+@medidas.indice
+Quais medidas apontam o melhor
+Which measures point to the best
+Qué medidas señalan al mejor
+@medidas.chamada
+RQ3 · O que torna bons os dados sintéticos?
+RQ3 · What makes synthetic data good?
+RQ3 · ¿Qué hace buenos a los datos sintéticos?
+@medidas.titulo
+A distância média não acerta mais que o acaso
+The mean distance does no better than chance
+La distancia media no acierta más que el azar
+@medidas.1.t
+Distância euclidiana
+Euclidean distance
+Distancia euclidiana
+@medidas.1.v
+3 e 0
+3 and 0
+3 y 0
+@medidas.1.p
+acertos em 8 datasets, nos completos e nos reduzidos. O acaso acertaria cerca de 2,7.
+hits in 8 datasets, on the full and on the reduced versions. Chance would hit about 2.7.
+aciertos en 8 datasets, en los completos y en los reducidos. El azar acertaría cerca de 2,7.
+@medidas.2.t = MMD
+@medidas.2.v
+6 e 8
+6 and 8
+6 y 8
+@medidas.2.p
+Compara distribuições inteiras, e não pares de amostras.
+It compares entire distributions, not pairs of samples.
+Compara distribuciones enteras, y no pares de muestras.
+@medidas.3.t
+Erro de prevalência
+Prevalence error
+Error de prevalencia
+@medidas.3.v
+5 e 8
+5 and 8
+5 y 8
+@medidas.3.p
+Compara a frequência de cada característica.
+It compares the frequency of each feature.
+Compara la frecuencia de cada característica.
+@medidas.4.t = C2ST
+@medidas.4.v
+4 e 5
+4 and 5
+4 y 5
+@medidas.4.p
+Um classificador tenta separar o real do sintético.
+A classifier tries to separate the real from the synthetic.
+Un clasificador intenta separar lo real de lo sintético.
+@medidas.v
+H3 parcialmente apoiada (exploratória)
+H3 partially supported (exploratory)
+H3 parcialmente apoyada (exploratoria)
+@medidas.w
+A distância média não orienta, mas as medidas que orientam são de uma classe que a H3 não previa.
+The mean distance gives no guidance, but the measures that do belong to a class that H3 did not foresee.
+La distancia media no orienta, pero las medidas que orientan son de una clase que la H3 no preveía.
+@medidas.nota
+A pergunta aqui é prática: quem escolhe o gerador pela medida de fidelidade acerta o mais útil? A contagem é de acertos em oito datasets, entre WGAN-GP, VAE e LDM. O acaso acertaria cerca de 2,7 de 8, o nível marcado em cada fileira. A distância média euclidiana acerta 3 nos completos e nenhum nos reduzidos; com Hamming, são 2 e nenhum; com Jaccard, 4 e nenhum. A MMD, discrepância média máxima, acerta 6 e 8: ela compara as distribuições inteiras, e não pares de amostras. O erro de prevalência compara a frequência de cada característica e acerta 5 e 8. A âncora real–real escolhe o gerador cuja distância mais se aproxima da distância entre amostras reais: 5 e 7. O C2ST treina um classificador para separar real de sintético: 4 e 5. A MMD já era usada pela DroidAugmentor, em 2023; agora há evidência de que ela orienta a escolha. A H3 é parcialmente apoiada: ela previa medidas ancoradas no real ou que separam fidelidade de diversidade, e quem mais acompanha a utilidade é a MMD, que compara distribuições. Nos completos, a correlação média dela com a utilidade é de 0,92, a única significativa depois da correção, com p igual a 0,005.
+The question here is practical: does whoever chooses the generator by the fidelity measure hit the most useful one? The count is of hits in eight datasets, among WGAN-GP, VAE and LDM. Chance would hit about 2.7 of 8, the level marked in each row. The mean Euclidean distance hits 3 on the full versions and none on the reduced ones; with Hamming, 2 and none; with Jaccard, 4 and none. MMD, maximum mean discrepancy, hits 6 and 8: it compares the entire distributions, not pairs of samples. The prevalence error compares the frequency of each feature and hits 5 and 8. The real–real anchor chooses the generator whose distance is closest to the distance among real samples: 5 and 7. C2ST trains a classifier to separate real from synthetic: 4 and 5. MMD was already used by DroidAugmentor in 2023; now there is evidence that it guides the choice. H3 is partially supported: it foresaw measures anchored to the real data or that separate fidelity from diversity, and the one that best follows utility is MMD, which compares distributions. On the full versions, its mean correlation with utility is 0.92, the only significant one after correction, with p equal to 0.005.
+La pregunta aquí es práctica: ¿quien elige el generador por la medida de fidelidad acierta el más útil? El conteo es de aciertos en ocho datasets, entre WGAN-GP, VAE y LDM. El azar acertaría cerca de 2,7 de 8, el nivel marcado en cada fila. La distancia media euclidiana acierta 3 en los completos y ninguno en los reducidos; con Hamming, son 2 y ninguno; con Jaccard, 4 y ninguno. La MMD, discrepancia media máxima, acierta 6 y 8: compara las distribuciones enteras, y no pares de muestras. El error de prevalencia compara la frecuencia de cada característica y acierta 5 y 8. El ancla real–real elige el generador cuya distancia más se aproxima a la distancia entre muestras reales: 5 y 7. El C2ST entrena un clasificador para separar lo real de lo sintético: 4 y 5. La MMD ya la usaba DroidAugmentor en 2023; ahora hay evidencia de que orienta la elección. La H3 es parcialmente apoyada: preveía medidas ancladas en lo real o que separan fidelidad de diversidad, y la que más acompaña a la utilidad es la MMD, que compara distribuciones. En los completos, su correlación media con la utilidad es de 0,92, la única significativa después de la corrección, con p igual a 0,005.
+
+@3d.ancora
+Âncora real–real
+Real–real anchor
+Ancla real–real
+@3d.completos
+Completos
+Full
+Completos
+@3d.reduzidos
+Reduzidos
+Reduced
+Reducidos
+@3d.acaso
+Acaso: 2,7
+Chance: 2.7
+Azar: 2,7
+
+# ---------- 40. seis geradores ----------
+
+@seis.indice
+Com seis geradores, C2ST e MMD orientam
+With six generators, C2ST and MMD give guidance
+Con seis generadores, el C2ST y la MMD orientan
+@seis.chamada
+RQ3 · O que torna bons os dados sintéticos?
+RQ3 · What makes synthetic data good?
+RQ3 · ¿Qué hace buenos a los datos sintéticos?
+@seis.titulo
+Com seis geradores, o C2ST acerta 15 de 16, e a MMD, 14
+With six generators, C2ST hits 15 of 16, and MMD, 14
+Con seis generadores, C2ST acierta 15 de 16; MMD, 14
+@seis.sub
+Acertos em 16 cenários, entre os seis geradores
+Hits in 16 scenarios, among the six generators
+Aciertos en 16 escenarios, entre los seis generadores
+@seis.1.t
+C2ST e MMD
+C2ST and MMD
+C2ST y MMD
+@seis.1.v
+15 e 14
+15 and 14
+15 y 14
+@seis.1.p
+O acaso acertaria cerca de 2,7. A distância euclidiana não acerta nenhuma vez.
+Chance would hit about 2.7. The Euclidean distance never hits.
+El azar acertaría cerca de 2,7. La distancia euclidiana no acierta ninguna vez.
+@seis.2.t
+Sempre o TVAE
+Always TVAE
+Siempre el TVAE
+@seis.2.v
+12 de 16
+12 of 16
+12 de 16
+@seis.2.p
+É o que acertaria quem o escolhesse sempre, sem medir nada.
+It is what someone would hit by always choosing it, without measuring anything.
+Es lo que acertaría quien lo eligiera siempre, sin medir nada.
+@seis.3.t
+Uma cautela
+A caution
+Una cautela
+@seis.3.p
+Parte da vantagem vem de descartar a Copula e a CTGAN, claramente piores nos completos.
+Part of the advantage comes from discarding Copula and CTGAN, clearly worse on the full versions.
+Parte de la ventaja viene de descartar Copula y CTGAN, claramente peores en los completos.
+@seis.4.t
+C2ST ou MMD?
+C2ST or MMD?
+¿C2ST o MMD?
+@seis.4.p
+Entre famílias de geradores, *C2ST*, que percebe a perda de dependência. Entre os três do framework, *MMD*, com 14 acertos contra 9.
+Across generator families, *C2ST*, which notices the loss of dependence. Among the three framework generators, *MMD*, 14 hits against 9.
+Entre familias de generadores, *C2ST*, que percibe la pérdida de dependencia. Entre los tres del framework, *MMD*, con 14 aciertos contra 9.
+@seis.nota
+O teste fica mais exigente com os seis geradores, nos 16 cenários. O acaso acertaria cerca de 2,7. O C2ST acerta 15 e a MMD, 14; quando erram, perde-se pouco. Detalhe: qual das duas usar depende da comparação. Entre famílias diferentes de geradores, a recomendação é o C2ST: além de acertar um caso a mais, ele é o mais seguro para perceber quando as características perdem a dependência entre si, enquanto a MMD chega a colocar o controle trivial do slide 54 à frente do LDM. Entre os três do framework, o C2ST acerta só 9 de 16, porque quase não os distingue, e a MMD mantém 14. O erro de prevalência acerta 12. A distância média euclidiana não acerta nenhuma vez; com Hamming, seria 1 de 16 e, com Jaccard, 2. Duas cautelas. Primeira: escolher sempre o TVAE, sem medir nada, já acertaria 12. Segunda: parte da vantagem dessas medidas vem de dois geradores claramente ruins nos completos, a Copula e a CTGAN, fáceis de descartar. Por isso, a recomendação é usar essas medidas para orientar a escolha, sem deixar de medir a utilidade, o TS–TR.
+The test becomes more demanding with the six generators, in the 16 scenarios. Chance would hit about 2.7. C2ST hits 15 and MMD, 14; when they miss, little is lost. Detail: which of the two to use depends on the comparison. Across different generator families, the recommendation is C2ST: besides hitting one more case, it is the safest at noticing when the features lose the dependence among themselves, while MMD even places the trivial control of slide 54 ahead of the LDM. Among the three framework generators, C2ST hits only 9 of 16, because it can hardly tell them apart, and MMD keeps 14. The prevalence error hits 12. The mean Euclidean distance never hits; with Hamming, it would be 1 of 16 and, with Jaccard, 2. Two cautions. First: always choosing TVAE, without measuring anything, would already hit 12. Second: part of the advantage of these measures comes from two clearly bad generators on the full versions, Copula and CTGAN, easy to discard. For this reason, the recommendation is to use these measures to guide the choice, without ceasing to measure utility, TS–TR.
+La prueba se vuelve más exigente con los seis generadores, en los 16 escenarios. El azar acertaría cerca de 2,7. El C2ST acierta 15 y la MMD, 14; cuando fallan, se pierde poco. Detalle: cuál de las dos usar depende de la comparación. Entre familias diferentes de generadores, la recomendación es el C2ST: además de acertar un caso más, es el más seguro para percibir cuándo las características pierden la dependencia entre sí, mientras que la MMD llega a colocar el control trivial de la diapositiva 54 por delante del LDM. Entre los tres del framework, el C2ST acierta solo 9 de 16, porque casi no los distingue, y la MMD mantiene 14. El error de prevalencia acierta 12. La distancia media euclidiana no acierta ninguna vez; con Hamming, sería 1 de 16 y, con Jaccard, 2. Dos cautelas. Primera: elegir siempre el TVAE, sin medir nada, ya acertaría 12. Segunda: parte de la ventaja de esas medidas viene de dos generadores claramente malos en los completos, Copula y CTGAN, fáciles de descartar. Por eso, la recomendación es usar esas medidas para orientar la elección, sin dejar de medir la utilidad, el TS–TR.
+
+@3d.prevalencia
+Erro de|prevalência
+Prevalence|error
+Error de|prevalencia
+@3d.sempreTvae
+Sempre|o TVAE
+Always|TVAE
+Siempre|el TVAE
+@3d.euclidiana
+Distância|euclidiana
+Euclidean|distance
+Distancia|euclidiana
+@3d.comTres
+Entre 3
+Among 3
+Entre 3
+@3d.comSeis
+Entre 6
+Among 6
+Entre 6
+@3d.f1Completos
+F1 médio, nos completos
+Mean F1, full versions
+F1 medio, en los completos
+
+# ---------- 41. assimetria ----------
+
+@assimetria.indice
+Plausível não é diverso
+Plausible is not diverse
+Plausible no es diverso
+@assimetria.chamada
+RQ3 · O que torna bons os dados sintéticos?
+RQ3 · What makes synthetic data good?
+RQ3 · ¿Qué hace buenos a los datos sintéticos?
+@assimetria.titulo
+Plausível não é o mesmo que diverso
+Plausible is not the same as diverse
+Plausible no es lo mismo que diverso
+@assimetria.sub
+TR–TS menos TS–TR, em pontos de F1
+TR–TS minus TS–TR, in F1 points
+TR–TS menos TS–TR, en puntos de F1
+@assimetria.1.t
+Acima do zero
+Above zero
+Por encima de cero
+@assimetria.1.p
+Plausível, mas pouco diverso: quem treina com esses dados generaliza pior. É o caso do *LDM*.
+Plausible, but not very diverse: whoever trains on these data generalizes worse. It is the case of the *LDM*.
+Plausible, pero poco diverso: quien entrena con esos datos generaliza peor. Es el caso del *LDM*.
+@assimetria.2.t
+Abaixo do zero
+Below zero
+Por debajo de cero
+@assimetria.2.p
+Útil, mas menos plausível: é o caso do *TVAE*.
+Useful, but less plausible: it is the case of *TVAE*.
+Útil, pero menos plausible: es el caso del *TVAE*.
+@assimetria.v
+H4 parcialmente apoiada (exploratória)
+H4 partially supported (exploratory)
+H4 parcialmente apoyada (exploratoria)
+@assimetria.w
+Menos características raras, maior a diferença: forte nos reduzidos (ρ = −0,75), fraca nos completos (ρ = −0,36).
+Fewer rare features, larger difference: strong on the reduced versions (ρ = −0.75), weak on the full ones (ρ = −0.36).
+Menos características raras, mayor la diferencia: fuerte en los reducidos (ρ = −0,75), débil en los completos (ρ = −0,36).
+@assimetria.nota
+Aqui entram as duas direções herdadas da MalSynGen. O gráfico mostra a diferença entre TR–TS e TS–TR, em pontos de F1; em cada par, a coluna mais clara é a dos completos, e a outra, a dos reduzidos. Quando a diferença é positiva, um detector treinado no real reconhece bem as amostras sintéticas, mas um detector treinado nelas generaliza pior: as amostras são plausíveis, porém pouco diversas. É o caso do LDM, com 7,2 pontos nos reduzidos e diferença positiva nos oito datasets. A diferença cresce quando o gerador subproduz características raras: a correlação é de −0,54 em 48 combinações, forte nos reduzidos, −0,75, e fraca nos completos, −0,36. O TVAE é o oposto: útil, porém menos plausível. A H4 é parcialmente apoiada, por ser fraca nos completos, e é exploratória. Há também uma segunda causa: o controle trivial do slide 54 produz as raras na frequência certa e, mesmo assim, tem TR–TS acima de TS–TR, porque perde a dependência entre as características.
+Here come the two directions inherited from MalSynGen. The chart shows the difference between TR–TS and TS–TR, in F1 points; in each pair, the lighter column is for the full versions, and the other, for the reduced ones. When the difference is positive, a detector trained on real data recognizes the synthetic samples well, but a detector trained on them generalizes worse: the samples are plausible, but not very diverse. It is the case of the LDM, with 7.2 points on the reduced versions and a positive difference in all eight datasets. The difference grows when the generator underproduces rare features: the correlation is −0.54 in 48 combinations, strong on the reduced versions, −0.75, and weak on the full ones, −0.36. TVAE is the opposite: useful, but less plausible. H4 is partially supported, since it is weak on the full versions, and it is exploratory. There is also a second cause: the trivial control of slide 54 produces the rare features at the right frequency and still has TR–TS above TS–TR, because it loses the dependence between features.
+Aquí entran las dos direcciones heredadas de MalSynGen. El gráfico muestra la diferencia entre TR–TS y TS–TR, en puntos de F1; en cada par, la columna más clara es la de los completos, y la otra, la de los reducidos. Cuando la diferencia es positiva, un detector entrenado en lo real reconoce bien las muestras sintéticas, pero un detector entrenado en ellas generaliza peor: las muestras son plausibles, pero poco diversas. Es el caso del LDM, con 7,2 puntos en los reducidos y diferencia positiva en los ocho datasets. La diferencia crece cuando el generador subproduce características raras: la correlación es de −0,54 en 48 combinaciones, fuerte en los reducidos, −0,75, y débil en los completos, −0,36. El TVAE es lo opuesto: útil, pero menos plausible. La H4 es parcialmente apoyada, por ser débil en los completos, y es exploratoria. Hay también una segunda causa: el control trivial de la diapositiva 54 produce las raras con la frecuencia correcta y, aun así, tiene TR–TS por encima de TS–TR, porque pierde la dependencia entre las características.
+
+@3d.plausivel
+Plausível, pouco diverso
+Plausible, not very diverse
+Plausible, poco diverso
+@3d.menosPlausivel
+Útil, menos plausível
+Useful, less plausible
+Útil, menos plausible
+@3d.rarasProduzidas
+Características raras
+Rare features
+Características raras
+@3d.diferenca
+Diferença
+Difference
+Diferencia

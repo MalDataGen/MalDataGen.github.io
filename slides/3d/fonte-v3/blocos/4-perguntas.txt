@@ -1,0 +1,263 @@
+# Slides 20 a 23: abertura do benchmark, questões, hipóteses e contribuição.
+
+# ---------- 20. abertura ----------
+
+@foco.indice
+Benchmark: qual gerador é mais útil?
+Benchmark: which generator is most useful?
+Benchmark: ¿qué generador es más útil?
+@foco.chamada
+Artigo 4 · o resultado final
+Article 4 · the final result
+Artículo 4 · el resultado final
+@foco.titulo
+Qual gerador|é mais útil,|e como saber?
+Which generator|is most useful,|and how to know?
+¿Qué generador|es más útil|y cómo saberlo?
+@foco.p
+O benchmark junta as peças dos trabalhos anteriores para comparar seis geradores e testar se as medidas de fidelidade orientam a escolha entre eles.
+The benchmark brings together the pieces of the previous works to compare six generators and to test whether fidelity measures guide the choice among them.
+El benchmark reúne las piezas de los trabajos anteriores para comparar seis generadores y probar si las medidas de fidelidad orientan la elección entre ellos.
+@foco.nota
+Aqui começa o foco desta apresentação. A questão central do Artigo 4 é dupla: quais modelos generativos condicionais produzem dados sintéticos úteis de malware Android, e se as medidas de fidelidade conseguem orientar a escolha entre eles. Tudo o que apareceu na linha do tempo entra agora como parte do protocolo. Na cena, a agulha ainda hesita entre os seis geradores.
+Here begins the focus of this presentation. The central question of Article 4 is twofold: which conditional generative models produce useful synthetic Android malware data, and whether fidelity measures can guide the choice among them. Everything shown in the timeline now enters as part of the protocol. In the scene, the needle still hesitates among the six generators.
+Aquí comienza el foco de esta presentación. La pregunta central del Artículo 4 es doble: qué modelos generativos condicionales producen datos sintéticos útiles de malware Android, y si las medidas de fidelidad logran orientar la elección entre ellos. Todo lo que apareció en la línea de tiempo entra ahora como parte del protocolo. En la escena, la aguja todavía duda entre los seis generadores.
+
+# ---------- 21. questões do benchmark ----------
+
+@rqs.indice
+Três questões do benchmark
+Three benchmark questions
+Tres preguntas del benchmark
+@rqs.chamada
+Questões do benchmark
+Benchmark questions
+Preguntas del benchmark
+@rqs.titulo
+Três questões: utilidade, dados e qualidade
+Three questions: utility, data and quality
+Tres preguntas: utilidad, datos y calidad
+@rqs.1.id = RQ1
+@rqs.1.t
+Utilidade
+Utility
+Utilidad
+@rqs.1.status
+hipótese H1
+hypothesis H1
+hipótesis H1
+@rqs.1.p
+Qual gerador produz os dados mais úteis para detectar malware Android, e quão estável ele é?
+Which generator produces the most useful data for detecting Android malware, and how stable is it?
+¿Qué generador produce los datos más útiles para detectar malware Android, y qué tan estable es?
+@rqs.2.id = RQ2
+@rqs.2.t
+Dados
+Data
+Datos
+@rqs.2.status
+hipótese H2
+hypothesis H2
+hipótesis H2
+@rqs.2.p
+Como a dimensionalidade, a esparsidade, o desbalanceamento e a seleção de características afetam os geradores?
+How do dimensionality, sparsity, imbalance and feature selection affect the generators?
+¿Cómo afectan a los generadores la dimensionalidad, la dispersión, el desbalance y la selección de características?
+@rqs.3.id = RQ3
+@rqs.3.t
+Qualidade
+Quality
+Calidad
+@rqs.3.status
+hipóteses H3 e H4
+hypotheses H3 and H4
+hipótesis H3 y H4
+@rqs.3.p
+O que torna bons os dados sintéticos: parecer reais ou ser úteis? A distância aponta o gerador mais útil?
+What makes synthetic data good: looking real or being useful? Does distance point to the most useful generator?
+¿Qué hace buenos a los datos sintéticos: parecer reales o ser útiles? ¿La distancia señala el generador más útil?
+@rqs.nota
+O benchmark se organiza em três questões. RQ1: qual gerador produz os dados mais úteis, e quão estável ele é entre datasets e dobras? É testada pela hipótese H1. RQ2: como a dimensionalidade, a esparsidade, o desbalanceamento e a seleção de características afetam os geradores? É testada pela H2. RQ3, posta como questão aberta: o que torna bons os dados sintéticos, a proximidade aos dados reais ou a utilidade? E a distância identifica o gerador mais útil? Dela surgiram as hipóteses H3 e H4.
+The benchmark is organized around three questions. RQ1: which generator produces the most useful data, and how stable is it across datasets and folds? It is tested by hypothesis H1. RQ2: how do dimensionality, sparsity, imbalance and feature selection affect the generators? It is tested by H2. RQ3, posed as an open question: what makes synthetic data good, closeness to the real data or utility? And does distance identify the most useful generator? Hypotheses H3 and H4 came from it.
+El benchmark se organiza en tres preguntas. RQ1: ¿qué generador produce los datos más útiles, y qué tan estable es entre datasets y folds? La prueba la hipótesis H1. RQ2: ¿cómo afectan a los generadores la dimensionalidad, la dispersión, el desbalance y la selección de características? La prueba la H2. RQ3, planteada como pregunta abierta: ¿qué hace buenos a los datos sintéticos, la cercanía a los datos reales o la utilidad? ¿Y la distancia identifica el generador más útil? De ella surgieron las hipótesis H3 y H4.
+
+@3d.muitasColunas
+Muitas colunas
+Many columns
+Muchas columnas
+@3d.poucosUns
+Poucos valores 1
+Few values equal to 1
+Pocos valores 1
+@3d.classesDesiguais
+Classes desiguais
+Unequal classes
+Clases desiguales
+@3d.selecao
+Seleção
+Selection
+Selección
+@3d.parecerReal
+Parecer real
+Looking real
+Parecer real
+@3d.serUtil
+Ser útil
+Being useful
+Ser útil
+
+# ---------- 22. hipóteses ----------
+
+@hipoteses.indice
+Quatro hipóteses
+Four hypotheses
+Cuatro hipótesis
+@hipoteses.chamada
+Hipóteses do benchmark
+Benchmark hypotheses
+Hipótesis del benchmark
+@hipoteses.titulo
+Quatro hipóteses: duas principais e duas exploratórias
+Four hypotheses: two primary and two exploratory
+Cuatro hipótesis: dos principales y dos exploratorias
+@hipoteses.1.id = H1
+@hipoteses.1.t
+Utilidade
+Utility
+Utilidad
+@hipoteses.1.status
+principal
+primary
+principal
+@hipoteses.1.p
+Os três geradores diferem, e o melhor se aproxima do real sem alcançá-lo.
+The three generators differ, and the best one approaches the real data without reaching it.
+Los tres generadores difieren, y el mejor se acerca al real sin alcanzarlo.
+@hipoteses.2.id = H2
+@hipoteses.2.t
+Regime dos dados
+Data regime
+Régimen de los datos
+@hipoteses.2.status
+principal
+primary
+principal
+@hipoteses.2.p
+A ordem dos geradores muda quando o dataset tem menos características.
+The order of the generators changes when the dataset has fewer features.
+El orden de los generadores cambia cuando el dataset tiene menos características.
+@hipoteses.3.id = H3
+@hipoteses.3.t
+Fidelidade
+Fidelity
+Fidelidad
+@hipoteses.3.status
+exploratória
+exploratory
+exploratoria
+@hipoteses.3.p
+A distância média favorece quem ignora o que é raro; não acompanha a utilidade.
+Mean distance favors generators that ignore what is rare; it does not follow utility.
+La distancia media favorece a quien ignora lo que es raro; no acompaña a la utilidad.
+@hipoteses.4.id = H4
+@hipoteses.4.t
+Plausibilidade
+Plausibility
+Plausibilidad
+@hipoteses.4.status
+exploratória
+exploratory
+exploratoria
+@hipoteses.4.p
+TR–TS muito acima de TS–TR indica amostras plausíveis, mas pouco diversas.
+TR–TS far above TS–TR indicates samples that are plausible but not very diverse.
+TR–TS muy por encima de TS–TR indica muestras plausibles, pero poco diversas.
+@hipoteses.nota
+H1 e H2 são as hipóteses principais, motivadas por experimentos preliminares. H1: os três geradores do framework diferem em utilidade, e o melhor se aproxima, sem alcançar, da utilidade do mesmo número de amostras reais. H2: a ordem dos geradores depende da versão do dataset, completa ou com seleção de características; na cena, os dois pódios seguem as médias de F1 do próprio benchmark. H3 e H4 são exploratórias: foram formuladas depois de examinar as distâncias. H3: em dados binários esparsos, a distância média favorece quem subproduz características raras e, por isso, não acompanha a utilidade; medidas ancoradas na distância entre amostras reais, ou que separam fidelidade de diversidade, acompanham melhor. H4: geradores com TR–TS muito maior que TS–TR produzem amostras plausíveis, mas pouco diversas.
+H1 and H2 are the primary hypotheses, motivated by preliminary experiments. H1: the three framework generators differ in utility, and the best one approaches, without reaching, the utility of the same number of real samples. H2: the order of the generators depends on the dataset version, full or with feature selection; in the scene, the two podiums follow the mean F1 of the benchmark itself. H3 and H4 are exploratory: they were formulated after examining the distances. H3: on sparse binary data, mean distance favors generators that under-produce rare features and, for that reason, does not follow utility; measures anchored to the distance among real samples, or that separate fidelity from diversity, follow it better. H4: generators with TR–TS much higher than TS–TR produce samples that are plausible but not very diverse.
+H1 y H2 son las hipótesis principales, motivadas por experimentos preliminares. H1: los tres generadores del framework difieren en utilidad, y el mejor se acerca, sin alcanzarla, a la utilidad del mismo número de muestras reales. H2: el orden de los generadores depende de la versión del dataset, completa o con selección de características; en la escena, los dos podios siguen los promedios de F1 del propio benchmark. H3 y H4 son exploratorias: se formularon después de examinar las distancias. H3: en datos binarios dispersos, la distancia media favorece a quien subproduce características raras y, por eso, no acompaña a la utilidad; las medidas ancladas en la distancia entre muestras reales, o que separan fidelidad de diversidad, la acompañan mejor. H4: los generadores con TR–TS mucho mayor que TS–TR producen muestras plausibles, pero poco diversas.
+
+@3d.versaoCompleta
+Versão completa
+Full version
+Versión completa
+@3d.versaoReduzida
+Versão reduzida
+Reduced version
+Versión reducida
+@3d.maisProximo
+Mais próximo
+Closest
+Más cercano
+@3d.maisUtil
+Mais útil
+Most useful
+Más útil
+@3d.realDiverso
+Real: diverso
+Real: diverse
+Real: diverso
+@3d.sinteticoRepetido
+Sintético: repetido
+Synthetic: repeated
+Sintético: repetido
+
+# ---------- 23. contribuição ----------
+
+@novidade.indice
+Contribuição: um protocolo
+Contribution: a protocol
+Contribución: un protocolo
+@novidade.chamada
+O que há de novo no Artigo 4
+What is new in Article 4
+Qué hay de nuevo en el Artículo 4
+@novidade.titulo
+A contribuição é um protocolo, não um novo gerador
+The contribution is a protocol, not a new generator
+La contribución es un protocolo, no un nuevo generador
+@novidade.1.t
+A falha é do gerador ou dos dados?
+Is the failure in the generator or the data?
+¿La falla es del generador o de los datos?
+@novidade.1.p
+*Resposta ao Artigo 2:* a referência real (TR–TR). Com o mesmo número de amostras, todas reais, ela separa o gerador ruim do dataset difícil.
+*Answer to Article 2:* the real reference (TR–TR). With the same number of samples, all real, it separates the bad generator from the hard dataset.
+*Respuesta al Artículo 2:* la referencia real (TR–TR). Con el mismo número de muestras, todas reales, separa el generador malo del dataset difícil.
+@novidade.2.t
+O resultado vale além de um dataset?
+Does the result hold beyond one dataset?
+¿El resultado vale más allá de un dataset?
+@novidade.2.p
+*Resposta ao Artigo 3:* testes entre famílias. A conclusão precisa valer em 6 famílias de datasets, e não em um único caso.
+*Answer to Article 3:* tests across families. The conclusion must hold on 6 dataset families, not on a single case.
+*Respuesta al Artículo 3:* pruebas entre familias. La conclusión debe valer en 6 familias de datasets, y no en un único caso.
+@novidade.3.t
+A fidelidade aponta o melhor gerador?
+Does fidelity point to the best generator?
+¿La fidelidad señala el mejor generador?
+@novidade.3.p
+*Resposta à super-métrica:* a explicação da falha. Mostra por que a distância média engana em dados binários esparsos.
+*Answer to the super-metric:* the explanation of the failure. It shows why mean distance misleads on sparse binary data.
+*Respuesta a la supermétrica:* la explicación de la falla. Muestra por qué la distancia media engaña en datos binarios dispersos.
+@novidade.fecho
+*A base já existia:* geração por classe, duas direções, custo, plataforma e versões reduzidas.
+*The foundation already existed:* generation by class, two directions, cost, platform and reduced versions.
+*La base ya existía:* generación por clase, dos direcciones, costo, plataforma y versiones reducidas.
+@novidade.nota
+O que se propõe não é mais um gerador. O benchmark responde a três perguntas que os trabalhos anteriores deixaram. O Artigo 2 encontrou um dataset em que os resultados caíram e atribuiu a queda aos dados, mas sem incluir no protocolo a referência que comprova isso; a resposta é a referência real de mesmo tamanho, o TR–TR. O Artigo 3 concluiu que os geradores mais próximos do real eram os mais úteis, mas com um dataset e sem teste estatístico; a resposta são os testes entre famílias independentes de datasets. A super-métrica mostrou que a relação entre fidelidade e utilidade muda de sinal conforme o gerador; a resposta é a demonstração de por que a distância média falha em dados binários esparsos. O restante do protocolo já existia: geração por classe, duas direções, custo, plataforma e versões reduzidas. O protocolo ganhou ainda um piso, o controle trivial, que está no slide 54.
+What is proposed is not one more generator. The benchmark answers three questions left by the previous works. Article 2 found a dataset on which the results dropped and attributed the drop to the data, but without including in the protocol the reference that proves it; the answer is the real reference of the same size, TR–TR. Article 3 concluded that the generators closest to the real data were the most useful, but with one dataset and no statistical test; the answer is the tests across independent dataset families. The super-metric showed that the relation between fidelity and utility changes sign depending on the generator; the answer is the demonstration of why mean distance fails on sparse binary data. The rest of the protocol already existed: generation by class, two directions, cost, platform and reduced versions. The protocol also gained a floor, the trivial control, shown on slide 54.
+Lo que se propone no es un generador más. El benchmark responde a tres preguntas que dejaron los trabajos anteriores. El Artículo 2 encontró un dataset en el que los resultados cayeron y atribuyó la caída a los datos, pero sin incluir en el protocolo la referencia que lo comprueba; la respuesta es la referencia real del mismo tamaño, el TR–TR. El Artículo 3 concluyó que los generadores más cercanos al real eran los más útiles, pero con un dataset y sin prueba estadística; la respuesta son las pruebas entre familias independientes de datasets. La supermétrica mostró que la relación entre fidelidad y utilidad cambia de signo según el generador; la respuesta es la demostración de por qué la distancia media falla en datos binarios dispersos. El resto del protocolo ya existía: generación por clase, dos direcciones, costo, plataforma y versiones reducidas. El protocolo ganó además un piso, el control trivial, que está en la diapositiva 54.
+
+@3d.nSintetico
+n sintéticas
+n synthetic
+n sintéticas
+@3d.nReal
+n reais
+n real
+n reales
+@3d.seisFamilias
+6 famílias independentes
+6 independent families
+6 familias independientes
